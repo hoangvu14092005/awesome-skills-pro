@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace the catalog screenshot with an AI-generated cover identifying Awesome Skills Pro, its Codex plugin and its Engineering/Research purpose.
+
 - Rewrite the Vietnamese README around Full installation, natural-language usage, evidence-based Engineering/Research, contribution and source maintenance.
 - Add an actual catalog screenshot, an architecture SVG and a Mermaid workflow with reproducible documentation instructions.
 - Preserve PNG bytes in portable packages and validate the image signature. Correct the catalog's source-filter label for changing source counts.

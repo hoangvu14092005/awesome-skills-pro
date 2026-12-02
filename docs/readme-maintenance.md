@@ -2,18 +2,15 @@
 
 README ưu tiên đường cài Full và người dùng lần đầu. Hướng dẫn portable có mục riêng. Khi sửa số liệu, lấy mốc release đã nghiệm thu và dẫn báo cáo tương ứng. Phân biệt số skill trong gói, số đủ điều kiện tự chọn, số được Codex khám phá và số ca chạy thật.
 
-## Ảnh catalog
+## Ảnh bìa
 
-Ảnh `images/catalog-full8.png` được chụp từ catalog render bằng template của repo và inventory Full.8. Dùng Chrome headless, dữ liệu offline và profile tạm riêng. Script kiểm tra catalog trước khi lưu PNG 1440 × 1080 ở khu vực tìm kiếm. Caption trong README giải thích vai trò tra cứu.
+Ảnh `images/engineering-research-hero.png` được tạo bằng công cụ ImageGen tích hợp ngày 03-12-2026. Đây là minh họa nhận diện repo Awesome Skills Pro, sản phẩm Codex Engineering Research. Hình đặt dưới tiêu đề README, mô tả các chuyên môn đi vào một plugin Codex và ba đầu ra Engineering, Research, Verification.
 
-Từ repo, tạo trang xem trước trong thư mục build được bỏ qua bởi Git:
+Khi đổi banner, giữ tên repo rõ, kiểm tra chữ ở kích thước README và chỉ dùng số liệu đã xác minh. “11 sources” là mốc của Full.8; cần kiểm tra lại nếu thêm nguồn. Thay file trong workspace, cập nhật alt text, allowlist và ca kiểm tra PNG. Ảnh catalog cũ đã được loại khỏi README và gói tài liệu.
 
-```sh
-python -c "import sys,json,pathlib; sys.path.insert(0,'scripts'); import full_catalog; p=pathlib.Path('dist/codex-engineering-research-1.1.0-full.8.provenance.json'); r=json.loads(p.read_text(encoding='utf-8')); pathlib.Path('dist/readme-catalog.html').write_bytes(full_catalog.render('codex-engineering-research',r['version'],r['source_inventory']))"
-node tests/check_full_catalog_browser.mjs "<chrome-executable>" dist/readme-catalog.html docs/images/catalog-full8.png
-```
+Prompt cuối dùng cho ảnh bìa:
 
-Truyền đường dẫn Chrome phù hợp máy. Khi version hoặc số skill thay đổi, cập nhật fixture theo inventory mới và xác minh lại tìm kiếm, lọc, sao chép và giao diện hẹp. Xem PNG thực tế trước khi commit. Ảnh chỉ chứa dữ liệu công khai trong catalog.
+> Create one polished wide GitHub README hero banner specifically for the repository 'awesome-skills-pro', whose product is Codex Engineering Research. Panoramic 2.5:1 composition. The banner must make the repository's actual purpose immediately clear. Prominent crisp, perfectly legible typography integrated into the design, exact text: large heading 'AWESOME SKILLS PRO'; immediately below, 'Engineering + Research for Codex'; small supporting text 'ONE PLUGIN · 11 SOURCES'. Place the title in the upper-left with generous space and clear hierarchy. The illustration below and to the right is an elegant isometric software workbench: a central jade-glass plugin module clearly labeled 'CODEX', connected to a small source-code editor displaying a few abstract code lines, a stack of research papers with citation markers and a magnifying lens, and a verification panel with simple checkmarks. Three visually clear small labels identify these capabilities: 'ENGINEERING', 'RESEARCH', 'VERIFICATION'. A few organized modular skill tiles converge into the central plugin, communicating specialist methods selected for each task. Sophisticated editorial 3D rendering with tactile ivory paper, deep forest-green technical surfaces, translucent jade glass, restrained warm-metal accents, soft studio shadows and a clean warm off-white background. Balance meaningful software and research imagery with uncluttered composition. Every element should support the identity of a Codex plugin that combines engineering and evidence-based research. No bridge, no generic landscape, no robots, no humanoid brain, no invented benchmark numbers, no extra slogans, no company logos, no watermark. Keep all text and significant elements comfortably inside the canvas margins. The image should remain clear when displayed 900 pixels wide in a GitHub README.
 
 ## Sơ đồ
 

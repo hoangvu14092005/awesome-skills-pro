@@ -1,5 +1,7 @@
 # Codex Engineering Research
 
+![Awesome Skills Pro — Engineering và Research cho Codex, tổng hợp 11 nguồn vào một plugin với các năng lực phân tích code, nghiên cứu và kiểm chứng](docs/images/engineering-research-hero.png)
+
 **Mô tả việc cần làm. Codex chọn phương pháp, thực hiện và kiểm chứng kết quả.**
 
 Một plugin dành cho kỹ thuật phần mềm và nghiên cứu kỹ thuật, tập hợp phương pháp từ **11 nguồn**. Bạn có thể sửa lỗi có test, tổng hợp tài liệu có trích dẫn, hoặc dùng bằng chứng để quyết định thiết kế rồi triển khai.
@@ -19,10 +21,6 @@ Bản Full đã nghiệm thu là **1.1.0-full.8**. Có **1.053 skill chuyên mô
 | Đọc và review dự án | Chọn phương pháp đọc code, truy vấn cấu trúc, review diff hoặc audit theo phạm vi. |
 | Giảm phần việc thừa | Phương pháp Ponytail ưu tiên khả năng dùng lại, thay đổi vừa đủ và sổ nợ từ chú thích trong code. |
 | Tra cứu chuyên môn | Catalog offline giúp tìm skill theo việc cần làm, nhóm và nguồn. |
-
-![Catalog offline của bản Full.8 với ô tìm kiếm, bộ lọc và danh sách skill](docs/images/catalog-full8.png)
-
-*Ảnh chụp catalog thật trong Chrome. Catalog dùng để tra cứu khi muốn xem hoặc gọi một phương pháp cụ thể; các ví dụ bên dưới sử dụng yêu cầu tự nhiên trong Codex.*
 
 <a id="install"></a>
 ## Cài đặt bản Full

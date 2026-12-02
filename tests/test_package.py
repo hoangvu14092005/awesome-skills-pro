@@ -14,7 +14,7 @@ class PackageTests(unittest.TestCase):
             archive = Path(build(output=base / "dist")["archive"])
             extracted = base / "plugin"
             verify_archive(archive, extracted)
-            image = "docs/images/catalog-full8.png"
+            image = "docs/images/engineering-research-hero.png"
             self.assertEqual((extracted / image).read_bytes(), (ROOT / image).read_bytes())
             (extracted / image).write_bytes(b"invalid image")
             with self.assertRaisesRegex(CerError, "invalid PNG release input"):
