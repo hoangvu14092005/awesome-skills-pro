@@ -1,0 +1,116 @@
+[
+  {
+    "skill": "openai-mixpanel-headless-setup",
+    "reference": "../mixpanelyst/references/analytical-frameworks.md",
+    "guide": "For conversion, define the eligible population, ordered events, time window and unit (users or events). For retention, state the entry cohort and return event. Compare segments under the same filters and inspect denominators before interpreting a change.",
+    "source": "../SKILL.md"
+  },
+  {
+    "skill": "openai-mixpanel-headless-setup",
+    "reference": "../mixpanelyst/references/python-api.md",
+    "guide": "Open a workspace using existing authorization. Inspect the available events and method signatures before constructing a query. Read a bounded sample through the result dataframe, then check its columns and date range before aggregating.",
+    "source": "../SKILL.md"
+  },
+  {
+    "skill": "orchestra-constitutional-ai",
+    "reference": "references/constitution-design.md",
+    "guide": "Write one observable principle per failure mode. Check it against an acceptable response, a borderline response and a clear violation. Resolve inconsistent principles before labeling training examples.",
+    "source": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback"
+  },
+  {
+    "skill": "orchestra-constitutional-ai",
+    "reference": "references/cot-critique.md",
+    "guide": "Given an example response and one principle, identify the relevant behavior and propose a revision. Keep the revised answer and an externally checkable rationale for evaluation. Compare it with the original on helpfulness and harmlessness.",
+    "source": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback"
+  },
+  {
+    "skill": "orchestra-constitutional-ai",
+    "reference": "references/rlaif-comparison.md",
+    "guide": "Distinguish supervised learning from revised responses and reinforcement learning from preference comparisons. Hold prompts and evaluation rubrics fixed when comparing human and AI feedback. Report label agreement separately from downstream quality.",
+    "source": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback"
+  },
+  {
+    "skill": "orchestra-flash-attention",
+    "reference": "references/advanced-features.md",
+    "guide": "Select a feature such as causal masking or variable sequence lengths only after checking the installed kernel version, device and dtype. Compare a small batch to the reference implementation with the same mask and tolerance before benchmarking.",
+    "source": "https://github.com/Dao-AILab/flash-attention"
+  },
+  {
+    "skill": "orchestra-flash-attention",
+    "reference": "references/algorithm.md",
+    "guide": "FlashAttention computes attention in tiles with online softmax statistics, reducing materialization of the score matrix in device memory. Test numerical agreement with ordinary attention, then measure peak memory and latency at increasing sequence lengths.",
+    "source": "https://github.com/Dao-AILab/flash-attention"
+  },
+  {
+    "skill": "orchestra-llamaguard",
+    "reference": "references/benchmarks.md",
+    "guide": "Record model revision, language, safety taxonomy, prompt template and dataset provenance. Report false positives and false negatives per category on a held-out set; published aggregate scores need a matching evaluation protocol.",
+    "source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
+  },
+  {
+    "skill": "orchestra-llamaguard",
+    "reference": "references/custom-categories.md",
+    "guide": "Give each custom category a stable ID and an operational definition. Build labeled positive and negative examples, verify how the installed template serializes categories and check that emitted IDs map back correctly.",
+    "source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
+  },
+  {
+    "skill": "orchestra-llamaguard",
+    "reference": "references/deployment.md",
+    "guide": "Pin the model and tokenizer together. Format the conversation for the classification target, run a minimal labeled example and parse the returned classification. Define behavior on malformed output, timeout and ambiguous labels before enabling enforcement.",
+    "source": "https://huggingface.co/meta-llama/Llama-Guard-3-8B"
+  },
+  {
+    "skill": "orchestra-mamba",
+    "reference": "references/mamba2-details.md",
+    "guide": "Identify whether the checkpoint uses Mamba or Mamba-2 and instantiate the matching block with its recorded dimensions. Validate shapes and compare batched forward execution with incremental inference on a short sequence.",
+    "source": "https://github.com/state-spaces/mamba"
+  },
+  {
+    "skill": "orchestra-mamba",
+    "reference": "references/performance.md",
+    "guide": "Measure prompt processing and incremental generation separately. Fix dtype, hardware, batch and context length, include warmup and synchronize device timing. Compare output quality as well as throughput.",
+    "source": "https://github.com/state-spaces/mamba"
+  },
+  {
+    "skill": "orchestra-mamba",
+    "reference": "references/selective-ssm.md",
+    "guide": "A selective state-space block updates a recurrent state using input-dependent parameters. Inspect the block and scan implementation for the pinned revision. Compare a short sequential recurrence with the optimized path under the same parameters.",
+    "source": "https://github.com/state-spaces/mamba"
+  },
+  {
+    "skill": "orchestra-nemo-guardrails",
+    "reference": "references/colang-guide.md",
+    "guide": "Check the configured Colang version before writing a flow. Define one intended dialogue transition and its action, then test an allowed message, an unexpected message and the fallback behavior in a small configuration.",
+    "source": "https://github.com/NVIDIA-NeMo/Guardrails"
+  },
+  {
+    "skill": "orchestra-nemo-guardrails",
+    "reference": "references/integrations.md",
+    "guide": "Identify input, retrieval and output boundaries in the application. Register the required action or model adapter at the intended boundary and run one allowed and one intercepted request before integrating with a live service.",
+    "source": "https://github.com/NVIDIA-NeMo/Guardrails"
+  },
+  {
+    "skill": "orchestra-nemo-guardrails",
+    "reference": "references/performance.md",
+    "guide": "Measure baseline latency with the same model and prompts, then enable one rail at a time. Record additional model calls and tail latency. Recheck guard decisions whenever caching, parallel execution or cheaper models are introduced.",
+    "source": "https://github.com/NVIDIA-NeMo/Guardrails"
+  },
+  {
+    "skill": "orchestra-ray-train",
+    "reference": "references/custom-loops.md",
+    "guide": "Define a per-worker training function, prepare the model and data loader using the Ray Train integration and report epoch metrics consistently across workers. Smoke-test on a tiny CPU dataset before increasing worker resources.",
+    "source": "https://docs.ray.io/en/latest/train/getting-started-pytorch.html"
+  },
+  {
+    "skill": "orchestra-ray-train",
+    "reference": "references/hyperparameter-tuning.md",
+    "guide": "Set a trial search space, metric and direction. Budget resources for both trial concurrency and workers within each trial. Compare configurations on identical validation splits and retain the winning checkpoint with its configuration.",
+    "source": "https://docs.ray.io/en/latest/train/user-guides/hyperparameter-optimization.html"
+  },
+  {
+    "skill": "orchestra-verl",
+    "reference": "references/multi-turn.md",
+    "guide": "Fix rollout backend and tool schema for the installed verl version. Bound the number of turns and tool calls. Run a deterministic tool fixture and inspect message order, termination reason and action/reward alignment before training.",
+    "source": "https://verl.readthedocs.io/en/latest/sglang_multiturn/multiturn.html"
+  }
+]

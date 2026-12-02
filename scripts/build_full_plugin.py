@@ -1,8 +1,9 @@
-"""Build the private Codex collection from the ten pinned Git trees."""
+"""Build the private Codex collection from the eleven pinned Git trees."""
 import argparse
 import hashlib
 from fnmatch import fnmatchcase
 import json
+import posixpath
 import re
 import stat
 import subprocess
@@ -14,8 +15,9 @@ from pathlib import Path, PurePosixPath
 import full_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-FULL_REVISION = 7
+FULL_REVISION = 8
 SOURCES = {
+    "DietrichGebert/ponytail": "ponytail",
     "openai/plugins": "openai",
     "mattpocock/skills": "matt",
     "obra/superpowers": "superpowers",
@@ -66,6 +68,8 @@ def skill_target(source, path):
     parts = PurePosixPath(path).parts
     if parts[-1] != "SKILL.md":
         return None
+    if source == "ponytail" and len(parts) == 3 and parts[0] == "skills":
+        return parts[1].removeprefix("ponytail-"), 1
     if source in FIXED_SKILLS:
         return (parts[-2], 1) if path == FIXED_SKILLS[source] else None
     if source == "openai":
@@ -125,6 +129,9 @@ def direct_skill(name, description, source_path, body):
         "jobs subject to explicit authorization. For local tool paths, see `runtimes.local.json` "
         "in the source marketplace when present. Verify any upstream command before running it.\n\n"
     )
+    if name.startswith("ponytail-"):
+        intro += ("Codex integration: apply this method to the current deliverable. Session modes, hooks, "
+                  "config changes and installers are outside this method. See upstreams/ponytail/LICENSE.\n\n")
     return f"---\nname: {name}\ndescription: {header}\n---\n\n{intro}{body}".encode("utf-8")
 
 
@@ -169,11 +176,15 @@ def snapshot(archive, path, entry):
     with subprocess.Popen(["git", "cat-file", "--batch"], cwd=path, stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE) as process:
         for mode, blob, size, name in entries(path, revision):
+            if source == "ponytail" and name not in entry["files"]:
+                continue
             process.stdin.write((blob + "\n").encode("ascii"))
             process.stdin.flush()
             head = process.stdout.readline().decode("ascii").split()
             checked(head == [blob, "blob", str(size)], f"unexpected blob header for {source}/{name}")
             data = process.stdout.read(size)
+            if source == "ponytail":
+                checked(sha(data) == entry["files"][name], f"Ponytail checksum mismatch: {name}")
             checked(len(data) == size and process.stdout.read(1) == b"\n", "truncated Git blob")
             checked(hashlib.sha1(f"blob {size}\0".encode() + data).hexdigest() == blob,
                     f"Git blob integrity failed: {source}/{name}")
@@ -216,6 +227,8 @@ def snapshot(archive, path, entry):
                        "path": skill, "upstream": locator,
                        "upstream_sha256": sha(data), "skill_sha256": sha(adapted)})
     checked(bool(public), f"no selectable skills from {source}")
+    if source == "ponytail":
+        checked(count == len(entry["files"]), "missing locked Ponytail inputs")
     return {"id": source, "repository": url, "revision": revision, "license": entry["license"],
             "regular_files": count, "symlinks_recorded": links, "skills": public, "skipped": skipped}
 
@@ -273,19 +286,37 @@ def write_selector(archive, reports):
     return sum(bool(r["intents"]) for r in rows)
 
 
+def write_supplements(archive, reports):
+    skills = {s["name"]: s for report in reports for s in report["skills"]}
+    records = json.loads((ROOT / "full/reference-supplements.json").read_text(encoding="utf-8"))
+    for item in records:
+        original = skills[item["skill"]]["upstream"]
+        ref = item["reference"]
+        checked(f"]({ref})" in archive.read(original).decode("utf-8-sig"), f"stale supplement: {ref}")
+        location = posixpath.normpath(posixpath.join(posixpath.dirname(original), ref))
+        checked(location.startswith("/".join(original.split("/")[:2]) + "/")
+                and location not in archive.NameToInfo, f"supplement collision: {location}")
+        title = PurePosixPath(ref).stem.replace("-", " ").title()
+        content = f"# {title}\n\n{item['guide']}\n\nOriginal CER companion note. [Primary reference]({item['source']}).\n"
+        write_entry(archive, location, content.encode("utf-8"))
+        item.update(path=location, sha256=sha(content.encode("utf-8")), classification="original supplement")
+    write_entry(archive, "reference-supplements.json", json_bytes(records))
+
+
 def build(output, cache):
     portable = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
     identity = portable["name"]
     version = f"{portable['version']}-full.{FULL_REVISION}"
-    portable.update(version=version, description="Automatically select engineering and research methods from ten pinned sources.")
+    portable.update(version=version, description="Automatically select engineering and research methods from eleven pinned sources.")
     portable.pop("license", None)
     portable["extensions"]["com.openai"]["interface"]["displayName"] = "Codex Engineering Research Full"
     marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
     marketplace["name"] = "codex-engineering-research-full"
     marketplace["interface"]["displayName"] = "Codex Engineering Research Full"
     lock = json.loads((ROOT / "upstream.lock.json").read_text(encoding="utf-8"))
+    lock["sources"].append(json.loads((ROOT / "full/ponytail.lock.json").read_text(encoding="utf-8")))
     checked({row["repository"].removeprefix("https://github.com/") for row in lock["sources"]} == SOURCES.keys()
-            and len(lock["sources"]) == len(SOURCES), "upstream lock must pin the ten expected sources")
+            and len(lock["sources"]) == len(SOURCES), "upstream lock must pin the eleven expected sources")
     target = output / f"{identity}-{version}.zip"
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cer-full-", dir=output) as temporary:
@@ -304,6 +335,7 @@ def build(output, cache):
             registry = {"schema_version": 1, "plugin": identity, "version": version,
                         "distribution": "private local use; see per-source license information", "sources": reports}
             eligible = write_selector(archive, reports)
+            write_supplements(archive, reports)
             write_entry(archive, "upstream-provenance.json", json_bytes(registry))
             catalog = full_catalog.render(identity, version, reports)
             write_entry(archive, "skill-catalog.html", catalog)

@@ -11,11 +11,13 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MODES = {
-    "engineering": {"design", "diagnose", "implement", "review", "map", "plan", "evaluate"},
+    "engineering": {"minimize", "change-review", "repo-audit", "debt", "design", "diagnose", "implement", "review", "map", "plan", "evaluate"},
     "research": {"evidence", "literature", "recent", "evaluate", "plan"},
 }
 MODES["hybrid"] = MODES["engineering"] | MODES["research"]
 DEFAULT = {
+    "minimize": "ponytail-ponytail", "change-review": "ponytail-review",
+    "repo-audit": "ponytail-audit", "debt": "ponytail-debt",
     "design": "matt-domain-modeling", "diagnose": "superpowers-systematic-debugging",
     "implement": "superpowers-test-driven-development", "review": "addy-code-review-and-quality",
     "map": "graphify-graphify", "plan": "planning-planning-with-files",
@@ -83,6 +85,10 @@ def read(rows, identifier, compact=False, allowed=()):
     if hashlib.sha256(data).hexdigest() != row["sha256"]:
         raise ValueError("installed specialist checksum mismatch")
     cards = {
+        "ponytail-ponytail": "Trace the affected caller and contract. Check for an existing feature, native primitive or library already in use. Choose the smallest complete change and test its risky branch. Preserve accessibility, validation and error handling.",
+        "ponytail-review": "Read the changed code plus its callers. Trace one failure path; check data integrity, real load and test coverage. Rank concrete findings by impact with file, failure and fix. Report verified scope.",
+        "ponytail-audit": "Map entry points, dependencies and critical data flows. Sample risky paths for correctness and operating cost. Rank reproducible findings with evidence and the smallest corrective change. Keep this inspection read-only.",
+        "ponytail-debt": "Search tracked source for shortcut: and legacy ponytail: annotations. Inspect enclosing code, exclude generated or example matches, group real deferrals with location, consequence and removal condition. Report an empty ledger when no verified matches remain.",
         "superpowers-test-driven-development": "Write a regression test for the observable requirement. Run it and observe the intended failure. Make the smallest correct change, rerun, then refactor with tests green.",
         "matt-research": "Investigate the question against the primary source that owns each claim. Capture findings, citation, access date and limits in one Markdown artifact. For supplied sources read only the relevant section.",
         "addy-source-driven-development": "Verify the version-specific API contract against the official source. Cite the relevant section, document the design choice, and turn rejected alternatives or boundary cases into executable criteria.",

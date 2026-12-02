@@ -1,16 +1,17 @@
 # Codex Engineering Research
 
-Bản Full hiện tại là **1.1.0-full.7**. Báo cáo xác nhận và giới hạn kiểm thử nằm trong `docs/full7-release.md`.
+Bản cài đã nghiệm thu là **1.1.0-full.8**, gồm Ponytail và 19 ghi chú tham chiếu. Báo cáo tích hợp và giới hạn kiểm thử nằm trong `docs/full8-integration.md`.
 
-Repo tổng hợp **skill gốc từ 10 nguồn** thành một plugin Codex cục bộ. Trong bản Full có điều phối, người dùng mô tả đầu ra bằng ngôn ngữ tự nhiên. Codex chọn luồng Engineering, Research hoặc Research-to-Engineering, tra chuyên môn theo giai đoạn và đọc skill gốc sau khi kiểm tra checksum. Mỗi lượt tra trả về tối đa ba ứng viên. Các skill gốc vẫn có tên riêng trong picker.
+Repo tổng hợp **skill từ 11 nguồn** thành một plugin Codex cục bộ. Trong bản Full có điều phối, người dùng mô tả đầu ra bằng ngôn ngữ tự nhiên. Codex chọn luồng Engineering, Research hoặc Research-to-Engineering, tra chuyên môn theo giai đoạn và đọc skill gốc sau khi kiểm tra checksum. Mỗi lượt tra trả về tối đa ba ứng viên. Các skill gốc vẫn có tên riêng trong picker.
 
 | Thư mục hoặc tệp | Vai trò |
 |---|---|
 | `full/skills/engineering-research/` | Điểm vào tự động, metadata Codex và bộ tra cứu offline |
 | `full/eligibility.json`, `full/technologies.json` | Phương pháp theo giai đoạn và chuyên môn theo công nghệ |
+| `full/ponytail.lock.json`, `full/reference-supplements.json` | Nguồn, checksum Ponytail và ghi chú đối chiếu cho tham chiếu thiếu |
 | `full/extended-routes.json` | Quyết định cho từng skill trong 574 mục được rà bổ sung từ Full.4 |
 | `docs/full6-route-review.md` | Rà lại 240 skill của Full.5, kèm chuyên môn, quyền và lý do giữ gọi trực tiếp |
-| `upstream.lock.json`, `scripts/build_full_plugin.py` | Khóa mười revision và đóng gói bản Full |
+| `upstream.lock.json`, `scripts/build_full_plugin.py` | Khóa các revision và đóng gói bản Full |
 | `tests/check_full_plugin.py`, `tests/run_full_live.py` | Kiểm tra bản cài và chạy ba ca với Codex thật |
 | `skills/`, `src/cer/`, `contracts/`, `workflows/` | Implementation của bản portable |
 | `docs/`, `examples/`, `dist/` | Tài liệu, ví dụ và artifact cục bộ |

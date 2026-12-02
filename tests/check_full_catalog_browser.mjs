@@ -65,7 +65,7 @@ try {
   await until(() => evaluate('document.querySelectorAll("#tasks > li").length'), "catalog rendered");
   assert.equal(await evaluate('document.querySelectorAll("#tasks > li").length'), 13);
   assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 24);
-  assert.equal(await evaluate("JSON.parse(document.getElementById('catalog-data').textContent).skills.length"), 1049);
+  assert.equal(await evaluate("JSON.parse(document.getElementById('catalog-data').textContent).skills.length"), 1053);
   await evaluate('document.getElementById("more").click()');
   assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 48);
   await evaluate('document.getElementById("search").value="sua loi co kiem thu"; document.getElementById("search").dispatchEvent(new Event("input"))');
@@ -87,7 +87,7 @@ try {
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
   assert.deepEqual(errors, []);
-  console.log("Browser check passed: starter tasks, 1,049 indexed skills, paging, accent-insensitive search, group and source filters, copy, manual fallback and mobile width.");
+  console.log("Browser check passed: starter tasks, 1,053 indexed skills, paging, accent-insensitive search, group and source filters, copy, manual fallback and mobile width.");
 } finally {
   socket?.close();
   if (child.exitCode == null) {

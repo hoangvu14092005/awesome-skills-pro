@@ -2,12 +2,14 @@
   {
     "skill": "openai-mixpanel-headless-setup",
     "relative_reference": "../mixpanelyst/references/analytical-frameworks.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "openai-mixpanel-headless-setup",
     "relative_reference": "../mixpanelyst/references/python-api.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "openai-shopify-shopify-hydrogen",
@@ -42,88 +44,105 @@
   {
     "skill": "orchestra-constitutional-ai",
     "relative_reference": "references/constitution-design.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-constitutional-ai",
     "relative_reference": "references/cot-critique.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-constitutional-ai",
     "relative_reference": "references/rlaif-comparison.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-flash-attention",
     "relative_reference": "references/advanced-features.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-flash-attention",
     "relative_reference": "references/algorithm.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-llamaguard",
     "relative_reference": "references/benchmarks.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-llamaguard",
     "relative_reference": "references/custom-categories.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-llamaguard",
     "relative_reference": "references/deployment.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-mamba",
     "relative_reference": "references/mamba2-details.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-mamba",
     "relative_reference": "references/performance.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-mamba",
     "relative_reference": "references/selective-ssm.md",
     "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
-    "available_related_reading": "references/architecture-details.md, section Selective State Space Mechanism"
+    "available_related_reading": "references/architecture-details.md, section Selective State Space Mechanism",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-nemo-guardrails",
     "relative_reference": "references/colang-guide.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-nemo-guardrails",
     "relative_reference": "references/integrations.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-nemo-guardrails",
     "relative_reference": "references/performance.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-ray-train",
     "relative_reference": "references/custom-loops.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-ray-train",
     "relative_reference": "references/hyperparameter-tuning.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "orchestra-verl",
     "relative_reference": "references/multi-turn.md",
-    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it."
+    "disposition": "Missing supplemental reference in the pinned tree. Verify the claim from the primary source before relying on it.",
+    "resolution": "Full.8 adds an original CER companion note at this relative path with a primary reference; see full/reference-supplements.json."
   },
   {
     "skill": "ecc-ecc-tools-cost-audit",

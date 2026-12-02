@@ -1,12 +1,90 @@
 {
-  "design": ["matt-domain-modeling", "matt-codebase-design", "matt-to-spec", "matt-prototype", "addy-api-and-interface-design", "addy-spec-driven-development", "matt-grill-with-docs", "ecc-api-design", "ecc-design-system", "openai-build-ios-apps-swiftui-*", "openai-build-macos-apps-swiftui-*"],
-  "diagnose": ["superpowers-systematic-debugging", "addy-debugging-and-error-recovery", "addy-performance-optimization", "openai-build-web-apps-frontend-testing-debugging", "openai-build-ios-apps-*-performance", "ecc-*-testing"],
-  "implement": ["superpowers-test-driven-development", "addy-incremental-implementation", "addy-source-driven-development", "addy-accessibility-engineering", "matt-tdd", "ecc-*-testing", "openai-build-web-data-visualization-*", "openai-build-web-apps-*", "openai-build-ios-apps-swiftui-*", "openai-build-macos-apps-swiftui-*", "openai-plugin-creator"],
-  "review": ["addy-code-review-and-quality", "matt-code-review", "superpowers-verification-before-completion", "superpowers-receiving-code-review", "addy-accessibility-engineering", "addy-browser-testing-with-devtools", "addy-performance-optimization", "addy-observability-and-instrumentation", "openai-build-web-data-visualization-accessibility-*"],
-  "map": ["graphify-graphify", "matt-domain-modeling"],
-  "plan": ["planning-planning-with-files", "addy-planning-and-task-breakdown", "addy-context-engineering"],
-  "evidence": ["matt-research", "addy-source-driven-development", "ecc-scientific-thinking-literature-review", "ars-academic-research-suite"],
-  "literature": ["ars-academic-research-suite", "ecc-scientific-thinking-literature-review", "orchestra-ml-paper-writing"],
-  "recent": ["last30days-last30days", "matt-research"],
-  "evaluate": ["ecc-eval-harness", "orchestra-lm-evaluation-harness", "orchestra-*-evaluation", "ecc-ai-regression-testing", "addy-browser-testing-with-devtools"]
+  "design": [
+    "matt-domain-modeling",
+    "matt-codebase-design",
+    "matt-to-spec",
+    "matt-prototype",
+    "addy-api-and-interface-design",
+    "addy-spec-driven-development",
+    "matt-grill-with-docs",
+    "ecc-api-design",
+    "ecc-design-system",
+    "openai-build-ios-apps-swiftui-*",
+    "openai-build-macos-apps-swiftui-*"
+  ],
+  "diagnose": [
+    "superpowers-systematic-debugging",
+    "addy-debugging-and-error-recovery",
+    "addy-performance-optimization",
+    "openai-build-web-apps-frontend-testing-debugging",
+    "openai-build-ios-apps-*-performance",
+    "ecc-*-testing"
+  ],
+  "implement": [
+    "superpowers-test-driven-development",
+    "addy-incremental-implementation",
+    "addy-source-driven-development",
+    "addy-accessibility-engineering",
+    "matt-tdd",
+    "ecc-*-testing",
+    "openai-build-web-data-visualization-*",
+    "openai-build-web-apps-*",
+    "openai-build-ios-apps-swiftui-*",
+    "openai-build-macos-apps-swiftui-*",
+    "openai-plugin-creator"
+  ],
+  "review": [
+    "addy-code-review-and-quality",
+    "matt-code-review",
+    "superpowers-verification-before-completion",
+    "superpowers-receiving-code-review",
+    "addy-accessibility-engineering",
+    "addy-browser-testing-with-devtools",
+    "addy-performance-optimization",
+    "addy-observability-and-instrumentation",
+    "openai-build-web-data-visualization-accessibility-*"
+  ],
+  "map": [
+    "graphify-graphify",
+    "matt-domain-modeling"
+  ],
+  "plan": [
+    "planning-planning-with-files",
+    "addy-planning-and-task-breakdown",
+    "addy-context-engineering"
+  ],
+  "evidence": [
+    "matt-research",
+    "addy-source-driven-development",
+    "ecc-scientific-thinking-literature-review",
+    "ars-academic-research-suite"
+  ],
+  "literature": [
+    "ars-academic-research-suite",
+    "ecc-scientific-thinking-literature-review",
+    "orchestra-ml-paper-writing"
+  ],
+  "recent": [
+    "last30days-last30days",
+    "matt-research"
+  ],
+  "evaluate": [
+    "ecc-eval-harness",
+    "orchestra-lm-evaluation-harness",
+    "orchestra-*-evaluation",
+    "ecc-ai-regression-testing",
+    "addy-browser-testing-with-devtools"
+  ],
+  "minimize": [
+    "ponytail-ponytail"
+  ],
+  "change-review": [
+    "ponytail-review"
+  ],
+  "repo-audit": [
+    "ponytail-audit"
+  ],
+  "debt": [
+    "ponytail-debt"
+  ]
 }

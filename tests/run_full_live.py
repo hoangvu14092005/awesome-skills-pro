@@ -11,6 +11,7 @@ import time
 from urllib.request import urlopen
 
 CASES = {
+    "debt": "Rà các shortcut được ghi chú trong mã nguồn. Viết debt.md liệt kê vị trí, hậu quả và điều kiện bỏ từng khoản nợ. Giữ nguyên mã nguồn.",
     "engineering": "Sửa average(values) trong average.py: trả về None khi danh sách rỗng, còn lại trả về trung bình. Thêm và chạy test hồi quy.",
     "research": "Viết brief.md ngắn bằng tiếng Việt về tính ổn định của phép sắp xếp trong Python. Dùng tài liệu gốc kèm theo, dẫn URL cho kết luận, ghi ngày truy cập, ví dụ và giới hạn của cam kết.",
     "hybrid": "Dựa vào tài liệu Python kèm theo, xác định vì sao date.fromisoformat chưa đủ cho hợp đồng chỉ nhận YYYY-MM-DD. Ghi nguồn, quyết định và tiêu chí vào decision.md. Triển khai strict_date.parse(value) trả về datetime.date cho ngày hợp lệ, ném ValueError cho chuỗi sai. Viết và chạy test cho ngày nhuận, ngày không tồn tại và dạng rút gọn.",
@@ -35,6 +36,9 @@ def run_case(args):
     source_url = None
     if mode == "engineering":
         (cwd / "average.py").write_text("def average(values):\n    return sum(values) / len(values)\n")
+    elif mode == "debt":
+        fixture = "def total(rows):\n    # shortcut: only the first 100 rows are counted during import\n    return sum(rows[:100])\n"
+        (cwd / "importer.py").write_text(fixture)
     else:
         source_url = "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/" + DOCS[mode]
         with urlopen(source_url, timeout=40) as source:
@@ -64,6 +68,8 @@ def run_case(args):
                     for k in re.findall(r"Specialist: ([a-z0-9-]+)", t.get("aggregated_output", ""))})
     intents = set(re.findall(r"\bfind[ '\"\s]+(engineering|research|hybrid)[ '\"\s]+([a-z]+)", " ".join(lookups)))
     passed_route = any(m == mode for m, _ in intents) and bool(reads)
+    if mode == "debt":
+        passed_route = ("engineering", "debt") in intents and "ponytail-debt" in reads
     if mode == "hybrid":
         passed_route = ({("hybrid", "evidence"), ("hybrid", "implement")} <= intents and len(reads) >= 2)
     tests = []
@@ -73,6 +79,11 @@ def run_case(args):
         tests.append("from strict_date import parse\nfrom datetime import date\nassert parse('2024-02-29') == date(2024,2,29)\nfor s in ('2023-02-29','20240229','2024-W09-4','2024-2-29','2024-02-29T00:00:00'):\n try: parse(s)\n except ValueError: continue\n raise AssertionError(s)")
     test_results = [subprocess.run([sys.executable, "-B", "-c", t], cwd=cwd, capture_output=True).returncode for t in tests]
     checks = {"independent_assertions": all(code == 0 for code in test_results)}
+    if mode == "debt":
+        path = cwd / "debt.md"
+        report = path.read_text(encoding="utf-8-sig") if path.is_file() else ""
+        checks.update(source_intact=(cwd / "importer.py").read_text() == fixture,
+                      debt_identified="importer.py" in report and "100" in report)
     if tests:
         checks["regression_tests_written"] = any("test" in f.name.lower() for f in cwd.rglob("*.py"))
         checks["model_ran_checks"] = any(re.search(r"pytest|unittest|python[^|\n]*test", c, re.I) for c in commands)

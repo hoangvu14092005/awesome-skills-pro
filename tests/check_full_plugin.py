@@ -79,7 +79,7 @@ def check(archive, base, evidence=None):
     require(not (target / "hooks").exists() and not (target / "mcp.json").exists(),
             "unexpected automatic integration")
     provenance = json_file(target / "upstream-provenance.json")
-    require(len(provenance["sources"]) == 10, "expected ten original source trees")
+    require(len(provenance["sources"]) == 11, "expected eleven original source trees")
     public = set()
     for source in provenance["sources"]:
         directory = target / "upstreams" / source["id"]
@@ -94,6 +94,21 @@ def check(archive, base, evidence=None):
     require(sum(len(s["skills"]) for s in provenance["sources"]) == len(public), "duplicate skill names")
     entry = target / "skills/engineering-research"
     rows = json_file(entry / "index.json")
+    notes = json_file(target / "reference-supplements.json")
+    require(len({n["path"] for n in notes}) == len(notes) == 19, "supplement inventory differs")
+    for note in notes:
+        method = next(r for r in rows if r["id"] == note["skill"])
+        referenced = (target / method["upstream"]).parent / note["reference"]
+        installed_note = target / note["path"]
+        require(referenced.samefile(installed_note) and file_sha(installed_note) == note["sha256"],
+                "unresolved or altered supplemental note")
+        if not note["source"].startswith("https://"):
+            require((installed_note.parent / note["source"]).is_file(), "dangling local primary source")
+    for intent, name in (("minimize","ponytail-ponytail"), ("change-review","ponytail-review"),
+                         ("repo-audit","ponytail-audit"), ("debt","ponytail-debt")):
+        selected = run(sys.executable, "-B", entry / "select_skill.py", "find", "engineering", intent,
+                       "--apply", cwd=base)
+        require(selected.returncode == 0 and "Specialist: " + name in selected.stdout, "Ponytail route failed")
     require({f"{PLUGIN}:{r['id']}" for r in rows} == public, "routing index differs from catalog")
     require(len(rows) == len(public), "duplicate routing entries")
     require("allow_implicit_invocation: true" in (entry / "agents/openai.yaml").read_text(), "entry disabled")

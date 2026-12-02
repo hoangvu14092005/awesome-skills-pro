@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0-full.8
+
+- Add 19 original, source-linked companion notes at missing referenced paths with separate provenance and checksum verification.
+- Import four MIT-licensed Ponytail methods at ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10. Add bounded simplify, connected-change review, repository audit and shortcut-debt routes.
+- Clarify optional query syntax and reduce repeated inspection in the entry workflow. Add an event-based usage comparison tool and a live debt-ledger scenario.
+
+
 ## 1.1.0-full.7
 
 - Parse original skill descriptions as YAML during packaging. Keep normalized text, identity and content integrity auditable per specialist.

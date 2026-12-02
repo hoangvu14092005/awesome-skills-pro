@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory)][string]$TrialRoot,
     [Parameter(Mandatory)][string]$CodexExe,
-    [Parameter(Mandatory)][string]$Evidence
+    [Parameter(Mandatory)][string]$Evidence,
+    [ValidateSet('engineering','research','hybrid','debt')]
+    [string[]]$Cases = @('engineering','research','hybrid','debt')
 )
 # Windows authenticated trial. The package and installed cache are supplied by check_full_plugin.
 $ErrorActionPreference = 'Stop'
@@ -27,7 +29,7 @@ $markets = 'marketplaces={' + $name + '={source_type="local",source="' + $market
 New-Item -ItemType Junction -Path $alias -Target $installed | Out-Null
 try {
     $failed = @()
-    foreach ($mode in @('engineering','research','hybrid')) {
+    foreach ($mode in $Cases) {
         python -B (Join-Path $PSScriptRoot 'run_full_live.py') $mode --codex $CodexExe --config $plugins --config $markets --work (Join-Path $base "$name-$mode") --evidence (Join-Path $evidenceRoot "$mode.json")
         if ($LASTEXITCODE) { $failed += $mode }
     }
