@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repository": "https://github.com/openai/plugins",
+      "default_branch": "main",
+      "revision": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "license": "No root license found; permissions vary by component",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "b3681ebd15797bdee1d638c6520c7ba10a36e676760ea5c251530f53f843c852"
+        },
+        {
+          "path": ".agents/plugins/marketplace.json",
+          "sha256": "62ed7a1c906a7e486a84ee3f2f7eba048d075e360e355072e1b0823a128f432e"
+        },
+        {
+          "path": ".agents/skills/plugin-creator/SKILL.md",
+          "sha256": "d08b48a7ba8a9ac49a693997bc1a3d5282f76d11c5d26759d2eb2d3c439b26f4"
+        },
+        {
+          "path": ".agents/skills/plugin-creator/scripts/create_basic_plugin.py",
+          "sha256": "93d5c2ad186eccdcdea3dfa424bec933fba7493b9043f62530b8bf97e207861e"
+        },
+        {
+          "path": "plugins/github/.codex-plugin/plugin.json",
+          "sha256": "f4cc2f85283f50bc1afdb47f13fbd2f3b6724200ee222ba952a54772c88e1cf3"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/mattpocock/skills",
+      "default_branch": "main",
+      "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "345041d56cf1411b6b3ca1cc54014d26c563890f817f4cb9e2cb193dcd771a3e"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": ".claude-plugin/plugin.json",
+          "sha256": "5ac658336404c0b09a7c3f6d754a649fd7721cf1b5c604c36c6d62a96e8c81f7"
+        },
+        {
+          "path": ".github/workflows/check.yml",
+          "sha256": "34d6b0fdd267aa03f427e449275aa7bc31ffbe97086ab02c172a5a64b702f6d9"
+        },
+        {
+          "path": "scripts/check-frontmatter.mjs",
+          "sha256": "927bbb09063374f8a1ceca96c62543ce911ebc9fb407c03e1ac95ae75d60d0db"
+        },
+        {
+          "path": "skills/engineering/grill-with-docs/SKILL.md",
+          "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+        },
+        {
+          "path": "skills/engineering/domain-modeling/SKILL.md",
+          "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3"
+        },
+        {
+          "path": "skills/engineering/codebase-design/SKILL.md",
+          "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+        },
+        {
+          "path": "skills/engineering/to-tickets/SKILL.md",
+          "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1"
+        },
+        {
+          "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+          "sha256": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/obra/superpowers",
+      "default_branch": "main",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        {
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "925b862a7ee38f170f4595a33a1d3c1cecd5e944f271b30d98efa55919febab0"
+        },
+        {
+          "path": "scripts/package-codex-plugin.sh",
+          "sha256": "297c6f3e7c5ee9fabe2fe39765109a7a5e79e9b19c990775025586c5263121d4"
+        },
+        {
+          "path": "skills/writing-plans/SKILL.md",
+          "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a"
+        },
+        {
+          "path": "skills/executing-plans/SKILL.md",
+          "sha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5"
+        },
+        {
+          "path": "skills/test-driven-development/SKILL.md",
+          "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+        },
+        {
+          "path": "skills/systematic-debugging/SKILL.md",
+          "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202"
+        },
+        {
+          "path": "skills/verification-before-completion/SKILL.md",
+          "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/addyosmani/agent-skills",
+      "default_branch": "main",
+      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7"
+        },
+        {
+          "path": "plugin.json",
+          "sha256": "a5104d2278fed0f905539b136508fcd09e35fdda5952bb0dd7a3bdedacf32aab"
+        },
+        {
+          "path": ".github/workflows/test-plugin-install.yml",
+          "sha256": "2ad317843661d0ad8de84f8e90eab92025d0aa64bbb278e629f94b6f626852d7"
+        },
+        {
+          "path": "scripts/validate-skills.js",
+          "sha256": "29c71e4004a379100b36bf5096bf2deac9d929940988d3c0c6c7a9e91f29d56b"
+        },
+        {
+          "path": "skills/security-and-hardening/SKILL.md",
+          "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b"
+        },
+        {
+          "path": "skills/accessibility-engineering/SKILL.md",
+          "sha256": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe"
+        },
+        {
+          "path": "skills/performance-optimization/SKILL.md",
+          "sha256": "5f1e070d962230de8bab53768da2a72300a4ea2f11a7a81bbdf5b0e3c297d0e0"
+        },
+        {
+          "path": "skills/api-and-interface-design/SKILL.md",
+          "sha256": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0"
+        },
+        {
+          "path": "skills/ci-cd-and-automation/SKILL.md",
+          "sha256": "db0d56d0c442442cc63bf7bc746ec71229535537e1c836309dfe5ece7c273b36"
+        },
+        {
+          "path": "skills/observability-and-instrumentation/SKILL.md",
+          "sha256": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc"
+        },
+        {
+          "path": "skills/shipping-and-launch/SKILL.md",
+          "sha256": "1d16f1baf1a43401f65c8b97525770478d347fd66f4504e043b90d966eebfb1f"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/mvanhorn/last30days-skill",
+      "default_branch": "main",
+      "revision": "d82c139d808e7bf707c77253cc3b90a040f3764a",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "151c3c5ae10678373a143684dc522323b80d892631d36c6c18789f70bc8bbc8d"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab"
+        },
+        {
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "58fdf4fdfa8b9c0eb844d956cd347076fe96fc56b715f191dd1df346b6c59338"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "sha256": "9696435c556a4f26c208e31f6c4bd4346e7a7d2ea90876aece228b34b4d102f8"
+        },
+        {
+          "path": "skills/last30days/SKILL.md",
+          "sha256": "f748948b9f6580d729fc5cf70aa0f7697402e21329d054af8385ae501c695f5f"
+        },
+        {
+          "path": "skills/last30days/scripts/last30days.py",
+          "sha256": "faa564c4589d6858d9be7c0b58a97ce141e677955eb05b238284895d4c83b3f4"
+        },
+        {
+          "path": "skills/last30days/references/discovery.md",
+          "sha256": "add4aa7763ec20c4249b259e7e1714e720ce0e6aa1f1c4ef1ddb1a269f549726"
+        },
+        {
+          "path": "skills/last30days/references/synthesis.md",
+          "sha256": "97962128515659ca6e6a082660cb0b19d8bed7fc86f2c239d34282d6469e7c8f"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/Imbad0202/academic-research-skills-codex",
+      "default_branch": "main",
+      "revision": "d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b",
+      "license": "CC-BY-NC-4.0",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "05aeb2e1463afc639e4dd50dd2ea75d65de9c5fed640819902070c795fb3b03f"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "b3848009d12a173f549ef98d9ee486e64459e8eb5d9f895bff53782b4aa86d7c"
+        },
+        {
+          "path": "plugins/ars-codex/.codex-plugin/plugin.json",
+          "sha256": "93a167c000071f7458ed87cb0b652303e6523731328a3cdfd2a4676152db4a2b"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/SKILL.md",
+          "sha256": "6cd35876cf110cfe36bdcba67250b52951147afceee226617685780d7553e48e"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/LICENSE",
+          "sha256": "b3848009d12a173f549ef98d9ee486e64459e8eb5d9f895bff53782b4aa86d7c"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/LICENSE.academic-research-skills",
+          "sha256": "b3848009d12a173f549ef98d9ee486e64459e8eb5d9f895bff53782b4aa86d7c"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/MODE_REGISTRY.md",
+          "sha256": "b34242e4724a50d87c75d6b4946a99815ec649888e22b59d4d47c9eb098d6bea"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/.github/workflows/pytest.yml",
+          "sha256": "d087d25bf486708d8f4b504353ec3419f1e0d677a7ad4c79003e0f9910158522"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/academic-paper-reviewer/WORKFLOW.md",
+          "sha256": "f65faaf1414f95c729307af7604ef253bb93ccf80484af61bc9f390b68141bd6"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/deep-research/WORKFLOW.md",
+          "sha256": "9bd749a30a61db5abc8d387673d4bb2b38f16858f022a84752e2eeb3bea72ed9"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/academic-paper/WORKFLOW.md",
+          "sha256": "4bca35b83fefac1ed5b662698e253453ea3c33adc635a5e29106cc4953cea87c"
+        },
+        {
+          "path": "plugins/ars-codex/skills/academic-research-suite/ars/scripts/_e4_evidence.py",
+          "sha256": "77dec84a0d59a567d2fd4b13ef94e04805b228a0208d0479f0bf196125b6d37a"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "default_branch": "main",
+      "revision": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "d5442649de72ecd33a9e90e820d76d5d5fe658777d39f1f8977641e1d264f3bb"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "80b5899a9ab121a2d4aae63724f0c11defba7f23da487086932bb9abfb0f2a00"
+        },
+        {
+          "path": "package.json",
+          "sha256": "e5a0b1d65adfdce953851d2ad7af9cad708073330bcf05f430093383011b3214"
+        },
+        {
+          "path": ".github/workflows/check-inventory.yml",
+          "sha256": "1099dc6a270210c7fbcdfe52d2696cf5de4f1b18a90770d5f90ccf5427dd161b"
+        },
+        {
+          "path": "scripts/check-inventory.sh",
+          "sha256": "5c759f151098e406cb8cb2e0b682f5f95210ff50be3c457f228c57cc5e732015"
+        },
+        {
+          "path": "10-optimization/ml-training-recipes/SKILL.md",
+          "sha256": "1cb661b0d3bac57ffed65075707a9079ac23123a5a597700e85c05e03e166a57"
+        },
+        {
+          "path": "11-evaluation/lm-evaluation-harness/SKILL.md",
+          "sha256": "891b77bc09118393f9bd1235404ee3f0cf412f56e57dc4b454e2fbd8fd507bc3"
+        },
+        {
+          "path": "12-inference-serving/llama-cpp/SKILL.md",
+          "sha256": "d74caa45483f5b3c6bd6267e39b444627989ff90fdb84b6c2e7c3da4ddf143ef"
+        },
+        {
+          "path": "0-autoresearch-skill/SKILL.md",
+          "sha256": "b7ca0d7a6e905da85a8b494d3fe398ac78eaa278854f67b50a34f2b37a9a2b78"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/Graphify-Labs/graphify",
+      "default_branch": "v8",
+      "revision": "d249de367088771edfe9acbc9613583899cafc89",
+      "license": "Apache-2.0 at root; separate MIT notice also present",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "753adf72b9524e2e1c8fde15a78ab8c8c6cb728a737cc2b742aac6a620c15476"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a"
+        },
+        {
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "75c5e9c75046eb703c4d37ae2dc4e8b42b3b47f232209ec1ec94c9d1a3508106"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "d3d8193f83d799f19d8831050a8a67d95a41690715da5c51c620a96fa130fdc9"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "ac87d805ccb2024fc57bba5cb7fb6515c03891cf56655248830078d471d42494"
+        },
+        {
+          "path": "graphify/affected.py",
+          "sha256": "211ceb1d3b5f639c4fdda19e742b5143ca8eaab5e7aea702df286f34812c229a"
+        },
+        {
+          "path": "graphify/build.py",
+          "sha256": "c356354b0ecf1bb3d01f466b8e346dc52e308f105b8bced958c22259ddc4beb4"
+        },
+        {
+          "path": "graphify/extract.py",
+          "sha256": "153d18e4cecc7e8353c7380b970bbe338d5dcfca907c02e212108cfb42cf90de"
+        },
+        {
+          "path": "graphify/cli.py",
+          "sha256": "16e8ecdb66da237c8ad55d5fdcedc2f245f81a6073d3a6b312489b8b9b83ac0b"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/OthmanAdi/planning-with-files",
+      "default_branch": "master",
+      "revision": "fcd8e8c6657043b540e92665af2dff56237aa221",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "d101d20125ad79b86ea8a266d570f706aeec5ccfd3e26a3f6eba92c1b3a2513f"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "4f2e5ecfaa4e0833621cfe54c0bdc2f60f086c0925540d7bdc713517eafb3c84"
+        },
+        {
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "81a01a2bb34660c6afb5bbf0d32d6f33120159bb1e2af7ed4d363e0e28948b53"
+        },
+        {
+          "path": ".github/workflows/tests.yml",
+          "sha256": "7016757b67969973ec4dd4e9bb3744fcda17fe35179db25475437043107826ce"
+        },
+        {
+          "path": "skills/planning-with-files/SKILL.md",
+          "sha256": "9834c06eb49d02b8d5ab9112ec72799f9f3eefedea012179256fe1bda218583d"
+        },
+        {
+          "path": "scripts/session-catchup.py",
+          "sha256": "58541de7ad17eaead07ba0600169b3ef2656ce628a284f7d37be90fe465a5094"
+        },
+        {
+          "path": "scripts/set-active-plan.sh",
+          "sha256": "351778753db8ecb5ec4b698e2782c63b49b20b5168aebd9f1c043959c3b110bd"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/affaan-m/ECC",
+      "default_branch": "main",
+      "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "license": "MIT",
+      "classification": "reference",
+      "redistributed": false,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+        },
+        {
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "09d1f838f55e4463aa9da6673f812edc33952572e3425eb77dee9ec31280d424"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "10e9e75b244a1f2e1d166a4a2ac125be9d8756ac2ee57fa0837f48a2a5da972f"
+        },
+        {
+          "path": "scripts/ci/evaluate-context-routing.js",
+          "sha256": "7e4499415754e58af22bc4eee284a30e8a8b36453fa68abc2f720004e77e65fb"
+        },
+        {
+          "path": "scripts/ci/validate-skill-host-compat.js",
+          "sha256": "f2443ea0c60bf147c998e02ae7aa699d5a423052a826ef199a995ae562e23510"
+        },
+        {
+          "path": ".agents/skills/strategic-compact/SKILL.md",
+          "sha256": "bf1429dbc4ece055ba2ff79b9dc3e926cfa1a39101a88ee8467de062d1a0e7f3"
+        },
+        {
+          "path": ".agents/skills/agent-introspection-debugging/SKILL.md",
+          "sha256": "5357d123cf8cee6dc2e901542a28a19d7ee9e939e34528d27987897318bcfbf6"
+        },
+        {
+          "path": ".agents/skills/eval-harness/SKILL.md",
+          "sha256": "49a5a10975860bb2d7e3c4e260ff19b6580e43f5fbc7770b32dece02dde48e49"
+        }
+      ]
+    }
+  ]
+}

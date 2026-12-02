@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex Engineering Research"
+  short_description: "Engineer, research, test, and preserve evidence in one workflow"
+  default_prompt: "Apply the relevant Codex Engineering Research workflow to my task."
+policy:
+  allow_implicit_invocation: true

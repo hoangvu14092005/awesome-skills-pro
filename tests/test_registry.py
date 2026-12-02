@@ -1,0 +1,35 @@
+import unittest
+
+from support import ROOT
+from cer.core import CerError
+from cer.registry import registry, route, stage_for
+
+
+class RegistryTests(unittest.TestCase):
+    def test_short_modes_and_optional_stage_rules(self):
+        short = route(selected=["diagnosis"], short=True)
+        self.assertEqual([m["id"] for m in short["modules"]], ["verification", "diagnosis"])
+        self.assertEqual(short["exit_outputs_any_of"], [])
+        engineering = route("ENGINEERING")
+        self.assertEqual(engineering["stage"], "requirements")
+        verification = route("ENGINEERING", "verification")
+        self.assertEqual(verification["exit_outputs_all"], ["verification", "engineering_handoff"])
+        discovery = route("RESEARCH", "discovery", ["recent-discovery", "literature"])
+        self.assertEqual(discovery["exit_outputs_any_of"], ["source_log"])
+        hybrid = route("RESEARCH-TO-ENGINEERING", "decision")
+        self.assertEqual([row["id"] for row in hybrid["modules"]], ["design", "handoff"])
+        self.assertEqual(hybrid["exit_outputs_any_of"], ["research_handoff"])
+        with self.assertRaises(CerError):
+            route("RESEARCH", "discovery")
+        with self.assertRaises(CerError):
+            route("ENGINEERING", "implementation", ["academic-writing"])
+
+    def test_public_entry_uses_registry_tools_and_module_contracts(self):
+        entry = (ROOT / "skills/cer-workflow/SKILL.md").read_text(encoding="utf-8")
+        for ref in ("capabilities.json", "route --short", "--mode MODE --stage STAGE", "read-only"):
+            self.assertIn(ref, entry)
+        for capability in registry()["capabilities"]:
+            content = (ROOT / capability["module"]).read_text(encoding="utf-8")
+            for token in ("**Input**", "**Output**", "**Owner**", "**Dependency**", "**Exit**"):
+                self.assertIn(token, content, capability["id"])
+        self.assertEqual(stage_for("RESEARCH")["owner"], "coordinator")

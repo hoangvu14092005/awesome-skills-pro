@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "stages": {
+    "ENGINEERING": [
+      {
+        "id": "requirements",
+        "owner": "coordinator",
+        "required": [
+          "requirements"
+        ],
+        "outputs": [
+          "requirements"
+        ],
+        "optional": [
+          "diagnosis",
+          "codebase"
+        ]
+      },
+      {
+        "id": "design",
+        "owner": "coordinator",
+        "required": [
+          "design",
+          "plan"
+        ],
+        "outputs": [
+          "design"
+        ],
+        "optional": [
+          "codebase"
+        ]
+      },
+      {
+        "id": "implementation",
+        "owner": "coordinator",
+        "required": [
+          "implementation"
+        ],
+        "outputs": [
+          "diff"
+        ],
+        "optional": [
+          "diagnosis",
+          "codebase",
+          "experiment"
+        ]
+      },
+      {
+        "id": "verification",
+        "owner": "coordinator",
+        "required": [
+          "verification",
+          "handoff"
+        ],
+        "outputs": [
+          "verification",
+          "engineering_handoff"
+        ],
+        "all_outputs": true,
+        "optional": [
+          "diagnosis",
+          "experiment"
+        ]
+      },
+      {
+        "id": "review",
+        "owner": "coordinator",
+        "required": [
+          "production-review"
+        ],
+        "outputs": [
+          "review_report"
+        ],
+        "optional": []
+      },
+      {
+        "id": "complete",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [],
+        "optional": []
+      }
+    ],
+    "RESEARCH": [
+      {
+        "id": "question",
+        "owner": "coordinator",
+        "required": [
+          "plan"
+        ],
+        "outputs": [
+          "research_protocol"
+        ],
+        "optional": [
+          "ml-methods"
+        ]
+      },
+      {
+        "id": "discovery",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [
+          "source_log"
+        ],
+        "optional": [
+          "recent-discovery",
+          "literature"
+        ],
+        "choose_any": [
+          "recent-discovery",
+          "literature"
+        ]
+      },
+      {
+        "id": "evidence",
+        "owner": "coordinator",
+        "required": [
+          "evidence"
+        ],
+        "outputs": [
+          "claim_ledger"
+        ],
+        "optional": []
+      },
+      {
+        "id": "synthesis",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [
+          "research_brief",
+          "experiment_report"
+        ],
+        "optional": [
+          "experiment",
+          "academic-writing",
+          "ml-methods"
+        ],
+        "choose_any": [
+          "academic-writing",
+          "experiment"
+        ]
+      },
+      {
+        "id": "review",
+        "owner": "coordinator",
+        "required": [
+          "verification",
+          "academic-writing"
+        ],
+        "outputs": [
+          "citation_review"
+        ],
+        "optional": []
+      },
+      {
+        "id": "complete",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [],
+        "optional": []
+      }
+    ],
+    "RESEARCH-TO-ENGINEERING": [
+      {
+        "id": "question",
+        "owner": "coordinator",
+        "required": [
+          "plan"
+        ],
+        "outputs": [
+          "research_protocol"
+        ],
+        "optional": [
+          "ml-methods"
+        ]
+      },
+      {
+        "id": "discovery",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [
+          "source_log"
+        ],
+        "optional": [
+          "recent-discovery",
+          "literature"
+        ],
+        "choose_any": [
+          "recent-discovery",
+          "literature"
+        ]
+      },
+      {
+        "id": "evidence",
+        "owner": "coordinator",
+        "required": [
+          "evidence"
+        ],
+        "outputs": [
+          "claim_ledger"
+        ],
+        "optional": []
+      },
+      {
+        "id": "decision",
+        "owner": "coordinator",
+        "required": [
+          "design",
+          "handoff"
+        ],
+        "outputs": [
+          "research_handoff"
+        ],
+        "optional": [
+          "ml-methods",
+          "codebase"
+        ]
+      },
+      {
+        "id": "implementation",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [
+          "diff",
+          "experiment_report"
+        ],
+        "optional": [
+          "experiment",
+          "ml-methods",
+          "diagnosis",
+          "codebase",
+          "implementation"
+        ],
+        "choose_any": [
+          "implementation",
+          "experiment"
+        ]
+      },
+      {
+        "id": "verification",
+        "owner": "coordinator",
+        "required": [
+          "verification",
+          "handoff"
+        ],
+        "outputs": [
+          "verification",
+          "engineering_handoff"
+        ],
+        "all_outputs": true,
+        "optional": [
+          "diagnosis",
+          "experiment"
+        ]
+      },
+      {
+        "id": "review",
+        "owner": "coordinator",
+        "required": [
+          "production-review"
+        ],
+        "outputs": [
+          "review_report"
+        ],
+        "optional": []
+      },
+      {
+        "id": "complete",
+        "owner": "coordinator",
+        "required": [],
+        "outputs": [],
+        "optional": []
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "package",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "operations-lead",
+      "module": "workflows/operations/package.md",
+      "sources": [
+        "openai/plugins"
+      ],
+      "input": "Install the single artifact and verify its local identity.",
+      "output": "Package receipt plus Codex discovery.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_package.py",
+        "tests/test_codex.py"
+      ]
+    },
+    {
+      "id": "requirements",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/requirements.md",
+      "sources": [
+        "mattpocock/skills"
+      ],
+      "input": "Request and existing conventions.",
+      "output": "Requirement IDs, domain terms, examples and acceptance criteria.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_registry.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "design",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/design.md",
+      "sources": [
+        "mattpocock/skills",
+        "addyosmani/agent-skills"
+      ],
+      "input": "Requirements, constraints and call sites.",
+      "output": "Decision, interface, migration and reversible slices.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "plan",
+      "status": "merged",
+      "classification": "original implementation",
+      "owner": "shared-lead",
+      "module": "workflows/shared/plan.md",
+      "sources": [
+        "obra/superpowers",
+        "OthmanAdi/planning-with-files",
+        "mattpocock/skills"
+      ],
+      "input": "Acceptance criteria and stage prerequisites.",
+      "output": "One plan with checkpoints and owner.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "implementation",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/implementation.md",
+      "sources": [
+        "obra/superpowers",
+        "mattpocock/skills"
+      ],
+      "input": "Approved scope, design and runnable baseline.",
+      "output": "Diff and requirement-to-test mapping.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "status": "merged",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/diagnosis.md",
+      "sources": [
+        "obra/superpowers",
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Symptom, reproducer and baseline.",
+      "output": "Cause, narrow fix and regression evidence.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "verification",
+      "status": "merged",
+      "classification": "original implementation",
+      "owner": "shared-lead",
+      "module": "workflows/shared/verification.md",
+      "sources": [
+        "obra/superpowers",
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Acceptance criteria and observed evidence.",
+      "output": "Gate report with open evidence gaps.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "production-review",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/production-review.md",
+      "sources": [
+        "addyosmani/agent-skills"
+      ],
+      "input": "Verified implementation and risk context.",
+      "output": "Severity and evidence across applicable production dimensions.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "recent-discovery",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "research-lead",
+      "module": "workflows/research/recent.md",
+      "sources": [
+        "mvanhorn/last30days-skill"
+      ],
+      "input": "Question, date window, providers and budget.",
+      "output": "Dated discovery leads and provider coverage.",
+      "dependencies": [
+        "network"
+      ],
+      "tests": [
+        "tests/test_research.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "literature",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "research-lead",
+      "module": "workflows/research/literature.md",
+      "sources": [
+        "Imbad0202/academic-research-skills-codex"
+      ],
+      "input": "Question and inclusion criteria.",
+      "output": "Search log, screen decisions and extracted study details.",
+      "dependencies": [
+        "network"
+      ],
+      "tests": [
+        "tests/test_research.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "evidence",
+      "status": "merged",
+      "classification": "original implementation",
+      "owner": "research-lead",
+      "module": "workflows/research/evidence.md",
+      "sources": [
+        "mvanhorn/last30days-skill",
+        "Imbad0202/academic-research-skills-codex",
+        "Orchestra-Research/AI-Research-SKILLs"
+      ],
+      "input": "Retrieved sources or real experiment records.",
+      "output": "Verified claim ledger with uncertainty and limitations.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_research.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "academic-writing",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "research-lead",
+      "module": "workflows/research/writing.md",
+      "sources": [
+        "Imbad0202/academic-research-skills-codex"
+      ],
+      "input": "Claims, methods, corpus and audience.",
+      "output": "Citation-checked brief or paper and critical review.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_research.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "experiment",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "experiments-lead",
+      "module": "workflows/experiments/protocol.md",
+      "sources": [
+        "Orchestra-Research/AI-Research-SKILLs"
+      ],
+      "input": "Hypothesis, resources and comparison.",
+      "output": "Reproducible runs, baseline, metrics and outcome.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_experiment.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "ml-methods",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "experiments-lead",
+      "module": "workflows/experiments/methods.md",
+      "sources": [
+        "Orchestra-Research/AI-Research-SKILLs"
+      ],
+      "input": "Task, data, model constraints and baseline.",
+      "output": "Training/inference choice and evaluation protocol.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_experiment.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "codebase",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "codebase-lead",
+      "module": "workflows/codebase/index.md",
+      "sources": [
+        "Graphify-Labs/graphify"
+      ],
+      "input": "Workspace and dependency question.",
+      "output": "Fresh Python structure/import graph and bounded impact query.",
+      "dependencies": [
+        "python",
+        "git"
+      ],
+      "tests": [
+        "tests/test_graph.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "state",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "shared-lead",
+      "module": "workflows/shared/state.md",
+      "sources": [
+        "OthmanAdi/planning-with-files"
+      ],
+      "input": "Task ID, workspace, coordinator session and artifact paths.",
+      "output": "Validated durable task and explicit resume or transfer.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_codex.py"
+      ]
+    },
+    {
+      "id": "handoff",
+      "status": "merged",
+      "classification": "original implementation",
+      "owner": "shared-lead",
+      "module": "workflows/shared/handoff.md",
+      "sources": [
+        "OthmanAdi/planning-with-files",
+        "Imbad0202/academic-research-skills-codex",
+        "obra/superpowers"
+      ],
+      "input": "Verified claims or requirement/test evidence.",
+      "output": "One validated typed handoff.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_scenarios.py"
+      ]
+    },
+    {
+      "id": "context",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "operations-lead",
+      "module": "workflows/operations/context.md",
+      "sources": [
+        "affaan-m/ECC"
+      ],
+      "input": "Task checkpoint and current evidence needs.",
+      "output": "Small context packet and harness diagnosis.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_state.py",
+        "tests/test_runtime.py"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "operations-lead",
+      "module": "workflows/operations/maintenance.md",
+      "sources": [
+        "affaan-m/ECC",
+        "openai/plugins"
+      ],
+      "input": "Package, tools and pinned reference audit.",
+      "output": "Doctor results and auditable deterministic build.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_package.py",
+        "tests/test_runtime.py",
+        "tests/test_codex.py"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "sources": [
+        "openai/plugins"
+      ],
+      "capability": "Unrelated service catalog and scaffold code",
+      "reason": "Packaging is implemented against the official schema. Catalog services are unrelated and the scaffold has no confirmed root license."
+    },
+    {
+      "sources": [
+        "mattpocock/skills",
+        "obra/superpowers",
+        "addyosmani/agent-skills",
+        "mvanhorn/last30days-skill",
+        "Imbad0202/academic-research-skills-codex",
+        "Orchestra-Research/AI-Research-SKILLs",
+        "Graphify-Labs/graphify",
+        "OthmanAdi/planning-with-files",
+        "affaan-m/ECC"
+      ],
+      "capability": "Upstream installers, registrations, autonomous loops, startup jobs, external-agent carriers and duplicate routers or state writers",
+      "reason": "The single Codex coordinator owns this scope."
+    },
+    {
+      "sources": [
+        "Graphify-Labs/graphify"
+      ],
+      "capability": "Semantic and multi-language graph backend",
+      "reason": "The shipped deterministic graph supports Python source. Other languages use source-native tools and explicit degraded coverage; no semantic index is claimed."
+    },
+    {
+      "sources": [
+        "mvanhorn/last30days-skill",
+        "Imbad0202/academic-research-skills-codex"
+      ],
+      "capability": "Proprietary social APIs, private browsing sessions and commercial literature databases",
+      "reason": "The workflow can use authorized Codex tools and accepts explicit source gaps. Shipped direct adapters cover GitHub, arXiv and Crossref."
+    },
+    {
+      "sources": [
+        "Orchestra-Research/AI-Research-SKILLs"
+      ],
+      "capability": "Bundled models, paid or GPU runs and third-party tool catalog",
+      "reason": "The protocol supports larger runs with separately authorized resources. The shipped reproducibility example is CPU-only."
+    }
+  ],
+  "short": {
+    "owner": "coordinator",
+    "id": "short",
+    "optional": [
+      "diagnosis",
+      "production-review",
+      "recent-discovery",
+      "literature",
+      "evidence",
+      "academic-writing",
+      "context",
+      "maintenance",
+      "package",
+      "codebase"
+    ],
+    "outputs": [],
+    "required": [
+      "verification"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.7'
+          enable-cache: false
+      - run: uv lock --check
+      - run: python scripts/cer.py validate
+      - run: python -B -m unittest discover -s tests -v
+  build:
+    needs: source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python scripts/cer.py build
+      - run: python scripts/cer.py build --output "$RUNNER_TEMP/rebuild"
+      - run: cmp dist/*.zip "$RUNNER_TEMP"/rebuild/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cer-release
+          path: dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cer-scenario-harness
+          path: |
+            tests/support.py
+            tests/test_state.py
+            tests/test_scenarios.py
+            tests/test_codex.py
+  artifact:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cer-release
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: cer-scenario-harness
+          path: harness
+      - name: Install pinned Codex CLI for artifact acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/cer-codex"
+          mkdir -p "$runtime"
+          cd "$runtime"
+          curl -fsSL --max-time 120 https://registry.npmjs.org/@openai/codex/-/codex-0.171.0-alpha.13.2-linux-x64.tgz -o codex.tgz
+          actual=$(openssl dgst -sha512 -binary codex.tgz | openssl base64 -A)
+          test "$actual" = '5xC8iv+0ttz0EiQOfPBRnxWvtxqae0aYZ3l+Q7fsXTNLZbQ2+C0DXBCe8rp5wWrPIF/9qpKHuLwssiR+/hXO6g=='
+          tar xzf codex.tgz
+          echo "$runtime/package/vendor/x86_64-unknown-linux-musl/bin" >> "$GITHUB_PATH"
+      - name: Verify without a source checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$PWD/release"
+          (cd "$release" && sha256sum --check ./*.zip.sha256)
+          python -m zipfile -e "$release"/*.zip "$RUNNER_TEMP/plugin"
+          schema="$RUNNER_TEMP/agent-plugins-1.0.0.json"
+          curl -fsSL --max-time 30 https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o "$schema"
+          echo "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883  $schema" | sha256sum --check
+          python "$RUNNER_TEMP/plugin/scripts/cer.py" validate --artifact --manifest-schema "$schema"
+          python "$RUNNER_TEMP/plugin/scripts/cer.py" verify-archive "$release"/*.zip --extract-to "$RUNNER_TEMP/verified"
+          export CER_ACCEPTANCE_ROOT="$RUNNER_TEMP/verified"
+          export CER_SCENARIO_HELPER="$CER_ACCEPTANCE_ROOT/scripts/cer.py"
+          export CER_TEST_ARCHIVE=$(find "$release" -maxdepth 1 -name '*.zip' -print -quit)
+          export CER_RUN_CODEX=1
+          export CER_STRICT_DISCOVERY=1
+          export CER_CODEX_EVIDENCE="$PWD/codex-acceptance.json"
+          python -B -m unittest discover -s harness -v
+          cd "$RUNNER_TEMP"
+          python "$CER_SCENARIO_HELPER" experiment-smoke --seed 42
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codex-acceptance
+          path: codex-acceptance.json

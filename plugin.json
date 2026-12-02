@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-engineering-research",
+  "version": "1.0.0",
+  "description": "Evidence-based software engineering, technical research and reproducible experiments in Codex.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codex Engineering Research",
+        "shortDescription": "Engineering, research and reproducible experiments",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
