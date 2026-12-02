@@ -105,6 +105,10 @@ def validate_root(root, source=False, manifest_schema=None):
                 f"forbidden release input: {name}")
         file = contained(root, name)
         fail_if(not file.is_file() or not file.stat().st_size, f"missing or empty allowlisted file: {name}")
+        if file.suffix == ".png":
+            fail_if(not file.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),
+                    f"invalid PNG release input: {name}")
+            continue
         text = file.read_text(encoding="utf-8")
         forbidden = r"(?i)(?:[A-Z]:[\\/](?:Users|VuLapTrinh2)[\\/]|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[a-zA-Z0-9_-]{32,})"
         fail_if(re.search(forbidden, text), f"possible private path or secret in release input: {name}")
@@ -173,7 +177,10 @@ def build(root=ROOT, output=None, source=True):
     out.mkdir(parents=True, exist_ok=True)
     stem = f"{IDENTITY}-{version}"
     archive = out / f"{stem}.zip"
-    files = {name: contained(root, name).read_text(encoding="utf-8").encode("utf-8") for name in names}
+    files = {}
+    for name in names:
+        path = contained(root, name)
+        files[name] = path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
     with tempfile.NamedTemporaryFile(dir=out, prefix=".cer-build-", delete=False) as stream:
         staging = Path(stream.name)
     try:

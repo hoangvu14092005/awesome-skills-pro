@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+  <title id="title">Kiến trúc Codex Engineering Research Full</title>
+  <desc id="desc">Yêu cầu đi vào Codex và một skill điều phối. Helper tìm phương pháp trong registry, xác minh checksum và đọc tài nguyên từ 11 nguồn. Kết quả được tạo trong workspace dự án.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#006454" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#192526}
+      .heading{font-size:26px;font-weight:700}
+      .label{font-size:20px;font-weight:700}
+      .body{font-size:17px;fill:#465a5b}
+      .box{fill:#fff;stroke:#c9d6d2;stroke-width:1.5}
+      .flow{fill:none;stroke:#006454;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="670" rx="20" fill="#f5f8f6"/>
+  <text x="40" y="53" class="heading">Một plugin · Chọn phương pháp theo công việc</text>
+  <text x="40" y="84" class="body">Nạp chuyên môn khi cần, kiểm tra đầu ra trong workspace của dự án.</text>
+  <rect x="40" y="125" width="250" height="130" rx="14" class="box"/>
+  <text x="62" y="164" class="label">Yêu cầu của bạn</text>
+  <text x="62" y="197" class="body">Mục tiêu, phạm vi, tiêu chí</text>
+  <text x="62" y="225" class="body">Ngôn ngữ tự nhiên</text>
+  <path d="M290 190H342" class="flow"/>
+  <rect x="345" y="125" width="350" height="130" rx="14" fill="#e1f4ec" stroke="#006454" stroke-width="1.5"/>
+  <text x="368" y="164" class="label">Codex + engineering-research</text>
+  <text x="368" y="197" class="body">Chọn mode và bước hiện tại</text>
+  <text x="368" y="225" class="body">Thực hiện bằng công cụ của phiên</text>
+  <path d="M695 190H747" class="flow"/>
+  <rect x="750" y="125" width="410" height="130" rx="14" class="box"/>
+  <text x="774" y="164" class="label">select_skill.py + index.json</text>
+  <text x="774" y="197" class="body">Lọc giai đoạn, chuyên môn và quyền</text>
+  <text x="774" y="225" class="body">Tối đa 3 ứng viên · Xác minh SHA-256</text>
+  <path d="M955 255V317" class="flow"/>
+  <rect x="750" y="320" width="410" height="130" rx="14" class="box"/>
+  <text x="774" y="359" class="label">Tài nguyên trong gói</text>
+  <text x="774" y="392" class="body">11 nguồn đã ghim · Phương pháp gốc</text>
+  <text x="774" y="420" class="body">Tài liệu, script và ghi chú đối chiếu</text>
+  <path d="M750 385H520V258" class="flow"/>
+  <text x="568" y="369" class="body">Đọc khi cần</text>
+  <path d="M520 255V490" class="flow"/>
+  <rect x="345" y="493" width="815" height="130" rx="14" class="box"/>
+  <text x="370" y="533" class="label">Workspace của dự án</text>
+  <text x="370" y="566" class="body">Code, test, nguồn trích dẫn, quyết định và báo cáo kết quả</text>
+  <text x="370" y="595" class="body">Kiểm chứng thực tế → Kết quả và giới hạn được bàn giao</text>
+  <text x="40" y="540" class="label">Ranh giới thực thi</text>
+  <text x="40" y="574" class="body">Quyền và công cụ của Codex</text>
+  <text x="40" y="602" class="body">áp dụng ở mỗi thao tác.</text>
+</svg>

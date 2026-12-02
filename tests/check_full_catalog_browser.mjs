@@ -2,14 +2,14 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
-const [chrome, html] = process.argv.slice(2);
-assert(chrome && html, "usage: node check_full_catalog_browser.mjs CHROME CATALOG");
+const [chrome, html, screenshot] = process.argv.slice(2);
+assert(chrome && html, "usage: node check_full_catalog_browser.mjs CHROME CATALOG [SCREENSHOT.png]");
 const profile = await mkdtemp(join(tmpdir(), "cer-catalog-chrome-"));
 const child = spawn(chrome, [
   "--headless=new", "--disable-background-networking", "--no-first-run",
@@ -61,11 +61,20 @@ try {
     return result.result.value;
   }
   await request("Runtime.enable");
+  await request("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1080, deviceScaleFactor: 1, mobile: false });
   await request("Page.navigate", { url: pathToFileURL(resolve(html)).href });
   await until(() => evaluate('document.querySelectorAll("#tasks > li").length'), "catalog rendered");
   assert.equal(await evaluate('document.querySelectorAll("#tasks > li").length'), 13);
   assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 24);
   assert.equal(await evaluate("JSON.parse(document.getElementById('catalog-data').textContent).skills.length"), 1053);
+  if (screenshot) {
+    await evaluate("document.fonts.ready");
+    await evaluate("document.getElementById('finder-title').scrollIntoView({block:'start'}); window.scrollBy(0,-28)");
+    const capture = await request("Page.captureScreenshot", { format: "png" });
+    await mkdir(dirname(resolve(screenshot)), { recursive: true });
+    await writeFile(resolve(screenshot), Buffer.from(capture.data, "base64"));
+    await evaluate("window.scrollTo(0,0)");
+  }
   await evaluate('document.getElementById("more").click()');
   assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 48);
   await evaluate('document.getElementById("search").value="sua loi co kiem thu"; document.getElementById("search").dispatchEvent(new Event("input"))');

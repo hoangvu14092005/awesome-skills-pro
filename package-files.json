@@ -77,6 +77,10 @@
     "workflows/shared/handoff.md",
     "workflows/shared/plan.md",
     "workflows/shared/state.md",
-    "workflows/shared/verification.md"
+    "workflows/shared/verification.md",
+    "docs/images/catalog-full8.png",
+    "docs/images/architecture.svg",
+    "docs/full8-integration.md",
+    "docs/readme-maintenance.md"
   ]
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Rewrite the Vietnamese README around Full installation, natural-language usage, evidence-based Engineering/Research, contribution and source maintenance.
+- Add an actual catalog screenshot, an architecture SVG and a Mermaid workflow with reproducible documentation instructions.
+- Preserve PNG bytes in portable packages and validate the image signature. Correct the catalog's source-filter label for changing source counts.
+
+
 ## 1.1.0-full.8
 
 - Add 19 original, source-linked companion notes at missing referenced paths with separate provenance and checksum verification.

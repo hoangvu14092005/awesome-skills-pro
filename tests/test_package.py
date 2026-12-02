@@ -8,6 +8,18 @@ from cer.package import build, check_upstreams, validate_root, verify_archive
 
 
 class PackageTests(unittest.TestCase):
+    def test_readme_png_survives_packaging_and_invalid_png_is_rejected(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            archive = Path(build(output=base / "dist")["archive"])
+            extracted = base / "plugin"
+            verify_archive(archive, extracted)
+            image = "docs/images/catalog-full8.png"
+            self.assertEqual((extracted / image).read_bytes(), (ROOT / image).read_bytes())
+            (extracted / image).write_bytes(b"invalid image")
+            with self.assertRaisesRegex(CerError, "invalid PNG release input"):
+                validate_root(extracted)
+
     def test_deterministic_build_allowlist_and_isolated_helper(self):
         with TemporaryDirectory() as tmp:
             base = Path(tmp)
