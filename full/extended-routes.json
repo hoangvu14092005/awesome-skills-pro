@@ -1,0 +1,2805 @@
+{
+  "openai-adobe-adobe-batch-edit-photos": {
+    "intent": "implement",
+    "keywords": "adobe-adobe-batch-edit-photos"
+  },
+  "openai-adobe-adobe-create-mockups": {
+    "intent": "implement",
+    "keywords": "adobe-adobe-create-mockups"
+  },
+  "openai-adobe-adobe-create-social-variations": {
+    "intent": "implement",
+    "keywords": "adobe-adobe-create-social-variations"
+  },
+  "openai-adobe-adobe-design-from-template": {
+    "intent": "implement",
+    "keywords": "adobe template",
+    "domain": [
+      "adobe",
+      "template"
+    ],
+    "requires": [
+      "external-write"
+    ]
+  },
+  "openai-adobe-adobe-edit-quick-cut": {
+    "intent": "implement",
+    "keywords": "adobe-adobe-edit-quick-cut"
+  },
+  "openai-adobe-adobe-retouch-portraits": {
+    "intent": "implement",
+    "keywords": "adobe-adobe-retouch-portraits"
+  },
+  "openai-boltz-api-cli-boltz-check-status": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-cli-setup": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-protein-design": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-protein-screen": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-small-molecule-adme": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-small-molecule-design": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-small-molecule-screen": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-boltz-api-cli-boltz-structure-and-binding": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-canva-canva-brand-check": {
+    "intent": "review",
+    "keywords": "canva brand",
+    "domain": [
+      "canva",
+      "brand"
+    ],
+    "requires": [
+      "private-read"
+    ]
+  },
+  "openai-canva-canva-branded-presentation": {
+    "intent": "implement",
+    "keywords": "canva branded",
+    "domain": [
+      "canva",
+      "branded"
+    ],
+    "requires": [
+      "external-write"
+    ]
+  },
+  "openai-canva-canva-bulk-create": {
+    "intent": "implement",
+    "keywords": "canva-canva-bulk-create"
+  },
+  "openai-canva-canva-design-feedback": {
+    "intent": "review",
+    "keywords": "canva feedback",
+    "domain": [
+      "canva",
+      "feedback"
+    ],
+    "requires": [
+      "private-read"
+    ]
+  },
+  "openai-canva-canva-edit-design": {
+    "intent": "implement",
+    "keywords": "canva edit",
+    "domain": [
+      "canva",
+      "edit"
+    ],
+    "requires": [
+      "external-write"
+    ]
+  },
+  "openai-canva-canva-implement-feedback": {
+    "intent": "implement",
+    "keywords": "canva-canva-implement-feedback"
+  },
+  "openai-canva-canva-resize-for-social-media": {
+    "intent": "implement",
+    "keywords": "canva-canva-resize-for-social-media"
+  },
+  "openai-canva-canva-translate-design": {
+    "intent": "implement",
+    "keywords": "canva translate",
+    "domain": [
+      "canva",
+      "translate"
+    ],
+    "requires": [
+      "external-write"
+    ]
+  },
+  "openai-chatcut-connect-chatcut-desktop": {
+    "intent": "implement",
+    "keywords": "chatcut-connect-chatcut-desktop"
+  },
+  "openai-codex-security-assess-patch-risk": {
+    "intent": "review",
+    "keywords": "assess-patch-risk",
+    "domain": [
+      "assess",
+      "patch",
+      "risk"
+    ],
+    "requires": []
+  },
+  "openai-codex-security-attack-path-analysis": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-check-skills": {
+    "intent": "review",
+    "keywords": "check-skills",
+    "domain": [
+      "check",
+      "skills"
+    ],
+    "requires": []
+  },
+  "openai-codex-security-cloud-findings": {
+    "intent": "review",
+    "keywords": "cloud-findings",
+    "domain": [
+      "cloud",
+      "findings"
+    ],
+    "requires": [
+      "private-read"
+    ]
+  },
+  "openai-codex-security-deep-security-scan": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-define-security-policy": {
+    "intent": "review",
+    "keywords": "define-security-policy",
+    "domain": [
+      "define",
+      "security",
+      "policy"
+    ],
+    "requires": []
+  },
+  "openai-codex-security-finding-discovery": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-fix-finding": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-propose-security-hardening": {
+    "intent": "review",
+    "keywords": "propose-security-hardening",
+    "domain": [
+      "propose",
+      "security",
+      "hardening"
+    ],
+    "requires": []
+  },
+  "openai-codex-security-publish-findings": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-resolve-dependency-alert": {
+    "intent": "review",
+    "keywords": "resolve-dependency-alert",
+    "domain": [
+      "resolve",
+      "dependency",
+      "alert"
+    ],
+    "requires": []
+  },
+  "openai-codex-security-security-diff-scan": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-security-scan": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-threat-model": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-threat-model-visualize": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-track-findings": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-triage-finding": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-validation": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-verify-fix": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-codex-security-vulnerability-writeup": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-creative-production-intake": {
+    "intent": "implement",
+    "keywords": "creative-production-intake"
+  },
+  "openai-creative-production-produce": {
+    "intent": "implement",
+    "keywords": "creative-production-produce"
+  },
+  "openai-dropbox-clean-up-dropbox-content": {
+    "intent": "implement",
+    "keywords": "dropbox clean",
+    "domain": [
+      "dropbox",
+      "clean"
+    ],
+    "requires": [
+      "external-delete"
+    ]
+  },
+  "openai-dropbox-collect-files-with-request": {
+    "intent": "implement",
+    "keywords": "dropbox-collect-files-with-request"
+  },
+  "openai-dropbox-find-dropbox-content": {
+    "intent": "evidence",
+    "keywords": "dropbox-find-dropbox-content"
+  },
+  "openai-dropbox-inspect-dropbox-file": {
+    "intent": "evidence",
+    "keywords": "dropbox-inspect-dropbox-file"
+  },
+  "openai-dropbox-organize-dropbox-folder": {
+    "intent": "implement",
+    "keywords": "dropbox-organize-dropbox-folder"
+  },
+  "openai-dropbox-share-dropbox-content": {
+    "intent": "implement",
+    "keywords": "dropbox share",
+    "domain": [
+      "dropbox",
+      "share"
+    ],
+    "requires": [
+      "external-share"
+    ]
+  },
+  "openai-higgsfield-faceless-channel": {
+    "intent": "implement",
+    "keywords": "higgsfield-faceless-channel"
+  },
+  "openai-higgsfield-narrator": {
+    "intent": "implement",
+    "keywords": "higgsfield-narrator"
+  },
+  "openai-higgsfield-subtitles": {
+    "intent": "implement",
+    "keywords": "higgsfield-subtitles"
+  },
+  "openai-hyperframes-gsap": {
+    "intent": "implement",
+    "keywords": "hyperframes-gsap"
+  },
+  "openai-hyperframes-hyperframes": {
+    "intent": "implement",
+    "keywords": "hyperframes-hyperframes"
+  },
+  "openai-hyperframes-hyperframes-cli": {
+    "intent": "implement",
+    "keywords": "hyperframes-hyperframes-cli"
+  },
+  "openai-hyperframes-hyperframes-registry": {
+    "intent": "implement",
+    "keywords": "hyperframes-hyperframes-registry"
+  },
+  "openai-hyperframes-website-to-hyperframes": {
+    "intent": "implement",
+    "keywords": "hyperframes-website-to-hyperframes"
+  },
+  "openai-life-science-research-alphafold-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-bgee-skill": {
+    "intent": "evidence",
+    "keywords": "bgee",
+    "domain": [
+      "bgee"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-bindingdb-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-biobankjapan-phewas-skill": {
+    "intent": "evidence",
+    "keywords": "biobankjapan-phewas",
+    "domain": [
+      "biobankjapan",
+      "phewas"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-biorxiv-skill": {
+    "intent": "evidence",
+    "keywords": "biorxiv",
+    "domain": [
+      "biorxiv"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-biostudies-arrayexpress-skill": {
+    "intent": "evidence",
+    "keywords": "biostudies-arrayexpress",
+    "domain": [
+      "biostudies",
+      "arrayexpress"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-cbioportal-skill": {
+    "intent": "evidence",
+    "keywords": "cbioportal",
+    "domain": [
+      "cbioportal"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-cellxgene-skill": {
+    "intent": "evidence",
+    "keywords": "cellxgene",
+    "domain": [
+      "cellxgene"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-chebi-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-chembl-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-civic-skill": {
+    "intent": "evidence",
+    "keywords": "civic",
+    "domain": [
+      "civic"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-clinicaltrials-skill": {
+    "intent": "evidence",
+    "keywords": "clinicaltrials",
+    "domain": [
+      "clinicaltrials"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-clinvar-variation-skill": {
+    "intent": "evidence",
+    "keywords": "clinvar-variation",
+    "domain": [
+      "clinvar",
+      "variation"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-efo-ontology-skill": {
+    "intent": "evidence",
+    "keywords": "efo-ontology",
+    "domain": [
+      "efo",
+      "ontology"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-encode-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-ensembl-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-epigraphdb-skill": {
+    "intent": "evidence",
+    "keywords": "epigraphdb",
+    "domain": [
+      "epigraphdb"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-eqtl-catalogue-skill": {
+    "intent": "evidence",
+    "keywords": "eqtl-catalogue",
+    "domain": [
+      "eqtl",
+      "catalogue"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-eva-skill": {
+    "intent": "evidence",
+    "keywords": "eva",
+    "domain": [
+      "eva"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-finngen-phewas-skill": {
+    "intent": "evidence",
+    "keywords": "finngen-phewas",
+    "domain": [
+      "finngen",
+      "phewas"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-genebass-gene-burden-skill": {
+    "intent": "evidence",
+    "keywords": "genebass-gene-burden",
+    "domain": [
+      "genebass",
+      "gene",
+      "burden"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-gnomad-graphql-skill": {
+    "intent": "evidence",
+    "keywords": "gnomad-graphql",
+    "domain": [
+      "gnomad",
+      "graphql"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-gtex-eqtl-skill": {
+    "intent": "evidence",
+    "keywords": "gtex-eqtl",
+    "domain": [
+      "gtex",
+      "eqtl"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-gwas-catalog-skill": {
+    "intent": "evidence",
+    "keywords": "gwas-catalog",
+    "domain": [
+      "gwas",
+      "catalog"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-hmdb-skill": {
+    "intent": "evidence",
+    "keywords": "hmdb",
+    "domain": [
+      "hmdb"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-human-protein-atlas-skill": {
+    "intent": "evidence",
+    "keywords": "human-protein-atlas",
+    "domain": [
+      "human",
+      "protein",
+      "atlas"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-ipd-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-locus-to-gene-mapper-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-metabolights-skill": {
+    "intent": "evidence",
+    "keywords": "metabolights",
+    "domain": [
+      "metabolights"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-mgnify-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-ncbi-blast-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-ncbi-clinicaltables-skill": {
+    "intent": "evidence",
+    "keywords": "ncbi-clinicaltables",
+    "domain": [
+      "ncbi",
+      "clinicaltables"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-ncbi-datasets-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-ncbi-entrez-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-ncbi-pmc-skill": {
+    "intent": "evidence",
+    "keywords": "ncbi-pmc",
+    "domain": [
+      "ncbi",
+      "pmc"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-opentargets-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-pharmgkb-skill": {
+    "intent": "evidence",
+    "keywords": "pharmgkb",
+    "domain": [
+      "pharmgkb"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-pride-skill": {
+    "intent": "evidence",
+    "keywords": "pride",
+    "domain": [
+      "pride"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-proteomexchange-skill": {
+    "intent": "evidence",
+    "keywords": "proteomexchange",
+    "domain": [
+      "proteomexchange"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-pubchem-pug-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-quickgo-skill": {
+    "intent": "evidence",
+    "keywords": "quickgo",
+    "domain": [
+      "quickgo"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-rcsb-pdb-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-reactome-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-research-router-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-rhea-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-rnacentral-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-string-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-life-science-research-tpmi-phewas-skill": {
+    "intent": "evidence",
+    "keywords": "tpmi-phewas",
+    "domain": [
+      "tpmi",
+      "phewas"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-ukb-topmed-phewas-skill": {
+    "intent": "evidence",
+    "keywords": "ukb-topmed-phewas",
+    "domain": [
+      "ukb",
+      "topmed",
+      "phewas"
+    ],
+    "requires": [
+      "public-query"
+    ]
+  },
+  "openai-life-science-research-uniprot-skill": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-magicpath-magicpath": {
+    "intent": "implement",
+    "keywords": "magicpath-magicpath"
+  },
+  "openai-ngs-analysis-ngs-amplicon-microbiome": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-analysis-router": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-atacseq-peaks-qc": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-bcl-to-fastq": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-bulk-rnaseq": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-bulk-rnaseq-counts-qc": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-bulk-rnaseq-differential-expression": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-chip-cutrun-peaks-qc": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-dna-germline-variants": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-dna-somatic-variants": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-dna-umi-panel-variants": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-dna-variant-calling": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-epigenomics-peaks": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-fastq-qc": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-runtime-env": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-scrna-seq": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-ngs-shotgun-metagenomics": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-ngs-analysis-scrna-seq-qc": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "openai-nvidia-aiq-deploy": {
+    "intent": "implement",
+    "keywords": "nvidia-aiq-deploy"
+  },
+  "openai-nvidia-aiq-research": {
+    "intent": "evidence",
+    "keywords": "nvidia-aiq-research"
+  },
+  "openai-nvidia-cuopt-user-rules": {
+    "intent": "implement",
+    "keywords": "nvidia-cuopt-user-rules"
+  },
+  "openai-nvidia-dynamo-interconnect-check": {
+    "intent": "review",
+    "keywords": "nvidia-dynamo-interconnect-check"
+  },
+  "openai-nvidia-dynamo-router-starter": {
+    "intent": "implement",
+    "keywords": "nvidia-dynamo-router-starter",
+    "domain": [
+      "nvidia",
+      "dynamo",
+      "router",
+      "starter"
+    ],
+    "requires": [
+      "system-change"
+    ]
+  },
+  "openai-nvidia-nemoclaw-user-get-started": {
+    "reason": "business-specific workflow or external action"
+  },
+  "openai-nvidia-nvidia-skill-finder": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-nvidia-omniverse-cad-to-simready": {
+    "intent": "implement",
+    "keywords": "nvidia-omniverse-cad-to-simready"
+  },
+  "openai-nvidia-omniverse-realtime-viewer": {
+    "intent": "implement",
+    "keywords": "nvidia-omniverse-realtime-viewer"
+  },
+  "openai-nvidia-omniverse-usd-performance-tuning": {
+    "intent": "implement",
+    "keywords": "nvidia-omniverse-usd-performance-tuning"
+  },
+  "openai-nvidia-physical-ai-infrastructure-setup-and-res-e8f145cd3": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-nvidia-physical-ai-neural-reconstruction": {
+    "intent": "implement",
+    "keywords": "nvidia-physical-ai-neural-reconstruction"
+  },
+  "openai-openai-ads-conversions-openai-ads-conversions-setup": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-public-equity-investing-catalyst-calendar": {
+    "intent": "evidence",
+    "keywords": "equity catalyst-calendar",
+    "domain": [
+      "equity",
+      "catalyst",
+      "calendar"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-company-tearsheet": {
+    "intent": "evidence",
+    "keywords": "equity company-tearsheet",
+    "domain": [
+      "equity",
+      "company",
+      "tearsheet"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-comps-valuation": {
+    "intent": "evaluate",
+    "keywords": "equity comps-valuation",
+    "domain": [
+      "equity",
+      "comps",
+      "valuation"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-dcf-model-builder": {
+    "intent": "evaluate",
+    "keywords": "equity dcf-model-builder",
+    "domain": [
+      "equity",
+      "dcf",
+      "model",
+      "builder"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-deck-report-qc": {
+    "intent": "evidence",
+    "keywords": "equity deck-report-qc",
+    "domain": [
+      "equity",
+      "deck",
+      "report",
+      "qc"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-earnings-deep-dive": {
+    "intent": "evidence",
+    "keywords": "equity earnings-deep-dive",
+    "domain": [
+      "equity",
+      "earnings",
+      "deep",
+      "dive"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-earnings-preview": {
+    "intent": "evidence",
+    "keywords": "equity earnings-preview",
+    "domain": [
+      "equity",
+      "earnings",
+      "preview"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-economic-impact-report": {
+    "intent": "evidence",
+    "keywords": "equity economic-impact-report",
+    "domain": [
+      "equity",
+      "economic",
+      "impact",
+      "report"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-equity-model-update": {
+    "intent": "evaluate",
+    "keywords": "equity equity-model-update",
+    "domain": [
+      "equity",
+      "model",
+      "update"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-event-driven-analyzer": {
+    "intent": "evidence",
+    "keywords": "equity event-driven-analyzer",
+    "domain": [
+      "equity",
+      "event",
+      "driven",
+      "analyzer"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-financials-normalizer": {
+    "intent": "evidence",
+    "keywords": "equity financials-normalizer",
+    "domain": [
+      "equity",
+      "financials",
+      "normalizer"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-idea-generation": {
+    "intent": "evidence",
+    "keywords": "equity idea-generation",
+    "domain": [
+      "equity",
+      "idea",
+      "generation"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-initiating-coverage": {
+    "intent": "evidence",
+    "keywords": "equity initiating-coverage",
+    "domain": [
+      "equity",
+      "initiating",
+      "coverage"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-long-short-pitch": {
+    "intent": "evidence",
+    "keywords": "equity long-short-pitch",
+    "domain": [
+      "equity",
+      "long",
+      "short",
+      "pitch"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-meeting-prep": {
+    "intent": "evidence",
+    "keywords": "equity meeting-prep",
+    "domain": [
+      "equity",
+      "meeting",
+      "prep"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-memo-builder": {
+    "intent": "evidence",
+    "keywords": "equity memo-builder",
+    "domain": [
+      "equity",
+      "memo",
+      "builder"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-model-audit-tieout": {
+    "intent": "evaluate",
+    "keywords": "equity model-audit-tieout",
+    "domain": [
+      "equity",
+      "model",
+      "audit",
+      "tieout"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-portfolio-risk-management": {
+    "intent": "evaluate",
+    "keywords": "equity portfolio-risk-management",
+    "domain": [
+      "equity",
+      "portfolio",
+      "risk",
+      "management"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-public-equity-investing": {
+    "reason": "business-specific workflow or external action"
+  },
+  "openai-public-equity-investing-scenario-sensitivity-generator": {
+    "intent": "evaluate",
+    "keywords": "equity scenario-sensitivity-generator",
+    "domain": [
+      "equity",
+      "scenario",
+      "sensitivity",
+      "generator"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-thesis-tracker": {
+    "intent": "evidence",
+    "keywords": "equity thesis-tracker",
+    "domain": [
+      "equity",
+      "thesis",
+      "tracker"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-three-statement-model-builder": {
+    "intent": "evaluate",
+    "keywords": "equity three-statement-model-builder",
+    "domain": [
+      "equity",
+      "three",
+      "statement",
+      "model",
+      "builder"
+    ],
+    "requires": []
+  },
+  "openai-public-equity-investing-user-context": {
+    "reason": "business-specific workflow or external action"
+  },
+  "openai-superpowers-brainstorming": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-dispatching-parallel-agents": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-executing-plans": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-finishing-a-development-branch": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-receiving-code-review": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-requesting-code-review": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-subagent-driven-development": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-systematic-debugging": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-test-driven-development": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-using-git-worktrees": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-using-superpowers": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-verification-before-completion": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-writing-plans": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "openai-superpowers-writing-skills": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-ask-matt": {
+    "intent": "implement",
+    "keywords": "ask-matt"
+  },
+  "matt-chief-of-staff": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-claude-handoff": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-diagnosing-bugs": {
+    "intent": "diagnose",
+    "keywords": "diagnosing-bugs"
+  },
+  "matt-git-guardrails-claude-code": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-grill-me": {
+    "intent": "design",
+    "keywords": "grill-me"
+  },
+  "matt-grilling": {
+    "intent": "design",
+    "keywords": "grilling"
+  },
+  "matt-handoff": {
+    "intent": "plan",
+    "keywords": "handoff"
+  },
+  "matt-implement": {
+    "intent": "implement",
+    "keywords": "implement"
+  },
+  "matt-implement-spec": {
+    "intent": "implement",
+    "keywords": "implement-spec"
+  },
+  "matt-improve-codebase-architecture": {
+    "intent": "map",
+    "keywords": "improve-codebase-architecture"
+  },
+  "matt-loop-me": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-migrate-to-shoehorn": {
+    "intent": "implement",
+    "keywords": "migrate-to-shoehorn"
+  },
+  "matt-perfect-docs": {
+    "intent": "implement",
+    "keywords": "perfect-docs"
+  },
+  "matt-pr": {
+    "intent": "implement",
+    "keywords": "pr"
+  },
+  "matt-retro": {
+    "intent": "plan",
+    "keywords": "retro"
+  },
+  "matt-scaffold-exercises": {
+    "intent": "implement",
+    "keywords": "scaffold-exercises"
+  },
+  "matt-setup-matt-pocock-skills": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-setup-pre-commit": {
+    "intent": "implement",
+    "keywords": "pre-commit",
+    "domain": [
+      "pre",
+      "commit"
+    ],
+    "requires": [
+      "system-change"
+    ]
+  },
+  "matt-setup-ts-deep-modules": {
+    "intent": "implement",
+    "keywords": "ts-deep-modules",
+    "domain": [
+      "ts",
+      "deep",
+      "modules"
+    ],
+    "requires": [
+      "system-change"
+    ]
+  },
+  "matt-software-factory": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "matt-teach": {
+    "intent": "implement",
+    "keywords": "teach"
+  },
+  "matt-to-questionnaire": {
+    "intent": "design",
+    "keywords": "to-questionnaire"
+  },
+  "matt-to-tickets": {
+    "intent": "plan",
+    "keywords": "to-tickets"
+  },
+  "matt-triage": {
+    "intent": "diagnose",
+    "keywords": "triage"
+  },
+  "matt-wait-what": {
+    "intent": "implement",
+    "keywords": "wait-what"
+  },
+  "matt-wayfinder": {
+    "intent": "implement",
+    "keywords": "wayfinder"
+  },
+  "matt-wizard": {
+    "intent": "implement",
+    "keywords": "wizard"
+  },
+  "matt-writing-beats": {
+    "intent": "implement",
+    "keywords": "writing-beats"
+  },
+  "matt-writing-for-agents": {
+    "intent": "implement",
+    "keywords": "writing-for-agents"
+  },
+  "matt-writing-fragments": {
+    "intent": "implement",
+    "keywords": "writing-fragments"
+  },
+  "matt-writing-shape": {
+    "intent": "implement",
+    "keywords": "writing-shape"
+  },
+  "superpowers-brainstorming": {
+    "intent": "design",
+    "keywords": "brainstorming"
+  },
+  "superpowers-diagnosing-superpowers": {
+    "intent": "diagnose",
+    "keywords": "diagnosing-superpowers"
+  },
+  "superpowers-dispatching-parallel-agents": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "superpowers-executing-plans": {
+    "intent": "plan",
+    "keywords": "executing-plans"
+  },
+  "superpowers-finishing-a-development-branch": {
+    "intent": "implement",
+    "keywords": "finishing-a-development-branch"
+  },
+  "superpowers-requesting-code-review": {
+    "intent": "review",
+    "keywords": "requesting-code-review"
+  },
+  "superpowers-subagent-driven-development": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "superpowers-using-git-worktrees": {
+    "intent": "implement",
+    "keywords": "using-git-worktrees"
+  },
+  "superpowers-using-superpowers": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "superpowers-writing-plans": {
+    "intent": "plan",
+    "keywords": "writing-plans"
+  },
+  "superpowers-writing-skills": {
+    "intent": "implement",
+    "keywords": "writing-skills"
+  },
+  "addy-ci-cd-and-automation": {
+    "intent": "implement",
+    "keywords": "ci-cd-and-automation"
+  },
+  "addy-code-simplification": {
+    "intent": "implement",
+    "keywords": "code-simplification"
+  },
+  "addy-constraint-driven-development": {
+    "intent": "implement",
+    "keywords": "constraint-driven-development"
+  },
+  "addy-deprecation-and-migration": {
+    "intent": "implement",
+    "keywords": "deprecation-and-migration"
+  },
+  "addy-documentation-and-adrs": {
+    "intent": "implement",
+    "keywords": "documentation-and-adrs"
+  },
+  "addy-doubt-driven-development": {
+    "intent": "implement",
+    "keywords": "doubt-driven-development"
+  },
+  "addy-frontend-ui-engineering": {
+    "intent": "implement",
+    "keywords": "frontend-ui-engineering"
+  },
+  "addy-git-workflow-and-versioning": {
+    "intent": "implement",
+    "keywords": "git-workflow-and-versioning"
+  },
+  "addy-idea-refine": {
+    "intent": "design",
+    "keywords": "idea-refine"
+  },
+  "addy-interview-me": {
+    "intent": "design",
+    "keywords": "interview-me"
+  },
+  "addy-security-and-hardening": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "addy-shipping-and-launch": {
+    "intent": "implement",
+    "keywords": "shipping-and-launch"
+  },
+  "addy-test-driven-development": {
+    "intent": "implement",
+    "keywords": "test-driven-development"
+  },
+  "addy-using-agent-skills": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-a-evolve": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-audiocraft": {
+    "intent": "implement",
+    "keywords": "audiocraft"
+  },
+  "orchestra-autogpt": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-autoresearch": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-compiler": {
+    "intent": "implement",
+    "keywords": "compiler"
+  },
+  "orchestra-constitutional-ai": {
+    "intent": "implement",
+    "keywords": "constitutional-ai"
+  },
+  "orchestra-cosmos-policy": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "orchestra-creative-thinking-for-research": {
+    "intent": "evidence",
+    "keywords": "creative-thinking-for-research"
+  },
+  "orchestra-crewai": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-grpo-rl-training": {
+    "intent": "implement",
+    "keywords": "grpo-rl-training"
+  },
+  "orchestra-llamaguard": {
+    "intent": "implement",
+    "keywords": "llamaguard"
+  },
+  "orchestra-miles": {
+    "intent": "implement",
+    "keywords": "miles"
+  },
+  "orchestra-nemo-guardrails": {
+    "intent": "implement",
+    "keywords": "nemo-guardrails"
+  },
+  "orchestra-nnsight": {
+    "intent": "implement",
+    "keywords": "nnsight"
+  },
+  "orchestra-openpi": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "orchestra-openrlhf": {
+    "intent": "implement",
+    "keywords": "openrlhf"
+  },
+  "orchestra-openvla-oft": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "orchestra-presenting-conference-talks": {
+    "intent": "implement",
+    "keywords": "presenting-conference-talks"
+  },
+  "orchestra-prompt-guard": {
+    "intent": "implement",
+    "keywords": "prompt-guard"
+  },
+  "orchestra-pyvene": {
+    "intent": "implement",
+    "keywords": "pyvene"
+  },
+  "orchestra-research-manager": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "orchestra-saelens": {
+    "intent": "implement",
+    "keywords": "saelens"
+  },
+  "orchestra-segment-anything": {
+    "intent": "implement",
+    "keywords": "segment-anything"
+  },
+  "orchestra-simpo": {
+    "intent": "implement",
+    "keywords": "simpo"
+  },
+  "orchestra-slime": {
+    "intent": "implement",
+    "keywords": "slime"
+  },
+  "orchestra-stable-diffusion": {
+    "intent": "implement",
+    "keywords": "stable-diffusion"
+  },
+  "orchestra-torchforge": {
+    "intent": "implement",
+    "keywords": "torchforge"
+  },
+  "orchestra-verl": {
+    "intent": "implement",
+    "keywords": "verl"
+  },
+  "ecc-accessibility": {
+    "intent": "implement",
+    "keywords": "accessibility"
+  },
+  "ecc-agent-architecture-audit": {
+    "intent": "review",
+    "keywords": "agent-architecture-audit"
+  },
+  "ecc-agent-eval": {
+    "intent": "implement",
+    "keywords": "agent-eval"
+  },
+  "ecc-agent-harness-construction": {
+    "intent": "implement",
+    "keywords": "agent-harness-construction"
+  },
+  "ecc-agent-introspection-debugging": {
+    "intent": "diagnose",
+    "keywords": "agent-introspection-debugging"
+  },
+  "ecc-agent-payment-x402": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-agent-runtime-gateway-smoke-test": {
+    "intent": "implement",
+    "keywords": "agent-runtime-gateway-smoke-test"
+  },
+  "ecc-agent-security-hardening": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-agent-self-evaluation": {
+    "intent": "evaluate",
+    "keywords": "agent-self-evaluation"
+  },
+  "ecc-agent-sort": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-agentic-engineering": {
+    "intent": "implement",
+    "keywords": "agentic-engineering"
+  },
+  "ecc-agentic-os": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-ai-first-engineering": {
+    "intent": "implement",
+    "keywords": "ai-first-engineering"
+  },
+  "ecc-android-clean-architecture": {
+    "intent": "design",
+    "keywords": "android-clean-architecture"
+  },
+  "ecc-angular-developer": {
+    "intent": "implement",
+    "keywords": "angular-developer"
+  },
+  "ecc-api-connector-builder": {
+    "intent": "implement",
+    "keywords": "api-connector-builder"
+  },
+  "ecc-architecture-decision-records": {
+    "intent": "design",
+    "keywords": "architecture-decision-records"
+  },
+  "ecc-article-writing": {
+    "intent": "implement",
+    "keywords": "article-writing"
+  },
+  "ecc-automation-audit-ops": {
+    "intent": "review",
+    "keywords": "automation-audit-ops"
+  },
+  "ecc-autonomous-agent-harness": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-autonomous-loops": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-backend-patterns": {
+    "intent": "implement",
+    "keywords": "backend-patterns"
+  },
+  "ecc-benchmark": {
+    "intent": "evaluate",
+    "keywords": "benchmark"
+  },
+  "ecc-benchmark-methodology": {
+    "intent": "evaluate",
+    "keywords": "benchmark-methodology"
+  },
+  "ecc-benchmark-optimization-loop": {
+    "intent": "evaluate",
+    "keywords": "benchmark-optimization-loop",
+    "domain": [
+      "benchmark",
+      "optimization",
+      "loop"
+    ],
+    "requires": []
+  },
+  "ecc-bengali-nlp": {
+    "intent": "implement",
+    "keywords": "bengali-nlp"
+  },
+  "ecc-blender-motion-state-inspection": {
+    "intent": "review",
+    "keywords": "blender-motion-state-inspection"
+  },
+  "ecc-blueprint": {
+    "intent": "design",
+    "keywords": "blueprint"
+  },
+  "ecc-brand-discovery": {
+    "intent": "design",
+    "keywords": "brand-discovery",
+    "domain": [
+      "brand",
+      "discovery"
+    ],
+    "requires": []
+  },
+  "ecc-brand-voice": {
+    "intent": "design",
+    "keywords": "brand-voice",
+    "domain": [
+      "brand",
+      "voice"
+    ],
+    "requires": []
+  },
+  "ecc-brownfield-retrospective": {
+    "intent": "plan",
+    "keywords": "brownfield-retrospective"
+  },
+  "ecc-browser-qa": {
+    "intent": "implement",
+    "keywords": "browser-qa"
+  },
+  "ecc-bun-runtime": {
+    "intent": "implement",
+    "keywords": "bun-runtime"
+  },
+  "ecc-canary-watch": {
+    "intent": "implement",
+    "keywords": "canary-watch"
+  },
+  "ecc-carrier-relationship-management": {
+    "intent": "implement",
+    "keywords": "carrier-relationship-management",
+    "domain": [
+      "carrier",
+      "relationship",
+      "management"
+    ],
+    "requires": []
+  },
+  "ecc-change-impact": {
+    "intent": "map",
+    "keywords": "change-impact"
+  },
+  "ecc-cisco-ios-patterns": {
+    "intent": "implement",
+    "keywords": "cisco-ios-patterns"
+  },
+  "ecc-ck": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-click-path-audit": {
+    "intent": "review",
+    "keywords": "click-path-audit"
+  },
+  "ecc-clickhouse-io": {
+    "intent": "implement",
+    "keywords": "clickhouse-io"
+  },
+  "ecc-code-tour": {
+    "intent": "map",
+    "keywords": "code-tour"
+  },
+  "ecc-codebase-onboarding": {
+    "intent": "map",
+    "keywords": "codebase-onboarding"
+  },
+  "ecc-codehealth-mcp": {
+    "intent": "review",
+    "keywords": "codehealth-mcp"
+  },
+  "ecc-coding-standards": {
+    "intent": "review",
+    "keywords": "coding-standards"
+  },
+  "ecc-competitive-platform-analysis": {
+    "intent": "implement",
+    "keywords": "competitive-platform-analysis"
+  },
+  "ecc-competitive-report-structure": {
+    "intent": "implement",
+    "keywords": "competitive-report-structure"
+  },
+  "ecc-compose-multiplatform-patterns": {
+    "intent": "implement",
+    "keywords": "compose-multiplatform-patterns"
+  },
+  "ecc-config-gc": {
+    "intent": "implement",
+    "keywords": "config-gc"
+  },
+  "ecc-config-health": {
+    "intent": "review",
+    "keywords": "config-health"
+  },
+  "ecc-configure-ecc": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-connections-optimizer": {
+    "intent": "implement",
+    "keywords": "connections-optimizer"
+  },
+  "ecc-content-engine": {
+    "intent": "implement",
+    "keywords": "content-engine"
+  },
+  "ecc-content-hash-cache-pattern": {
+    "intent": "implement",
+    "keywords": "content-hash-cache-pattern"
+  },
+  "ecc-context-and-decisions": {
+    "intent": "implement",
+    "keywords": "context-and-decisions"
+  },
+  "ecc-context-budget": {
+    "intent": "implement",
+    "keywords": "context-budget"
+  },
+  "ecc-continuous-agent-loop": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-continuous-learning": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-continuous-learning-v2": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-contract-first": {
+    "intent": "design",
+    "keywords": "contract-first"
+  },
+  "ecc-conventional-commit-review": {
+    "intent": "review",
+    "keywords": "conventional-commit-review"
+  },
+  "ecc-cost-aware-llm-pipeline": {
+    "intent": "implement",
+    "keywords": "cost-aware-llm-pipeline"
+  },
+  "ecc-cost-tracking": {
+    "intent": "implement",
+    "keywords": "cost-tracking"
+  },
+  "ecc-council": {
+    "intent": "implement",
+    "keywords": "council"
+  },
+  "ecc-council-multi-model": {
+    "intent": "implement",
+    "keywords": "council-multi-model"
+  },
+  "ecc-counterparty-channel-discipline": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-cpp-coding-standards": {
+    "intent": "review",
+    "keywords": "cpp-coding-standards"
+  },
+  "ecc-crosspost": {
+    "intent": "implement",
+    "keywords": "crosspost",
+    "domain": [
+      "crosspost"
+    ],
+    "requires": [
+      "external-share"
+    ]
+  },
+  "ecc-customer-billing-ops": {
+    "intent": "implement",
+    "keywords": "customer-billing-ops",
+    "domain": [
+      "customer",
+      "billing",
+      "ops"
+    ],
+    "requires": [
+      "private-read",
+      "billing-operation"
+    ]
+  },
+  "ecc-customs-trade-compliance": {
+    "intent": "review",
+    "keywords": "customs-trade-compliance",
+    "domain": [
+      "customs",
+      "trade",
+      "compliance"
+    ],
+    "requires": []
+  },
+  "ecc-dart-flutter-patterns": {
+    "intent": "implement",
+    "keywords": "dart-flutter-patterns"
+  },
+  "ecc-dashboard-builder": {
+    "intent": "implement",
+    "keywords": "dashboard-builder"
+  },
+  "ecc-data-scraper-agent": {
+    "intent": "implement",
+    "keywords": "data-scraper-agent"
+  },
+  "ecc-data-throughput-accelerator": {
+    "intent": "implement",
+    "keywords": "data-throughput-accelerator"
+  },
+  "ecc-database-migrations": {
+    "intent": "implement",
+    "keywords": "database-migrations"
+  },
+  "ecc-deep-research": {
+    "intent": "evidence",
+    "keywords": "deep-research"
+  },
+  "ecc-deepseek-harness-setup": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-defi-amm-security": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-delivery-gate": {
+    "intent": "implement",
+    "keywords": "delivery-gate"
+  },
+  "ecc-deployment-patterns": {
+    "intent": "implement",
+    "keywords": "deployment-patterns"
+  },
+  "ecc-dev-team": {
+    "intent": "implement",
+    "keywords": "dev-team"
+  },
+  "ecc-devfleet": {
+    "intent": "implement",
+    "keywords": "devfleet"
+  },
+  "ecc-django-celery": {
+    "intent": "implement",
+    "keywords": "django-celery"
+  },
+  "ecc-django-patterns": {
+    "intent": "implement",
+    "keywords": "django-patterns"
+  },
+  "ecc-django-security": {
+    "intent": "review",
+    "keywords": "django-security",
+    "domain": [
+      "django",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-django-tdd": {
+    "intent": "implement",
+    "keywords": "django-tdd"
+  },
+  "ecc-django-verification": {
+    "intent": "review",
+    "keywords": "django-verification"
+  },
+  "ecc-dmux-workflows": {
+    "intent": "implement",
+    "keywords": "dmux-workflows"
+  },
+  "ecc-docker-patterns": {
+    "intent": "implement",
+    "keywords": "docker-patterns"
+  },
+  "ecc-docs-governance": {
+    "intent": "plan",
+    "keywords": "docs-governance"
+  },
+  "ecc-documentation-lookup": {
+    "intent": "evidence",
+    "keywords": "documentation-lookup"
+  },
+  "ecc-dotnet-patterns": {
+    "intent": "implement",
+    "keywords": "dotnet-patterns"
+  },
+  "ecc-dynamic-workflow-mode": {
+    "intent": "implement",
+    "keywords": "dynamic-workflow-mode"
+  },
+  "ecc-ecc-contribution-review": {
+    "intent": "review",
+    "keywords": "ecc-contribution-review"
+  },
+  "ecc-ecc-conventions": {
+    "intent": "implement",
+    "keywords": "ecc-conventions"
+  },
+  "ecc-ecc-guide": {
+    "intent": "implement",
+    "keywords": "ecc-guide"
+  },
+  "ecc-ecc-recipes": {
+    "intent": "implement",
+    "keywords": "ecc-recipes"
+  },
+  "ecc-ecc-tools-cost-audit": {
+    "intent": "review",
+    "keywords": "ecc-tools-cost-audit"
+  },
+  "ecc-email-ops": {
+    "intent": "implement",
+    "keywords": "email-ops"
+  },
+  "ecc-energy-procurement": {
+    "intent": "implement",
+    "keywords": "energy-procurement",
+    "domain": [
+      "energy",
+      "procurement"
+    ],
+    "requires": []
+  },
+  "ecc-enterprise-agent-ops": {
+    "intent": "implement",
+    "keywords": "enterprise-agent-ops"
+  },
+  "ecc-error-handling": {
+    "intent": "diagnose",
+    "keywords": "error-handling"
+  },
+  "ecc-esign-field-placement": {
+    "intent": "implement",
+    "keywords": "esign-field-placement",
+    "domain": [
+      "esign",
+      "field",
+      "placement"
+    ],
+    "requires": []
+  },
+  "ecc-evm-token-decimals": {
+    "intent": "implement",
+    "keywords": "evm-token-decimals"
+  },
+  "ecc-exa-search": {
+    "intent": "evidence",
+    "keywords": "exa-search"
+  },
+  "ecc-fal-ai-media": {
+    "intent": "implement",
+    "keywords": "fal-ai-media"
+  },
+  "ecc-fastapi-patterns": {
+    "intent": "implement",
+    "keywords": "fastapi-patterns"
+  },
+  "ecc-finance-billing-ops": {
+    "intent": "implement",
+    "keywords": "finance-billing-ops",
+    "domain": [
+      "finance",
+      "billing",
+      "ops"
+    ],
+    "requires": [
+      "private-read",
+      "billing-operation"
+    ]
+  },
+  "ecc-flox-environments": {
+    "intent": "implement",
+    "keywords": "flox-environments"
+  },
+  "ecc-flutter-dart-code-review": {
+    "intent": "review",
+    "keywords": "flutter-dart-code-review"
+  },
+  "ecc-foundation-models-on-device": {
+    "intent": "implement",
+    "keywords": "foundation-models-on-device"
+  },
+  "ecc-frontend-a11y": {
+    "intent": "implement",
+    "keywords": "frontend-a11y"
+  },
+  "ecc-frontend-design-direction": {
+    "intent": "design",
+    "keywords": "frontend-design-direction",
+    "domain": [
+      "frontend",
+      "design",
+      "direction"
+    ],
+    "requires": []
+  },
+  "ecc-frontend-patterns": {
+    "intent": "implement",
+    "keywords": "frontend-patterns"
+  },
+  "ecc-frontend-slides": {
+    "intent": "implement",
+    "keywords": "frontend-slides"
+  },
+  "ecc-gan-style-harness": {
+    "intent": "implement",
+    "keywords": "gan-style-harness"
+  },
+  "ecc-gateguard": {
+    "intent": "implement",
+    "keywords": "gateguard"
+  },
+  "ecc-generating-python-installer": {
+    "intent": "implement",
+    "keywords": "generating-python-installer",
+    "domain": [
+      "generating",
+      "python",
+      "installer"
+    ],
+    "requires": []
+  },
+  "ecc-git-workflow": {
+    "intent": "implement",
+    "keywords": "git-workflow"
+  },
+  "ecc-github-ops": {
+    "intent": "implement",
+    "keywords": "github-ops"
+  },
+  "ecc-godot-patterns": {
+    "intent": "implement",
+    "keywords": "godot-patterns"
+  },
+  "ecc-golang-patterns": {
+    "intent": "implement",
+    "keywords": "golang-patterns"
+  },
+  "ecc-google-workspace-ops": {
+    "intent": "implement",
+    "keywords": "google-workspace-ops"
+  },
+  "ecc-growth-log": {
+    "intent": "implement",
+    "keywords": "growth-log"
+  },
+  "ecc-healthcare-cdss-patterns": {
+    "intent": "design",
+    "keywords": "healthcare-cdss-patterns",
+    "domain": [
+      "healthcare",
+      "cdss",
+      "patterns"
+    ],
+    "requires": []
+  },
+  "ecc-healthcare-emr-patterns": {
+    "intent": "design",
+    "keywords": "healthcare-emr-patterns",
+    "domain": [
+      "healthcare",
+      "emr",
+      "patterns"
+    ],
+    "requires": []
+  },
+  "ecc-healthcare-eval-harness": {
+    "intent": "evaluate",
+    "keywords": "healthcare-eval-harness",
+    "domain": [
+      "healthcare",
+      "eval",
+      "harness"
+    ],
+    "requires": []
+  },
+  "ecc-healthcare-phi-compliance": {
+    "intent": "review",
+    "keywords": "healthcare-phi-compliance",
+    "domain": [
+      "healthcare",
+      "phi",
+      "compliance"
+    ],
+    "requires": []
+  },
+  "ecc-hermes-imports": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-hexagonal-architecture": {
+    "intent": "design",
+    "keywords": "hexagonal-architecture"
+  },
+  "ecc-hipaa-compliance": {
+    "intent": "review",
+    "keywords": "hipaa-compliance",
+    "domain": [
+      "hipaa",
+      "compliance"
+    ],
+    "requires": []
+  },
+  "ecc-homelab-network-readiness": {
+    "intent": "review",
+    "keywords": "homelab-network-readiness"
+  },
+  "ecc-homelab-network-setup": {
+    "intent": "implement",
+    "keywords": "homelab-network-setup",
+    "domain": [
+      "homelab",
+      "network",
+      "setup"
+    ],
+    "requires": [
+      "system-change"
+    ]
+  },
+  "ecc-homelab-pihole-dns": {
+    "intent": "implement",
+    "keywords": "homelab-pihole-dns"
+  },
+  "ecc-homelab-vlan-segmentation": {
+    "intent": "implement",
+    "keywords": "homelab-vlan-segmentation"
+  },
+  "ecc-homelab-wireguard-vpn": {
+    "intent": "implement",
+    "keywords": "homelab-wireguard-vpn"
+  },
+  "ecc-hookify-rules": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-i18n-sync": {
+    "intent": "implement",
+    "keywords": "i18n-sync"
+  },
+  "ecc-inherit-legacy-style": {
+    "intent": "implement",
+    "keywords": "inherit-legacy-style"
+  },
+  "ecc-intent-driven-development": {
+    "intent": "implement",
+    "keywords": "intent-driven-development"
+  },
+  "ecc-inventory-demand-planning": {
+    "intent": "plan",
+    "keywords": "inventory-demand-planning"
+  },
+  "ecc-investor-materials": {
+    "intent": "design",
+    "keywords": "investor-materials",
+    "domain": [
+      "investor",
+      "materials"
+    ],
+    "requires": []
+  },
+  "ecc-investor-outreach": {
+    "intent": "design",
+    "keywords": "investor-outreach",
+    "domain": [
+      "investor",
+      "outreach"
+    ],
+    "requires": []
+  },
+  "ecc-ios-icon-gen": {
+    "intent": "implement",
+    "keywords": "ios-icon-gen"
+  },
+  "ecc-issue-review": {
+    "intent": "review",
+    "keywords": "issue-review"
+  },
+  "ecc-iterative-retrieval": {
+    "intent": "implement",
+    "keywords": "iterative-retrieval"
+  },
+  "ecc-ito-baskets": {
+    "intent": "implement",
+    "keywords": "ito-baskets"
+  },
+  "ecc-ito-compute": {
+    "intent": "implement",
+    "keywords": "ito-compute"
+  },
+  "ecc-ito-inference": {
+    "intent": "implement",
+    "keywords": "ito-inference"
+  },
+  "ecc-ito-training": {
+    "intent": "implement",
+    "keywords": "ito-training"
+  },
+  "ecc-java-coding-standards": {
+    "intent": "review",
+    "keywords": "java-coding-standards"
+  },
+  "ecc-jira-integration": {
+    "intent": "implement",
+    "keywords": "jira-integration"
+  },
+  "ecc-jpa-patterns": {
+    "intent": "implement",
+    "keywords": "jpa-patterns"
+  },
+  "ecc-knowledge-ops": {
+    "intent": "implement",
+    "keywords": "knowledge-ops"
+  },
+  "ecc-kotlin-coroutines-flows": {
+    "intent": "implement",
+    "keywords": "kotlin-coroutines-flows"
+  },
+  "ecc-kotlin-exposed-patterns": {
+    "intent": "implement",
+    "keywords": "kotlin-exposed-patterns"
+  },
+  "ecc-kotlin-ktor-patterns": {
+    "intent": "implement",
+    "keywords": "kotlin-ktor-patterns"
+  },
+  "ecc-kotlin-patterns": {
+    "intent": "implement",
+    "keywords": "kotlin-patterns"
+  },
+  "ecc-kubernetes-patterns": {
+    "intent": "implement",
+    "keywords": "kubernetes-patterns"
+  },
+  "ecc-laravel-patterns": {
+    "intent": "implement",
+    "keywords": "laravel-patterns"
+  },
+  "ecc-laravel-plugin-discovery": {
+    "intent": "evidence",
+    "keywords": "laravel-plugin-discovery"
+  },
+  "ecc-laravel-security": {
+    "intent": "review",
+    "keywords": "laravel-security",
+    "domain": [
+      "laravel",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-laravel-tdd": {
+    "intent": "implement",
+    "keywords": "laravel-tdd"
+  },
+  "ecc-laravel-verification": {
+    "intent": "review",
+    "keywords": "laravel-verification"
+  },
+  "ecc-latency-critical-systems": {
+    "intent": "implement",
+    "keywords": "latency-critical-systems"
+  },
+  "ecc-lead-intelligence": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-leanrea": {
+    "intent": "implement",
+    "keywords": "leanrea"
+  },
+  "ecc-liquid-glass-design": {
+    "intent": "design",
+    "keywords": "liquid-glass-design",
+    "domain": [
+      "liquid",
+      "glass",
+      "design"
+    ],
+    "requires": []
+  },
+  "ecc-living-docs-governance": {
+    "intent": "plan",
+    "keywords": "living-docs-governance"
+  },
+  "ecc-llm-trading-agent-security": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-logistics-exception-management": {
+    "intent": "implement",
+    "keywords": "logistics-exception-management",
+    "domain": [
+      "logistics",
+      "exception",
+      "management"
+    ],
+    "requires": []
+  },
+  "ecc-loop-design-check": {
+    "intent": "review",
+    "keywords": "loop-design-check",
+    "domain": [
+      "loop",
+      "design",
+      "check"
+    ],
+    "requires": []
+  },
+  "ecc-mailtrap-email-integration": {
+    "intent": "implement",
+    "keywords": "mailtrap-email-integration"
+  },
+  "ecc-make-interfaces-feel-better": {
+    "intent": "implement",
+    "keywords": "make-interfaces-feel-better"
+  },
+  "ecc-manim-video": {
+    "intent": "implement",
+    "keywords": "manim-video"
+  },
+  "ecc-market-research": {
+    "intent": "evidence",
+    "keywords": "market-research"
+  },
+  "ecc-marketing-campaign": {
+    "intent": "design",
+    "keywords": "marketing-campaign",
+    "domain": [
+      "marketing",
+      "campaign"
+    ],
+    "requires": []
+  },
+  "ecc-master-agreement-generator": {
+    "intent": "implement",
+    "keywords": "master-agreement-generator"
+  },
+  "ecc-mcp-dependency-review": {
+    "intent": "review",
+    "keywords": "mcp-dependency-review"
+  },
+  "ecc-mcp-server-patterns": {
+    "intent": "implement",
+    "keywords": "mcp-server-patterns"
+  },
+  "ecc-messages-ops": {
+    "intent": "implement",
+    "keywords": "messages-ops"
+  },
+  "ecc-ml-adoption-playbook": {
+    "intent": "implement",
+    "keywords": "ml-adoption-playbook"
+  },
+  "ecc-mle-workflow": {
+    "intent": "implement",
+    "keywords": "mle-workflow"
+  },
+  "ecc-module-governance": {
+    "intent": "plan",
+    "keywords": "module-governance"
+  },
+  "ecc-module-regression": {
+    "intent": "implement",
+    "keywords": "module-regression"
+  },
+  "ecc-motion-advanced": {
+    "intent": "implement",
+    "keywords": "motion-advanced"
+  },
+  "ecc-motion-foundations": {
+    "intent": "implement",
+    "keywords": "motion-foundations"
+  },
+  "ecc-motion-patterns": {
+    "intent": "implement",
+    "keywords": "motion-patterns"
+  },
+  "ecc-mybatis-patterns": {
+    "intent": "implement",
+    "keywords": "mybatis-patterns"
+  },
+  "ecc-mysql-patterns": {
+    "intent": "implement",
+    "keywords": "mysql-patterns"
+  },
+  "ecc-nanoclaw-repl": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-nasiko-control-plane": {
+    "intent": "plan",
+    "keywords": "nasiko-control-plane"
+  },
+  "ecc-nestjs-patterns": {
+    "intent": "implement",
+    "keywords": "nestjs-patterns"
+  },
+  "ecc-netmiko-ssh-automation": {
+    "intent": "implement",
+    "keywords": "netmiko-ssh-automation"
+  },
+  "ecc-network-bgp-diagnostics": {
+    "intent": "diagnose",
+    "keywords": "network-bgp-diagnostics"
+  },
+  "ecc-network-config-validation": {
+    "intent": "review",
+    "keywords": "network-config-validation"
+  },
+  "ecc-network-interface-health": {
+    "intent": "review",
+    "keywords": "network-interface-health"
+  },
+  "ecc-nextjs-turbopack": {
+    "intent": "implement",
+    "keywords": "nextjs-turbopack"
+  },
+  "ecc-nodejs-keccak256": {
+    "intent": "implement",
+    "keywords": "nodejs-keccak256"
+  },
+  "ecc-nutrient-document-processing": {
+    "intent": "implement",
+    "keywords": "nutrient-document-processing"
+  },
+  "ecc-nuxt4-patterns": {
+    "intent": "implement",
+    "keywords": "nuxt4-patterns"
+  },
+  "ecc-openclaw-persona-forge": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-opensource-pipeline": {
+    "intent": "implement",
+    "keywords": "opensource-pipeline"
+  },
+  "ecc-operator-approval-loop": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-add-feature": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-build-mvp": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-change-feature": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-fix-defect": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-pipeline": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-orch-refine-code": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-osint-investigation": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-parallel-execution-optimizer": {
+    "intent": "implement",
+    "keywords": "parallel-execution-optimizer"
+  },
+  "ecc-perl-patterns": {
+    "intent": "implement",
+    "keywords": "perl-patterns"
+  },
+  "ecc-perl-security": {
+    "intent": "review",
+    "keywords": "perl-security",
+    "domain": [
+      "perl",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-plan-canvas": {
+    "intent": "plan",
+    "keywords": "plan-canvas"
+  },
+  "ecc-plan-orchestrate": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-plankton-code-quality": {
+    "intent": "review",
+    "keywords": "plankton-code-quality"
+  },
+  "ecc-platform-factory": {
+    "intent": "implement",
+    "keywords": "platform-factory",
+    "domain": [
+      "platform",
+      "factory"
+    ],
+    "requires": []
+  },
+  "ecc-postgres-patterns": {
+    "intent": "implement",
+    "keywords": "postgres-patterns"
+  },
+  "ecc-prediction-market-oracle-research": {
+    "intent": "evidence",
+    "keywords": "prediction-market-oracle-research"
+  },
+  "ecc-prediction-market-risk-review": {
+    "intent": "review",
+    "keywords": "prediction-market-risk-review"
+  },
+  "ecc-prisma-patterns": {
+    "intent": "implement",
+    "keywords": "prisma-patterns"
+  },
+  "ecc-product-capability": {
+    "intent": "implement",
+    "keywords": "product-capability"
+  },
+  "ecc-product-lens": {
+    "intent": "implement",
+    "keywords": "product-lens"
+  },
+  "ecc-production-audit": {
+    "intent": "review",
+    "keywords": "production-audit"
+  },
+  "ecc-production-scheduling": {
+    "intent": "implement",
+    "keywords": "production-scheduling"
+  },
+  "ecc-project-flow-ops": {
+    "intent": "implement",
+    "keywords": "project-flow-ops"
+  },
+  "ecc-prompt-caching-strategy": {
+    "intent": "implement",
+    "keywords": "prompt-caching-strategy"
+  },
+  "ecc-prompt-optimizer": {
+    "intent": "implement",
+    "keywords": "prompt-optimizer"
+  },
+  "ecc-python-patterns": {
+    "intent": "implement",
+    "keywords": "python-patterns"
+  },
+  "ecc-pytorch-patterns": {
+    "intent": "implement",
+    "keywords": "pytorch-patterns"
+  },
+  "ecc-quality-nonconformance": {
+    "intent": "review",
+    "keywords": "quality-nonconformance"
+  },
+  "ecc-quarkus-patterns": {
+    "intent": "implement",
+    "keywords": "quarkus-patterns"
+  },
+  "ecc-quarkus-security": {
+    "intent": "review",
+    "keywords": "quarkus-security",
+    "domain": [
+      "quarkus",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-quarkus-tdd": {
+    "intent": "implement",
+    "keywords": "quarkus-tdd"
+  },
+  "ecc-quarkus-verification": {
+    "intent": "review",
+    "keywords": "quarkus-verification"
+  },
+  "ecc-rails-patterns": {
+    "intent": "implement",
+    "keywords": "rails-patterns"
+  },
+  "ecc-rails-security": {
+    "intent": "review",
+    "keywords": "rails-security",
+    "domain": [
+      "rails",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-ralphinho-rfc-pipeline": {
+    "intent": "implement",
+    "keywords": "ralphinho-rfc-pipeline"
+  },
+  "ecc-react-native-patterns": {
+    "intent": "implement",
+    "keywords": "react-native-patterns"
+  },
+  "ecc-react-patterns": {
+    "intent": "implement",
+    "keywords": "react-patterns"
+  },
+  "ecc-react-performance": {
+    "intent": "implement",
+    "keywords": "react-performance"
+  },
+  "ecc-recsys-pipeline-architect": {
+    "intent": "implement",
+    "keywords": "recsys-pipeline-architect"
+  },
+  "ecc-recursive-decision-ledger": {
+    "intent": "implement",
+    "keywords": "recursive-decision-ledger"
+  },
+  "ecc-redis-patterns": {
+    "intent": "implement",
+    "keywords": "redis-patterns"
+  },
+  "ecc-regex-vs-llm-structured-text": {
+    "intent": "implement",
+    "keywords": "regex-vs-llm-structured-text"
+  },
+  "ecc-remotion-video-creation": {
+    "intent": "implement",
+    "keywords": "remotion-video-creation"
+  },
+  "ecc-repo-scan": {
+    "intent": "map",
+    "keywords": "repo-scan"
+  },
+  "ecc-research-ops": {
+    "intent": "evidence",
+    "keywords": "research-ops"
+  },
+  "ecc-returns-reverse-logistics": {
+    "intent": "implement",
+    "keywords": "returns-reverse-logistics",
+    "domain": [
+      "returns",
+      "reverse",
+      "logistics"
+    ],
+    "requires": []
+  },
+  "ecc-roundhouse-x402": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-rules-distill": {
+    "intent": "implement",
+    "keywords": "rules-distill"
+  },
+  "ecc-rust-patterns": {
+    "intent": "implement",
+    "keywords": "rust-patterns"
+  },
+  "ecc-safety-guard": {
+    "intent": "implement",
+    "keywords": "safety-guard"
+  },
+  "ecc-santa-method": {
+    "intent": "implement",
+    "keywords": "santa-method"
+  },
+  "ecc-scientific-db-openalex-database": {
+    "intent": "evidence",
+    "keywords": "scientific-db-openalex-database"
+  },
+  "ecc-scientific-db-pubmed-database": {
+    "intent": "evidence",
+    "keywords": "scientific-db-pubmed-database"
+  },
+  "ecc-scientific-db-uspto-database": {
+    "intent": "evidence",
+    "keywords": "scientific-db-uspto-database"
+  },
+  "ecc-scientific-pkg-gget": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-scientific-thinking-scholar-evaluation": {
+    "intent": "evaluate",
+    "keywords": "scientific-thinking-scholar-evaluation"
+  },
+  "ecc-search-first": {
+    "intent": "evidence",
+    "keywords": "search-first"
+  },
+  "ecc-security-bounty-hunter": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-security-review": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-security-scan": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-seo": {
+    "intent": "implement",
+    "keywords": "seo"
+  },
+  "ecc-short-video-distribution": {
+    "intent": "implement",
+    "keywords": "short-video-distribution"
+  },
+  "ecc-skill-comply": {
+    "intent": "implement",
+    "keywords": "skill-comply"
+  },
+  "ecc-skill-host-compat": {
+    "intent": "implement",
+    "keywords": "skill-host-compat"
+  },
+  "ecc-skill-scout": {
+    "intent": "implement",
+    "keywords": "skill-scout"
+  },
+  "ecc-skill-stocktake": {
+    "intent": "implement",
+    "keywords": "skill-stocktake"
+  },
+  "ecc-social-graph-ranker": {
+    "intent": "implement",
+    "keywords": "social-graph-ranker"
+  },
+  "ecc-social-publisher": {
+    "intent": "implement",
+    "keywords": "social-publisher",
+    "domain": [
+      "social",
+      "publisher"
+    ],
+    "requires": [
+      "external-share"
+    ]
+  },
+  "ecc-springboot-patterns": {
+    "intent": "implement",
+    "keywords": "springboot-patterns"
+  },
+  "ecc-springboot-security": {
+    "intent": "review",
+    "keywords": "springboot-security",
+    "domain": [
+      "springboot",
+      "security"
+    ],
+    "requires": []
+  },
+  "ecc-springboot-tdd": {
+    "intent": "implement",
+    "keywords": "springboot-tdd"
+  },
+  "ecc-springboot-verification": {
+    "intent": "review",
+    "keywords": "springboot-verification"
+  },
+  "ecc-story-lifecycle": {
+    "intent": "implement",
+    "keywords": "story-lifecycle"
+  },
+  "ecc-strategic-compact": {
+    "intent": "implement",
+    "keywords": "strategic-compact"
+  },
+  "ecc-swift-actor-persistence": {
+    "intent": "implement",
+    "keywords": "swift-actor-persistence"
+  },
+  "ecc-swift-concurrency-6-2": {
+    "intent": "implement",
+    "keywords": "swift-concurrency-6-2"
+  },
+  "ecc-swiftui-patterns": {
+    "intent": "implement",
+    "keywords": "swiftui-patterns"
+  },
+  "ecc-taste": {
+    "intent": "implement",
+    "keywords": "taste"
+  },
+  "ecc-taste-application": {
+    "intent": "implement",
+    "keywords": "taste-application"
+  },
+  "ecc-taste-distillation": {
+    "intent": "implement",
+    "keywords": "taste-distillation"
+  },
+  "ecc-tasteforge-video": {
+    "intent": "implement",
+    "keywords": "tasteforge-video"
+  },
+  "ecc-tdd-workflow": {
+    "intent": "implement",
+    "keywords": "tdd-workflow"
+  },
+  "ecc-team-agent-orchestration": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-team-builder": {
+    "intent": "implement",
+    "keywords": "team-builder"
+  },
+  "ecc-terminal-opener": {
+    "reason": "business-specific workflow or external action"
+  },
+  "ecc-terminal-ops": {
+    "intent": "implement",
+    "keywords": "terminal-ops"
+  },
+  "ecc-terraform-patterns": {
+    "intent": "implement",
+    "keywords": "terraform-patterns"
+  },
+  "ecc-test-collaboration": {
+    "intent": "implement",
+    "keywords": "test-collaboration"
+  },
+  "ecc-tinystruct-patterns": {
+    "intent": "implement",
+    "keywords": "tinystruct-patterns"
+  },
+  "ecc-token-budget-advisor": {
+    "intent": "implement",
+    "keywords": "token-budget-advisor"
+  },
+  "ecc-token-card": {
+    "intent": "implement",
+    "keywords": "token-card"
+  },
+  "ecc-typescript-patterns": {
+    "intent": "implement",
+    "keywords": "typescript-patterns"
+  },
+  "ecc-ui-canvas": {
+    "intent": "implement",
+    "keywords": "ui-canvas"
+  },
+  "ecc-ui-demo": {
+    "intent": "implement",
+    "keywords": "ui-demo"
+  },
+  "ecc-ui-to-vue": {
+    "intent": "implement",
+    "keywords": "ui-to-vue"
+  },
+  "ecc-uncloud": {
+    "intent": "implement",
+    "keywords": "uncloud"
+  },
+  "ecc-unified-memory": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-unified-notifications-ops": {
+    "intent": "implement",
+    "keywords": "unified-notifications-ops"
+  },
+  "ecc-verification-loop": {
+    "reason": "overlapping orchestration, host setup, or explicit operation"
+  },
+  "ecc-video-editing": {
+    "intent": "implement",
+    "keywords": "video-editing"
+  },
+  "ecc-videodb": {
+    "intent": "implement",
+    "keywords": "videodb"
+  },
+  "ecc-visa-doc-translate": {
+    "intent": "implement",
+    "keywords": "visa-doc-translate",
+    "domain": [
+      "visa",
+      "doc",
+      "translate"
+    ],
+    "requires": [
+      "private-read"
+    ]
+  },
+  "ecc-vite-patterns": {
+    "intent": "implement",
+    "keywords": "vite-patterns"
+  },
+  "ecc-vue-patterns": {
+    "intent": "implement",
+    "keywords": "vue-patterns"
+  },
+  "ecc-web-perimeter-owasp-2025-audit": {
+    "reason": "specialist domain requires separate scope review"
+  },
+  "ecc-windows-desktop-e2e": {
+    "intent": "implement",
+    "keywords": "windows-desktop-e2e"
+  },
+  "ecc-workspace-surface-audit": {
+    "intent": "review",
+    "keywords": "workspace-surface-audit"
+  },
+  "ecc-x-api": {
+    "intent": "implement",
+    "keywords": "x-api"
+  }
+}

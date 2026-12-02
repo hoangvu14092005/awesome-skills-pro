@@ -1,4 +1,4 @@
-"""Keyless, bounded discovery leads from three public scholarly/community APIs."""
+"""Collect bounded leads from public scholarly and community APIs."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, timezone, datetime
+from datetime import date, datetime, timezone
 
 from .core import CerError, fail_if
 
@@ -18,7 +18,9 @@ PROVIDERS = {
     "github": "https://api.github.com/search/issues",
     "crossref": "https://api.crossref.org/works",
     "arxiv": "https://export.arxiv.org/api/query",
+    "hackernews": "https://hn.algolia.com/api/v1/search_by_date",
 }
+COMMUNITY = {"github", "hackernews"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -39,7 +41,7 @@ def fetch(provider, params):
 def item(provider, url, title, published, detail):
     return {"provider": provider, "url": url, "title": " ".join(title.split())[:350],
             "published_on": published, "discovered_on": datetime.now(timezone.utc).date().isoformat(),
-            "role": "community-signal" if provider == "github" else "metadata-lead",
+            "role": "community-signal" if provider in COMMUNITY else "metadata-lead",
             "detail": detail}
 
 
@@ -50,6 +52,33 @@ def github(topic, start, end, limit):
     return [item("github", row["html_url"], row["title"], row["created_at"][:10],
                  {"comments": row["comments"], "is_pull_request": "pull_request" in row})
             for row in payload["items"]], bool(payload.get("incomplete_results"))
+
+
+def hackernews(topic, start, end, limit):
+    epoch = date(1970, 1, 1)
+    first = (start - epoch).days * 86400
+    after_last = ((end - epoch).days + 1) * 86400
+    raw = fetch("hackernews", {"query": topic, "tags": "story", "hitsPerPage": limit,
+                              "numericFilters": f"created_at_i>={first},created_at_i<{after_last}"})
+    rows = []
+    for row in json.loads(raw)["hits"][:limit]:
+        story_id = row.get("objectID", "")
+        title = row.get("title")
+        created = row.get("created_at")
+        if not re.fullmatch(r"[0-9]+", story_id) or not title or not created:
+            continue
+        detail = {"points": row.get("points"), "comments": row.get("num_comments")}
+        linked = row.get("url")
+        if linked and public_https(linked):
+            detail["linked_url"] = linked
+        rows.append(item("hackernews", f"https://news.ycombinator.com/item?id={story_id}",
+                         title, created[:10], detail))
+    return rows, False
+
+
+def public_https(value):
+    url = urllib.parse.urlsplit(value)
+    return url.scheme == "https" and bool(url.hostname) and url.username is None and url.password is None
 
 
 def crossref(topic, start, end, limit):
@@ -91,7 +120,7 @@ def discover(topic, start_text, end_text, providers, limit):
     providers = tuple(dict.fromkeys(providers))
     fail_if(not providers or set(providers) - PROVIDERS.keys() or not 1 <= limit <= 20,
             "choose supported providers and a limit from 1 to 20")
-    adapters = {"github": github, "crossref": crossref, "arxiv": arxiv}
+    adapters = {"github": github, "crossref": crossref, "arxiv": arxiv, "hackernews": hackernews}
     rows = []
     coverage = []
     seen = set()
@@ -99,9 +128,8 @@ def discover(topic, start_text, end_text, providers, limit):
         try:
             found, incomplete = adapters[provider](topic, start, end, limit)
             added = 0
-            for row in found:
-                url = urllib.parse.urlsplit(row["url"])
-                if url.scheme != "https" or not url.hostname or url.username or row["url"] in seen:
+            for row in found[:limit]:
+                if not public_https(row["url"]) or row["url"] in seen:
                     continue
                 stamp = row["published_on"]
                 if stamp and len(stamp) == 10 and not start <= date.fromisoformat(stamp) <= end:

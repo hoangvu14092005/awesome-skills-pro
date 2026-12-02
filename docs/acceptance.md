@@ -1,5 +1,45 @@
 # Acceptance procedure
 
+## Full.6 · 2 December 2026
+
+34 source tests passed. The extracted and installed archive exposes 910 eligible methods, 139 explicit-only specialists and one implicit entry. See [the 240 decisions](full6-route-review.md). All 101 newly admitted methods ranked first on their declared domain query. They disappeared with an empty domain or a missing required scope. Kotlin patterns ranked first. All 334 Full.5 additions also ranked first on their name-derived queries. These tests exercise retrieval. They do not perform external operations.
+
+Three independently scored Vietnamese model turns passed on Codex CLI 0.171.0-alpha.13.2. The candidate completed the regression fix, primary-source brief and source-to-parser handoff. Full.5 and Full.6 each ran once per prompt. Live evidence is under `dist/acceptance-full.6/`.
+
+| Case | Input tokens Full.5 → Full.6 | Seconds Full.5 → Full.6 |
+|---|---:|---:|
+| engineering | 183882 → 184504 | 38.9 → 35.2 |
+| research | 222960 → 184733 | 60.9 → 50.1 |
+| hybrid | 313895 → 287575 | 83.8 → 78.8 |
+
+## Full.5 · 2 December 2026
+
+All 574 previously manual skills have a disposition in `full/extended-routes.json`. 334 entered stage-specific retrieval; 240 remain selectable directly. The installed registry has 809 eligible originals and one implicit entry. Of the 334 new specialists, name-derived domain queries placed 329 first and 333 within the first three. The Kotlin patterns specialist missed the shortlist for its generic domain query. These are retrieval checks, not real task executions.
+
+33 source tests passed. The archive installed in an isolated home on Codex CLI 0.171.0-alpha.13.2. Three fresh Vietnamese turns passed on the extracted candidate. Engineering selected Superpowers TDD, Research selected Matt Research, and Hybrid used both. The event streams, independent assertions, durations and usage counters are in `dist/acceptance-full.5/`. Source documents were provided for reproducibility. Each version has one observation per case.
+
+| Case | Input tokens Full.4 → Full.5 | Seconds Full.4 → Full.5 |
+|---|---:|---:|
+| Engineering | 272560 → 183882 | 46.9 → 38.9 |
+| Research | 457032 → 222960 | 95.7 → 60.9 |
+| Hybrid | 406165 → 313895 | 96.4 → 83.8 |
+
+Across these three turns, input excluding cached tokens changed from 106253 to 88033. Output tokens changed from 6191 to 5579. Token counts are not invoice amounts.
+
+## Full distribution · 2 December 2026
+
+Candidate `1.1.0-full.4` passed three natural-language Vietnamese turns on Windows with Codex CLI `0.171.0-alpha.13.2`. The Full ZIP includes 1,049 original specialists across ten source trees, 475 eligible for automatic lookup and one implicitly enabled coordinator. A separate fresh installation reported 1,050 discoverable skills. Two builds from identical local Git objects produced SHA-256 `6946c33ebe6ba1f5615a7a8bf716ea2566368d03278da46f8bb25355c03dace5`. Lock validation, portable source validation and 32 unit/integration tests passed.
+
+| Natural request | Observed method and acceptance | Seconds, Full.2 → Full.4 |
+|---|---|---|
+| Fix an empty-list average | Superpowers TDD, regression test and independent numeric check | 33.9 → 46.9 |
+| Explain Python sort stability | Matt Research, cited CPython documentation, date, example and limitation | 57.3 → 95.7 |
+| Derive and implement a strict date contract | Addy Source-Driven Development → Superpowers TDD, cited decision, leap-day acceptance and rejection tests | 60.6 → 96.4 |
+
+The technical research fixtures contain the pinned primary CPython documents. These turns verify synthesis from supplied sources. Each version ran once per prompt, with different execution concurrency. All three candidate runs used more input tokens than the baseline. External connectors, live provider discovery and the remaining specialists were not exercised by these three turns.
+
+The hybrid grader initially missed CPython's compact-date example `20191204`. Rechecking the same decision document with the corrected date matcher passed. The original score and CLI event stream are retained. Local evidence is under `dist/acceptance-full.4/` (install, per-case checks, usage and event streams). See `docs/maintenance.md` for the reproducible trial commands.
+
 Use the packaged ZIP as input in a clean Codex home and a separate job workspace. Verify checksum and provenance, then install with the exact CLI commands in the README. The maintainer acceptance suite checks install, discovery, repeat install, task isolation, and a synthetic compatible upgrade/rollback while reading and resuming existing tasks. The staged artifacts and test harness do not require upstream installations.
 
 Run the deterministic scenarios for the short repair, staged feature, scholarly brief and hybrid handoff. These exercise real helper commands and real project test invocations. For natural-language invocation and model-led execution, run the separate live suite with an explicitly authorized Codex home and budget. Record whether Codex loaded the installed SKILL.md and exercised its registry. Do not infer model behavior from discovery or deterministic helpers.
@@ -10,4 +50,4 @@ The source checkout's acceptance results identify observed commands, versions, o
 
 Set `CER_RUN_CODEX=1` in the process environment and run `python -B -m unittest discover -s tests -p test_codex.py -v`. Set `CER_TEST_ARCHIVE` to an existing ZIP and `CER_CODEX_EVIDENCE` to a destination JSON path. To require an exact inventory, use a clean OS user and set `CER_STRICT_DISCOVERY=1`. A fresh `CODEX_HOME` alone may still detect host-level skills on an existing OS user.
 
-For an authorized model run, use a separately signed-in home with a known budget. From the source root run `python tests/run_live_codex.py --home PATH --archive dist/codex-engineering-research-1.0.0.zip --evidence dist/acceptance/model.json --case bug --case research`. Add `--case feature`, `--case hybrid` or `--case experiment` as needed. This runner uses natural-language requests and distinguishes a tool-executed registry route from model claims.
+For an authorized model run, use a separately signed-in home with a known budget. From the source root run `python tests/run_live_codex.py --home PATH --archive dist/codex-engineering-research-1.1.0.zip --evidence dist/acceptance/model.json --case bug --case research`. Add `--case feature`, `--case hybrid` or `--case experiment` as needed. This runner uses natural-language requests and distinguishes a tool-executed registry route from model claims.

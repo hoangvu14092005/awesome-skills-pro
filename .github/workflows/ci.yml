@@ -51,6 +51,10 @@ jobs:
             tests/test_state.py
             tests/test_scenarios.py
             tests/test_codex.py
+            tests/test_evaluation.py
+            tests/test_expanded_routes.py
+            tests/test_research.py
+            tests/test_screening.py
   artifact:
     needs: build
     runs-on: ubuntu-latest
@@ -104,3 +108,19 @@ jobs:
         with:
           name: codex-acceptance
           path: codex-acceptance.json
+
+      - uses: actions/checkout@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          path: full-source
+      - name: Verify the private Full package locally on the runner
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: full-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r full/requirements-build.txt
+          python -B scripts/build_full_plugin.py
+          python -B tests/check_full_plugin.py dist/*-full.*.zip --keep-base "$RUNNER_TEMP/full-check" --evidence "$RUNNER_TEMP/full-install.json"
+          python -B tests/audit_full_quality.py "$RUNNER_TEMP/full-check/pkg" "$RUNNER_TEMP/skill-audit.csv"
+          python -B tests/check_conditional_routes.py "$RUNNER_TEMP/full-check/pkg"

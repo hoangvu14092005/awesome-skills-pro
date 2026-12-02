@@ -26,7 +26,8 @@ REQUIRED = {"plugin.json", ".agents/plugins/marketplace.json", "capabilities.jso
             "skills/cer-workflow/SKILL.md", "skills/cer-workflow/agents/openai.yaml",
             *(f"contracts/{name}.schema.json" for name in CONTRACTS),
             *(f"src/cer/{name}.py" for name in ("__init__", "core", "registry", "state", "experiment",
-                                               "research", "graph", "runtime", "package", "cli")),
+                                               "research", "graph", "runtime", "package", "cli",
+                                               "evaluation", "screening")),
             *(f"templates/{name}.md" for name in ("task_plan", "findings", "progress",
                                                  "research-brief", "experiment-report"))}
 

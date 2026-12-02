@@ -1,0 +1,98 @@
+/** Exercise the offline catalog in an existing Chrome or Edge installation. */
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { setTimeout as delay } from "node:timers/promises";
+
+const [chrome, html] = process.argv.slice(2);
+assert(chrome && html, "usage: node check_full_catalog_browser.mjs CHROME CATALOG");
+const profile = await mkdtemp(join(tmpdir(), "cer-catalog-chrome-"));
+const child = spawn(chrome, [
+  "--headless=new", "--disable-background-networking", "--no-first-run",
+  "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"
+], { stdio: "ignore", windowsHide: true });
+let socket;
+
+async function until(fn, label) {
+  for (let attempts = 0; attempts < 100; attempts++) {
+    try {
+      const value = await fn();
+      if (value) return value;
+    } catch (error) {
+      if (attempts === 99) throw error;
+    }
+    await delay(100);
+  }
+  throw new Error("Timed out: " + label);
+}
+
+try {
+  const port = await until(async () => (await readFile(join(profile, "DevToolsActivePort"), "utf8"))
+    .split(/\r?\n/)[0], "DevToolsActivePort");
+  const targets = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+  socket = new WebSocket(targets.find(target => target.type === "page").webSocketDebuggerUrl);
+  await once(socket, "open");
+  let serial = 0;
+  const pending = new Map();
+  const errors = [];
+  socket.addEventListener("message", event => {
+    const data = JSON.parse(event.data);
+    if (data.method === "Runtime.exceptionThrown") errors.push(data.params.exceptionDetails.text);
+    if (!pending.has(data.id)) return;
+    const callbacks = pending.get(data.id);
+    pending.delete(data.id);
+    if (data.error) callbacks.reject(new Error(data.error.message));
+    else callbacks.resolve(data.result);
+  });
+  function request(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const id = ++serial;
+      pending.set(id, { resolve, reject });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async function evaluate(expression) {
+    const result = await request("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails));
+    return result.result.value;
+  }
+  await request("Runtime.enable");
+  await request("Page.navigate", { url: pathToFileURL(resolve(html)).href });
+  await until(() => evaluate('document.querySelectorAll("#tasks > li").length'), "catalog rendered");
+  assert.equal(await evaluate('document.querySelectorAll("#tasks > li").length'), 13);
+  assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 24);
+  assert.equal(await evaluate("JSON.parse(document.getElementById('catalog-data').textContent).skills.length"), 1049);
+  await evaluate('document.getElementById("more").click()');
+  assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 48);
+  await evaluate('document.getElementById("search").value="sua loi co kiem thu"; document.getElementById("search").dispatchEvent(new Event("input"))');
+  assert.equal(await evaluate('document.querySelectorAll("#results > li").length'), 1);
+  assert.equal(await evaluate('document.querySelector("#results code").textContent'),
+    "$codex-engineering-research:superpowers-test-driven-development");
+  await evaluate('document.getElementById("group").value="research";document.getElementById("group").dispatchEvent(new Event("change"))');
+  assert.match(await evaluate('document.getElementById("matches").textContent'), /Không tìm thấy/);
+  await evaluate('document.getElementById("search").value="";document.getElementById("source").value="ars";document.getElementById("source").dispatchEvent(new Event("change"))');
+  assert.equal(await evaluate('document.querySelector("#results code").textContent'),
+    "$codex-engineering-research:ars-academic-research-suite");
+  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async value=>{window.lastCopied=value}}});document.querySelector("#results button").click()');
+  assert.equal(await evaluate("window.lastCopied"), "$codex-engineering-research:ars-academic-research-suite");
+  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async ()=>{throw Error("denied")}}});document.querySelector("#results button").click()');
+  assert.equal(await evaluate('document.getElementById("fallback").open'), true);
+  assert.equal(await evaluate('document.getElementById("manual-copy").value'),
+    "$codex-engineering-research:ars-academic-research-suite");
+  await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await evaluate('document.getElementById("fallback").close()');
+  assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+  assert.deepEqual(errors, []);
+  console.log("Browser check passed: starter tasks, 1,049 indexed skills, paging, accent-insensitive search, group and source filters, copy, manual fallback and mobile width.");
+} finally {
+  socket?.close();
+  if (child.exitCode == null) {
+    child.kill();
+    await Promise.race([once(child, "exit"), delay(2000)]).catch(() => {});
+  }
+  await rm(profile, { recursive: true, force: true, maxRetries: 6, retryDelay: 200 });
+}

@@ -10,6 +10,22 @@ from test_state import claim
 
 
 class ResearchTests(TestCase):
+    def test_hacker_news_returns_discussion_links_as_community_signals(self):
+        data = {"hits": [
+            {"objectID": "123", "title": "A tool", "created_at": "2026-05-01T00:00:00Z",
+             "url": "https://example.org/tool", "points": 7, "num_comments": 2},
+            {"objectID": "124", "title": "Too late", "created_at": "2026-05-31T00:00:00Z"},
+            {"objectID": "../invalid", "title": "Invalid", "created_at": "2026-05-02T00:00:00Z"}]}
+        with mock.patch("cer.research.fetch", return_value=json.dumps(data).encode()) as request:
+            output = discover("tool", "2026-05-01", "2026-05-30", ["hackernews"], 3)
+        self.assertEqual(request.call_args.args[0], "hackernews")
+        self.assertEqual(request.call_args.args[1]["numericFilters"], "created_at_i>=1777593600,created_at_i<1780185600")
+        self.assertEqual(len(output["leads"]), 1)
+        lead = output["leads"][0]
+        self.assertEqual(lead["url"], "https://news.ycombinator.com/item?id=123")
+        self.assertEqual(lead["role"], "community-signal")
+        self.assertEqual(lead["detail"]["linked_url"], "https://example.org/tool")
+
     def test_distinct_coverage_dedup_and_out_of_window(self):
         data = {"items": [
             {"html_url": "https://github.com/example/repo/issues/1", "title": "Discussion",

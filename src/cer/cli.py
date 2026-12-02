@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import BadZipFile
 
-from . import experiment, graph, package, research, runtime, state
+from . import evaluation, experiment, graph, package, research, runtime, screening, state
 from .core import ROOT, CerError, contract, dump, fail_if, load
 from .registry import route
 
@@ -119,6 +119,19 @@ def parser_for_cli():
     discovery.add_argument("--end", required=True)
     discovery.add_argument("--provider", action="append", choices=research.PROVIDERS)
     discovery.add_argument("--limit", type=int, default=5)
+    screen = command(sub, "screen", lambda a: screening.screen(
+        screening.load_rows(a.corpus), screening.load_rows(a.decisions), a.reviews))
+    screen.add_argument("corpus", type=Path)
+    screen.add_argument("decisions", type=Path)
+    screen.add_argument("--reviews", type=int, choices=(1, 2), default=2)
+    compare = command(sub, "evaluate", lambda a: evaluation.evaluate(
+        a.baseline, a.candidate, a.direction, a.min_effect, a.seed, a.resamples))
+    compare.add_argument("baseline", type=Path)
+    compare.add_argument("candidate", type=Path)
+    compare.add_argument("--direction", choices=("higher", "lower"), default="higher")
+    compare.add_argument("--min-effect", type=float, default=0.0)
+    compare.add_argument("--seed", type=int, default=42)
+    compare.add_argument("--resamples", type=int, default=1000)
     trial = command(sub, "experiment-smoke", lambda a: experiment.smoke(a.seed))
     trial.add_argument("--seed", type=int, default=42)
     validate = command(sub, "validate", lambda a: {"version": package.validate_root(ROOT, not a.artifact, a.manifest_schema)[0],

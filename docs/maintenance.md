@@ -1,5 +1,7 @@
 # Maintenance
 
+For the Full distribution run the source suite, build with `scripts/build_full_plugin.py`, then run `python -B tests/check_full_plugin.py <zip> --keep-base <new-trial-directory> --evidence <install.json>`. On Windows, `tests/run_full_trial.ps1 -TrialRoot <trial-directory> -CodexExe <standalone-codex.exe> -Evidence <evidence-directory>` exercises three real model turns using the existing Codex login and a temporary process-scoped marketplace. Each case gets a fresh workspace. Keep raw event streams local. Activate the candidate only after all three pass against its checksum. Record the prior marketplace path for rollback. Provider quota errors block activation.
+
 Use the version in `plugin.json` as authoritative. Keep schema revisions independent of the product version. Change the release changelog, run `uv lock --check`, source checks and `python scripts/cer.py build`. Verify the ZIP into an empty directory with `verify-archive`. Published releases require separate authorization. CI keeps build artifacts as run outputs.
 
 The upstream lock records reference blob hashes. `upstreams check --remote` verifies those pinned bytes. For a new release audit the candidate from scratch, then run the maintenance workflow's explicit sync. Build ignores unlisted local files, including credentials, git metadata, environments and task state. The archive has deterministic timestamps, ordering and modes.

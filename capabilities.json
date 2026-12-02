@@ -13,7 +13,8 @@
         ],
         "optional": [
           "diagnosis",
-          "codebase"
+          "codebase",
+          "decision-records"
         ]
       },
       {
@@ -27,7 +28,13 @@
           "design"
         ],
         "optional": [
-          "codebase"
+          "codebase",
+          "api-evolution",
+          "ui-accessibility",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "decision-records"
         ]
       },
       {
@@ -42,7 +49,14 @@
         "optional": [
           "diagnosis",
           "codebase",
-          "experiment"
+          "experiment",
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "paired-evaluation"
         ]
       },
       {
@@ -59,7 +73,14 @@
         "all_outputs": true,
         "optional": [
           "diagnosis",
-          "experiment"
+          "experiment",
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "paired-evaluation"
         ]
       },
       {
@@ -71,7 +92,16 @@
         "outputs": [
           "review_report"
         ],
-        "optional": []
+        "optional": [
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "decision-records",
+          "paired-evaluation"
+        ]
       },
       {
         "id": "complete",
@@ -92,7 +122,8 @@
           "research_protocol"
         ],
         "optional": [
-          "ml-methods"
+          "ml-methods",
+          "decision-records"
         ]
       },
       {
@@ -104,7 +135,8 @@
         ],
         "optional": [
           "recent-discovery",
-          "literature"
+          "literature",
+          "study-screening"
         ],
         "choose_any": [
           "recent-discovery",
@@ -120,7 +152,9 @@
         "outputs": [
           "claim_ledger"
         ],
-        "optional": []
+        "optional": [
+          "study-screening"
+        ]
       },
       {
         "id": "synthesis",
@@ -133,7 +167,9 @@
         "optional": [
           "experiment",
           "academic-writing",
-          "ml-methods"
+          "ml-methods",
+          "study-screening",
+          "paired-evaluation"
         ],
         "choose_any": [
           "academic-writing",
@@ -150,7 +186,11 @@
         "outputs": [
           "citation_review"
         ],
-        "optional": []
+        "optional": [
+          "decision-records",
+          "study-screening",
+          "paired-evaluation"
+        ]
       },
       {
         "id": "complete",
@@ -171,7 +211,8 @@
           "research_protocol"
         ],
         "optional": [
-          "ml-methods"
+          "ml-methods",
+          "decision-records"
         ]
       },
       {
@@ -183,7 +224,8 @@
         ],
         "optional": [
           "recent-discovery",
-          "literature"
+          "literature",
+          "study-screening"
         ],
         "choose_any": [
           "recent-discovery",
@@ -199,7 +241,9 @@
         "outputs": [
           "claim_ledger"
         ],
-        "optional": []
+        "optional": [
+          "study-screening"
+        ]
       },
       {
         "id": "decision",
@@ -213,7 +257,13 @@
         ],
         "optional": [
           "ml-methods",
-          "codebase"
+          "codebase",
+          "api-evolution",
+          "ui-accessibility",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "decision-records"
         ]
       },
       {
@@ -229,7 +279,14 @@
           "ml-methods",
           "diagnosis",
           "codebase",
-          "implementation"
+          "implementation",
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "paired-evaluation"
         ],
         "choose_any": [
           "implementation",
@@ -250,7 +307,14 @@
         "all_outputs": true,
         "optional": [
           "diagnosis",
-          "experiment"
+          "experiment",
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "paired-evaluation"
         ]
       },
       {
@@ -262,7 +326,17 @@
         "outputs": [
           "review_report"
         ],
-        "optional": []
+        "optional": [
+          "api-evolution",
+          "ui-accessibility",
+          "browser-validation",
+          "defensive-security",
+          "performance",
+          "delivery-operations",
+          "decision-records",
+          "study-screening",
+          "paired-evaluation"
+        ]
       },
       {
         "id": "complete",
@@ -626,6 +700,168 @@
         "tests/test_runtime.py",
         "tests/test_codex.py"
       ]
+    },
+    {
+      "id": "api-evolution",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/api-evolution.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "mattpocock/skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Public contracts, consumers and persisted data.",
+      "output": "Compatibility, migration and rollback evidence.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "ui-accessibility",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/ui-accessibility.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "User flows, UI states, accessibility criteria.",
+      "output": "Responsive behavior, keyboard evidence and observed limitations.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "browser-validation",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/browser-validation.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Built UI and repeatable journey.",
+      "output": "Runtime browser observations and regression test.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "defensive-security",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/defensive-security.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Changed trust boundary, access rules or sensitive data.",
+      "output": "Prioritized defensive findings, fixes and negative tests.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "performance",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/performance.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "affaan-m/ECC"
+      ],
+      "input": "Representative workload and measurable budget.",
+      "output": "Per-case baseline/comparison with limits.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "delivery-operations",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "engineering-lead",
+      "module": "workflows/engineering/delivery-operations.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "obra/superpowers"
+      ],
+      "input": "Change, CI, rollout and telemetry boundaries.",
+      "output": "Release evidence, operational checks and rollback trigger.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "decision-records",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "shared-lead",
+      "module": "workflows/shared/decision-records.md",
+      "sources": [
+        "addyosmani/agent-skills",
+        "mattpocock/skills",
+        "obra/superpowers",
+        "affaan-m/ECC"
+      ],
+      "input": "Constraints, options, code or source evidence.",
+      "output": "Reviewable decision with falsifiable assumptions.",
+      "dependencies": [],
+      "tests": [
+        "tests/test_expanded_routes.py"
+      ]
+    },
+    {
+      "id": "study-screening",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "research-lead",
+      "module": "workflows/research/screening.md",
+      "sources": [
+        "Imbad0202/academic-research-skills-codex",
+        "Orchestra-Research/AI-Research-SKILLs"
+      ],
+      "input": "Review protocol, corpus and explicit reviewer decisions.",
+      "output": "Deduplicated corpus, conflicts and flow counts.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_expanded_routes.py",
+        "tests/test_screening.py"
+      ]
+    },
+    {
+      "id": "paired-evaluation",
+      "status": "implemented",
+      "classification": "original implementation",
+      "owner": "experiments-lead",
+      "module": "workflows/experiments/paired-evaluation.md",
+      "sources": [
+        "Orchestra-Research/AI-Research-SKILLs",
+        "affaan-m/ECC"
+      ],
+      "input": "Matching held-out case IDs, two result sets and decision threshold.",
+      "output": "Paired effect, uncertainty and per-slice observations.",
+      "dependencies": [
+        "python"
+      ],
+      "tests": [
+        "tests/test_expanded_routes.py",
+        "tests/test_evaluation.py"
+      ]
     }
   ],
   "excluded": [
@@ -687,7 +923,16 @@
       "context",
       "maintenance",
       "package",
-      "codebase"
+      "codebase",
+      "api-evolution",
+      "ui-accessibility",
+      "browser-validation",
+      "defensive-security",
+      "performance",
+      "delivery-operations",
+      "decision-records",
+      "study-screening",
+      "paired-evaluation"
     ],
     "outputs": [],
     "required": [

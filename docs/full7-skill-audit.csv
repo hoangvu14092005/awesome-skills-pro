@@ -1,0 +1,1050 @@
+skill,metadata,integrity,body,stages,ranks,lookup_ms,upstream_bytes,answer_quality
+openai-adobe-adobe-batch-edit-photos,pass,pass,pass,implement,1,2.42,40615,not individually live-tested
+openai-adobe-adobe-create-mockups,pass,pass,pass,implement,1,2.91,21297,not individually live-tested
+openai-adobe-adobe-create-social-variations,pass,pass,pass,implement,1,3.12,30915,not individually live-tested
+openai-adobe-adobe-design-from-template,pass,pass,pass,implement,1,4.86,16622,not individually live-tested
+openai-adobe-adobe-edit-quick-cut,pass,pass,pass,implement,1,2.42,15519,not individually live-tested
+openai-adobe-adobe-retouch-portraits,pass,pass,pass,implement,1,2.19,41028,not individually live-tested
+openai-airtable-airtable-cli,pass,pass,pass,implement,1,1.98,8571,not individually live-tested
+openai-airtable-airtable-filters,pass,pass,pass,implement,1,1.92,7245,not individually live-tested
+openai-airtable-airtable-overview,pass,pass,pass,implement,1,1.88,2063,not individually live-tested
+openai-boltz-api-cli-boltz-check-status,pass,pass,pass,,explicit,,7033,not individually live-tested
+openai-boltz-api-cli-boltz-cli-setup,pass,pass,pass,,explicit,,4162,not individually live-tested
+openai-boltz-api-cli-boltz-protein-design,pass,pass,pass,,explicit,,14205,not individually live-tested
+openai-boltz-api-cli-boltz-protein-screen,pass,pass,pass,,explicit,,8500,not individually live-tested
+openai-boltz-api-cli-boltz-small-molecule-adme,pass,pass,pass,,explicit,,6597,not individually live-tested
+openai-boltz-api-cli-boltz-small-molecule-design,pass,pass,pass,,explicit,,8736,not individually live-tested
+openai-boltz-api-cli-boltz-small-molecule-screen,pass,pass,pass,,explicit,,9125,not individually live-tested
+openai-boltz-api-cli-boltz-structure-and-binding,pass,pass,pass,,explicit,,8788,not individually live-tested
+openai-build-ios-apps-ios-app-intents,pass,pass,pass,implement,1,2.09,4613,not individually live-tested
+openai-build-ios-apps-ios-debugger-agent,pass,pass,pass,implement,1,2.15,2643,not individually live-tested
+openai-build-ios-apps-ios-ettrace-performance,pass,pass,pass,diagnose implement,1 1,3.57,8832,not individually live-tested
+openai-build-ios-apps-ios-memgraph-leaks,pass,pass,pass,implement,1,3.12,3953,not individually live-tested
+openai-build-ios-apps-ios-simulator-browser,pass,pass,pass,implement,1,2.31,3251,not individually live-tested
+openai-build-ios-apps-swiftui-liquid-glass,pass,pass,pass,design implement,1 1,3.94,3745,not individually live-tested
+openai-build-ios-apps-swiftui-performance-audit,pass,pass,pass,design implement,1 1,5.41,5012,not individually live-tested
+openai-build-ios-apps-swiftui-ui-patterns,pass,pass,pass,design implement,1 1,6.91,7329,not individually live-tested
+openai-build-ios-apps-swiftui-view-refactor,pass,pass,pass,design implement,1 1,7.04,7882,not individually live-tested
+openai-build-macos-apps-appkit-interop,pass,pass,pass,implement,1,2.54,2826,not individually live-tested
+openai-build-macos-apps-build-run-debug,pass,pass,pass,implement,1,2.32,7933,not individually live-tested
+openai-build-macos-apps-liquid-glass,pass,pass,pass,implement,1,2.23,8668,not individually live-tested
+openai-build-macos-apps-packaging-notarization,pass,pass,pass,implement,1,2.07,1432,not individually live-tested
+openai-build-macos-apps-signing-entitlements,pass,pass,pass,implement,1,2.09,1773,not individually live-tested
+openai-build-macos-apps-swiftpm-macos,pass,pass,pass,implement,1,2.32,1375,not individually live-tested
+openai-build-macos-apps-swiftui-patterns,pass,pass,pass,design implement,1 1,4.58,11790,not individually live-tested
+openai-build-macos-apps-telemetry,pass,pass,pass,implement,1,2.62,3717,not individually live-tested
+openai-build-macos-apps-test-triage,pass,pass,pass,implement,1,3.14,1564,not individually live-tested
+openai-build-macos-apps-view-refactor,pass,pass,pass,implement,1,2.86,5516,not individually live-tested
+openai-build-macos-apps-window-management,pass,pass,pass,implement,1,2.98,8782,not individually live-tested
+openai-build-web-apps-frontend-app-builder,pass,pass,pass,implement design,1 1,4.73,31802,not individually live-tested
+openai-build-web-apps-frontend-testing-debugging,pass,pass,pass,diagnose implement design,1 1 1,7.98,9800,not individually live-tested
+openai-build-web-apps-react-best-practices,pass,pass,pass,implement design,1 1,5.04,6671,not individually live-tested
+openai-build-web-apps-shadcn-best-practices,pass,pass,pass,implement design,1 1,6.11,16426,not individually live-tested
+openai-build-web-apps-stripe-best-practices,pass,pass,pass,implement design,1 1,6.22,2016,not individually live-tested
+openai-build-web-apps-supabase-best-practices,pass,pass,pass,implement design,1 1,4.83,2564,not individually live-tested
+openai-build-web-data-visualization-accessibility-and-7115beb44,pass,pass,pass,implement review,1 1,5.34,6445,not individually live-tested
+openai-build-web-data-visualization-canvas2d-data-visualization,pass,pass,pass,implement review,1 1,6.87,9187,not individually live-tested
+openai-build-web-data-visualization-d3-data-visualization,pass,pass,pass,implement review,1 1,7.14,9222,not individually live-tested
+openai-build-web-data-visualization-dashboards-and-rea-cf566ef79,pass,pass,pass,implement review,1 1,4.35,7702,not individually live-tested
+openai-build-web-data-visualization-data-visualization,pass,pass,pass,implement review,1 1,6.18,11132,not individually live-tested
+openai-build-web-data-visualization-gantt-chart-visualization,pass,pass,pass,implement review,1 1,7.48,9414,not individually live-tested
+openai-build-web-data-visualization-geospatial-and-car-f2280047e,pass,pass,pass,implement review,1 1,5.1,11203,not individually live-tested
+openai-build-web-data-visualization-grammar-of-graphic-2b6a2bfa3,pass,pass,pass,implement review,1 1,5.14,3312,not individually live-tested
+openai-build-web-data-visualization-node-link-and-diagram-layout,pass,pass,pass,implement review,1 1,7.93,11360,not individually live-tested
+openai-build-web-data-visualization-react-and-nextjs-d-658705b81,pass,pass,pass,implement review,1 1,5.89,12274,not individually live-tested
+openai-build-web-data-visualization-reports-pdfs-and-s-230c685e7,pass,pass,pass,implement review,1 1,4.81,8180,not individually live-tested
+openai-build-web-data-visualization-scrollytelling-and-2b4454ce3,pass,pass,pass,implement review,1 1,4.92,9606,not individually live-tested
+openai-build-web-data-visualization-statistical-and-un-cae46bef5,pass,pass,pass,implement review,1 1,4.6,2074,not individually live-tested
+openai-build-web-data-visualization-testing-data-visualizations,pass,pass,pass,implement review,1 1,4.29,13811,not individually live-tested
+openai-build-web-data-visualization-threejs-data-visualization,pass,pass,pass,implement review,1 1,7.33,12416,not individually live-tested
+openai-build-web-data-visualization-typescript-data-vi-b7091d8ad,pass,pass,pass,implement review,1 1,5.2,10273,not individually live-tested
+openai-build-web-data-visualization-uml-and-software-a-cbb1cac94,pass,pass,pass,implement review,1 1,4.92,12309,not individually live-tested
+openai-build-web-data-visualization-visualization-stra-df4d450af,pass,pass,pass,implement review,1 1,4.92,20465,not individually live-tested
+openai-canva-canva-brand-check,pass,pass,pass,review,1,2.69,5147,not individually live-tested
+openai-canva-canva-branded-presentation,pass,pass,pass,implement,1,4.58,3090,not individually live-tested
+openai-canva-canva-bulk-create,pass,pass,pass,implement,1,2.96,5309,not individually live-tested
+openai-canva-canva-design-feedback,pass,pass,pass,review,1,5.81,4735,not individually live-tested
+openai-canva-canva-edit-design,pass,pass,pass,implement,1,5.42,5769,not individually live-tested
+openai-canva-canva-implement-feedback,pass,pass,pass,implement,1,2.94,7170,not individually live-tested
+openai-canva-canva-resize-for-social-media,pass,pass,pass,implement,1,3.08,5887,not individually live-tested
+openai-canva-canva-translate-design,pass,pass,pass,implement,1,5.49,2846,not individually live-tested
+openai-chatcut-connect-chatcut-desktop,pass,pass,pass,implement,1,3.86,3374,not individually live-tested
+openai-circleci-builds,pass,pass,pass,implement diagnose,1 1,5.03,2324,not individually live-tested
+openai-circleci-chunk,pass,pass,pass,implement diagnose,1 1,5.48,2554,not individually live-tested
+openai-circleci-cli,pass,pass,pass,implement diagnose,1 1,4.25,2772,not individually live-tested
+openai-circleci-config,pass,pass,pass,implement diagnose,1 1,5.18,3018,not individually live-tested
+openai-cloudflare-agents-sdk,pass,pass,pass,implement,1,4.31,5581,not individually live-tested
+openai-cloudflare-building-ai-agent-on-cloudflare,pass,pass,pass,implement,1,3.79,9809,not individually live-tested
+openai-cloudflare-building-mcp-server-on-cloudflare,pass,pass,pass,implement,1,3.57,6429,not individually live-tested
+openai-cloudflare-cloudflare,pass,pass,pass,implement,1,2.9,8170,not individually live-tested
+openai-cloudflare-durable-objects,pass,pass,pass,implement,1,3.24,5867,not individually live-tested
+openai-cloudflare-sandbox-sdk,pass,pass,pass,implement,1,3.36,5771,not individually live-tested
+openai-cloudflare-web-perf,pass,pass,pass,implement,1,3.87,8166,not individually live-tested
+openai-cloudflare-workers-best-practices,pass,pass,pass,implement,1,2.98,7092,not individually live-tested
+openai-cloudflare-wrangler,pass,pass,pass,implement,1,3.62,16937,not individually live-tested
+openai-coderabbit-coderabbit-review,pass,pass,pass,review,1,2.14,3407,not individually live-tested
+openai-codex-security-assess-patch-risk,pass,pass,pass,review,1,1.7,8299,not individually live-tested
+openai-codex-security-attack-path-analysis,pass,pass,pass,,explicit,,5355,not individually live-tested
+openai-codex-security-check-skills,pass,pass,pass,review,1,1.69,5844,not individually live-tested
+openai-codex-security-cloud-findings,pass,pass,pass,review,1,3.35,10563,not individually live-tested
+openai-codex-security-deep-security-scan,pass,pass,pass,,explicit,,3127,not individually live-tested
+openai-codex-security-define-security-policy,pass,pass,pass,review,1,1.63,5982,not individually live-tested
+openai-codex-security-finding-discovery,pass,pass,pass,,explicit,,5076,not individually live-tested
+openai-codex-security-fix-finding,pass,pass,pass,,explicit,,18461,not individually live-tested
+openai-codex-security-propose-security-hardening,pass,pass,pass,review,1,2.07,5026,not individually live-tested
+openai-codex-security-publish-findings,pass,pass,pass,,explicit,,11118,not individually live-tested
+openai-codex-security-resolve-dependency-alert,pass,pass,pass,review,1,2.79,2548,not individually live-tested
+openai-codex-security-security-diff-scan,pass,pass,pass,,explicit,,5405,not individually live-tested
+openai-codex-security-security-scan,pass,pass,pass,,explicit,,2972,not individually live-tested
+openai-codex-security-threat-model,pass,pass,pass,,explicit,,2986,not individually live-tested
+openai-codex-security-threat-model-visualize,pass,pass,pass,,explicit,,19102,not individually live-tested
+openai-codex-security-track-findings,pass,pass,pass,,explicit,,13459,not individually live-tested
+openai-codex-security-triage-finding,pass,pass,pass,,explicit,,8394,not individually live-tested
+openai-codex-security-validation,pass,pass,pass,,explicit,,4619,not individually live-tested
+openai-codex-security-verify-fix,pass,pass,pass,,explicit,,4193,not individually live-tested
+openai-codex-security-vulnerability-writeup,pass,pass,pass,,explicit,,5571,not individually live-tested
+openai-creative-production-intake,pass,pass,pass,implement,1,3.22,1367,not individually live-tested
+openai-creative-production-produce,pass,pass,pass,implement,1,3.2,5026,not individually live-tested
+openai-data-analytics-analyze-data-quality,pass,pass,pass,evidence evaluate,1 1,3.53,10699,not individually live-tested
+openai-data-analytics-build-dashboard,pass,pass,pass,evidence evaluate,1 1,3.26,16041,not individually live-tested
+openai-data-analytics-build-report,pass,pass,pass,evidence evaluate,1 1,3.34,36338,not individually live-tested
+openai-data-analytics-build-report-report-to-google-doc,pass,pass,pass,evidence evaluate,1 1,4.69,6930,not individually live-tested
+openai-data-analytics-build-report-report-to-google-slides,pass,pass,pass,evidence evaluate,1 1,4.1,4370,not individually live-tested
+openai-data-analytics-build-report-report-to-pdf,pass,pass,pass,evidence evaluate,1 1,3.9,7731,not individually live-tested
+openai-data-analytics-create-data-context,pass,pass,pass,evidence evaluate,1 1,3.46,7388,not individually live-tested
+openai-data-analytics-design-kpis,pass,pass,pass,evidence evaluate,1 1,3.18,8979,not individually live-tested
+openai-data-analytics-gather-business-context,pass,pass,pass,evidence evaluate,1 1,2.93,7458,not individually live-tested
+openai-data-analytics-index,pass,pass,pass,evidence evaluate,1 1,2.61,50367,not individually live-tested
+openai-data-analytics-jupyter-notebooks,pass,pass,pass,evidence evaluate,1 1,2.51,7642,not individually live-tested
+openai-data-analytics-kpi-reporting,pass,pass,pass,evidence evaluate,1 1,2.56,12732,not individually live-tested
+openai-data-analytics-market-sizing,pass,pass,pass,evidence evaluate,1 1,2.55,8238,not individually live-tested
+openai-data-analytics-metric-diagnostics,pass,pass,pass,evidence evaluate,1 1,2.44,10142,not individually live-tested
+openai-data-analytics-product-business-analysis,pass,pass,pass,evidence evaluate,1 1,2.5,10291,not individually live-tested
+openai-data-analytics-publish-artifact-to-sites,pass,pass,pass,evidence evaluate,1 1,2.61,4155,not individually live-tested
+openai-data-analytics-validate-data,pass,pass,pass,evidence evaluate,1 1,2.55,14022,not individually live-tested
+openai-data-analytics-visualize-data,pass,pass,pass,evidence evaluate,1 1,2.61,30985,not individually live-tested
+openai-dropbox-clean-up-dropbox-content,pass,pass,pass,implement,1,4.18,2855,not individually live-tested
+openai-dropbox-collect-files-with-request,pass,pass,pass,implement,1,2.01,3172,not individually live-tested
+openai-dropbox-find-dropbox-content,pass,pass,pass,evidence,1,1.08,2231,not individually live-tested
+openai-dropbox-inspect-dropbox-file,pass,pass,pass,evidence,1,1.08,2588,not individually live-tested
+openai-dropbox-organize-dropbox-folder,pass,pass,pass,implement,1,1.91,2549,not individually live-tested
+openai-dropbox-share-dropbox-content,pass,pass,pass,implement,1,3.85,2817,not individually live-tested
+openai-expo-building-native-ui,pass,pass,pass,implement diagnose,1 1,3.46,10441,not individually live-tested
+openai-expo-codex-expo-run-actions,pass,pass,pass,implement diagnose,1 1,4.24,3377,not individually live-tested
+openai-expo-expo-api-routes,pass,pass,pass,implement diagnose,1 1,3.74,8704,not individually live-tested
+openai-expo-expo-cicd-workflows,pass,pass,pass,implement diagnose,1 1,3.73,3514,not individually live-tested
+openai-expo-expo-deployment,pass,pass,pass,implement diagnose,1 1,5.29,3726,not individually live-tested
+openai-expo-expo-dev-client,pass,pass,pass,implement diagnose,1 1,4.09,3515,not individually live-tested
+openai-expo-expo-module,pass,pass,pass,implement diagnose,1 1,3.52,7014,not individually live-tested
+openai-expo-expo-tailwind-setup,pass,pass,pass,implement diagnose,1 1,3.18,11914,not individually live-tested
+openai-expo-expo-ui-jetpack-compose,pass,pass,pass,implement diagnose,1 1,3.21,2771,not individually live-tested
+openai-expo-expo-ui-swift-ui,pass,pass,pass,implement diagnose,1 1,3.66,1598,not individually live-tested
+openai-expo-native-data-fetching,pass,pass,pass,implement diagnose,1 1,3.9,11645,not individually live-tested
+openai-expo-upgrading-expo,pass,pass,pass,implement diagnose,1 1,3.5,5632,not individually live-tested
+openai-expo-use-dom,pass,pass,pass,implement diagnose,1 1,4.18,9707,not individually live-tested
+openai-figma-figma-code-connect,pass,pass,pass,implement design,1 1,4.51,26669,not individually live-tested
+openai-figma-figma-create-new-file,pass,pass,pass,implement design,1 1,4.31,3946,not individually live-tested
+openai-figma-figma-design-to-code,pass,pass,pass,implement design,1 1,4.8,4983,not individually live-tested
+openai-figma-figma-generate-design,pass,pass,pass,implement design,1 1,4.76,33620,not individually live-tested
+openai-figma-figma-generate-diagram,pass,pass,pass,implement design,1 1,3.89,10272,not individually live-tested
+openai-figma-figma-generate-library,pass,pass,pass,implement design,1 1,5.37,23717,not individually live-tested
+openai-figma-figma-implement-motion,pass,pass,pass,implement design,1 1,4.3,23279,not individually live-tested
+openai-figma-figma-swiftui,pass,pass,pass,implement design,1 1,4.33,4049,not individually live-tested
+openai-figma-figma-use,pass,pass,pass,implement design,1 1,3.95,35188,not individually live-tested
+openai-figma-figma-use-figjam,pass,pass,pass,implement design,1 1,4.3,7089,not individually live-tested
+openai-figma-figma-use-motion,pass,pass,pass,implement design,1 1,4.4,6910,not individually live-tested
+openai-figma-figma-use-slides,pass,pass,pass,implement design,1 1,4.76,22033,not individually live-tested
+openai-game-studio-game-playtest,pass,pass,pass,design,1,1.49,2912,not individually live-tested
+openai-game-studio-game-studio,pass,pass,pass,design,1,1.85,5396,not individually live-tested
+openai-game-studio-game-ui-frontend,pass,pass,pass,design,1,1.59,5060,not individually live-tested
+openai-game-studio-phaser-2d-game,pass,pass,pass,design,1,1.47,3182,not individually live-tested
+openai-game-studio-react-three-fiber-game,pass,pass,pass,design,1,1.5,4023,not individually live-tested
+openai-game-studio-sprite-pipeline,pass,pass,pass,design,1,1.6,3383,not individually live-tested
+openai-game-studio-three-webgl-game,pass,pass,pass,design,1,1.55,5833,not individually live-tested
+openai-game-studio-web-3d-asset-pipeline,pass,pass,pass,design,1,1.49,3453,not individually live-tested
+openai-game-studio-web-game-foundations,pass,pass,pass,design,1,1.56,4592,not individually live-tested
+openai-google-drive-google-docs,pass,pass,pass,implement,1,2.67,28178,not individually live-tested
+openai-google-drive-google-drive,pass,pass,pass,implement,1,2.07,8383,not individually live-tested
+openai-google-drive-google-drive-comments,pass,pass,pass,implement,1,2.58,4315,not individually live-tested
+openai-google-drive-google-sheets,pass,pass,pass,implement,1,2.25,9073,not individually live-tested
+openai-google-drive-google-slides,pass,pass,pass,implement,1,2.67,15364,not individually live-tested
+openai-higgsfield-faceless-channel,pass,pass,pass,implement,1,2.1,38112,not individually live-tested
+openai-higgsfield-narrator,pass,pass,pass,implement,1,2.48,9139,not individually live-tested
+openai-higgsfield-subtitles,pass,pass,pass,implement,1,2.52,9218,not individually live-tested
+openai-hyperframes-gsap,pass,pass,pass,implement,1,2.08,6392,not individually live-tested
+openai-hyperframes-hyperframes,pass,pass,pass,implement,1,2.78,21491,not individually live-tested
+openai-hyperframes-hyperframes-cli,pass,pass,pass,implement,1,2.44,6986,not individually live-tested
+openai-hyperframes-hyperframes-registry,pass,pass,pass,implement,1,3.47,4278,not individually live-tested
+openai-hyperframes-website-to-hyperframes,pass,pass,pass,implement,1,2.64,6378,not individually live-tested
+openai-life-science-research-alphafold-skill,pass,pass,pass,,explicit,,2536,not individually live-tested
+openai-life-science-research-bgee-skill,pass,pass,pass,evidence,1,2.73,1694,not individually live-tested
+openai-life-science-research-bindingdb-skill,pass,pass,pass,,explicit,,2431,not individually live-tested
+openai-life-science-research-biobankjapan-phewas-skill,pass,pass,pass,evidence,1,2.58,2437,not individually live-tested
+openai-life-science-research-biorxiv-skill,pass,pass,pass,evidence,1,2.34,2515,not individually live-tested
+openai-life-science-research-biostudies-arrayexpress-skill,pass,pass,pass,evidence,1,5.86,2346,not individually live-tested
+openai-life-science-research-cbioportal-skill,pass,pass,pass,evidence,1,4.93,2520,not individually live-tested
+openai-life-science-research-cellxgene-skill,pass,pass,pass,evidence,1,3.63,2126,not individually live-tested
+openai-life-science-research-chebi-skill,pass,pass,pass,,explicit,,2178,not individually live-tested
+openai-life-science-research-chembl-skill,pass,pass,pass,,explicit,,2465,not individually live-tested
+openai-life-science-research-civic-skill,pass,pass,pass,evidence,1,3.1,1637,not individually live-tested
+openai-life-science-research-clinicaltrials-skill,pass,pass,pass,evidence,1,2.73,2386,not individually live-tested
+openai-life-science-research-clinvar-variation-skill,pass,pass,pass,evidence,1,2.31,2007,not individually live-tested
+openai-life-science-research-efo-ontology-skill,pass,pass,pass,evidence,1,2.27,2411,not individually live-tested
+openai-life-science-research-encode-skill,pass,pass,pass,,explicit,,2430,not individually live-tested
+openai-life-science-research-ensembl-skill,pass,pass,pass,,explicit,,2368,not individually live-tested
+openai-life-science-research-epigraphdb-skill,pass,pass,pass,evidence,1,2.28,2309,not individually live-tested
+openai-life-science-research-eqtl-catalogue-skill,pass,pass,pass,evidence,1,2.17,2733,not individually live-tested
+openai-life-science-research-eva-skill,pass,pass,pass,evidence,1,2.16,1989,not individually live-tested
+openai-life-science-research-finngen-phewas-skill,pass,pass,pass,evidence,1,2.13,2421,not individually live-tested
+openai-life-science-research-genebass-gene-burden-skill,pass,pass,pass,evidence,1,2.09,1757,not individually live-tested
+openai-life-science-research-gnomad-graphql-skill,pass,pass,pass,evidence,1,2.09,2109,not individually live-tested
+openai-life-science-research-gtex-eqtl-skill,pass,pass,pass,evidence,1,1.98,1927,not individually live-tested
+openai-life-science-research-gwas-catalog-skill,pass,pass,pass,evidence,1,2.12,2564,not individually live-tested
+openai-life-science-research-hmdb-skill,pass,pass,pass,evidence,1,2.12,2144,not individually live-tested
+openai-life-science-research-human-protein-atlas-skill,pass,pass,pass,evidence,1,2.21,2515,not individually live-tested
+openai-life-science-research-ipd-skill,pass,pass,pass,,explicit,,2174,not individually live-tested
+openai-life-science-research-locus-to-gene-mapper-skill,pass,pass,pass,,explicit,,12153,not individually live-tested
+openai-life-science-research-metabolights-skill,pass,pass,pass,evidence,1,2.18,1891,not individually live-tested
+openai-life-science-research-mgnify-skill,pass,pass,pass,,explicit,,1973,not individually live-tested
+openai-life-science-research-ncbi-blast-skill,pass,pass,pass,,explicit,,3613,not individually live-tested
+openai-life-science-research-ncbi-clinicaltables-skill,pass,pass,pass,evidence,1,2.14,2368,not individually live-tested
+openai-life-science-research-ncbi-datasets-skill,pass,pass,pass,,explicit,,2022,not individually live-tested
+openai-life-science-research-ncbi-entrez-skill,pass,pass,pass,,explicit,,3019,not individually live-tested
+openai-life-science-research-ncbi-pmc-skill,pass,pass,pass,evidence,1,2.13,1808,not individually live-tested
+openai-life-science-research-opentargets-skill,pass,pass,pass,,explicit,,3238,not individually live-tested
+openai-life-science-research-pharmgkb-skill,pass,pass,pass,evidence,1,2.11,2058,not individually live-tested
+openai-life-science-research-pride-skill,pass,pass,pass,evidence,1,2.09,1904,not individually live-tested
+openai-life-science-research-proteomexchange-skill,pass,pass,pass,evidence,1,2.15,2270,not individually live-tested
+openai-life-science-research-pubchem-pug-skill,pass,pass,pass,,explicit,,2367,not individually live-tested
+openai-life-science-research-quickgo-skill,pass,pass,pass,evidence,1,2.29,2458,not individually live-tested
+openai-life-science-research-rcsb-pdb-skill,pass,pass,pass,,explicit,,2431,not individually live-tested
+openai-life-science-research-reactome-skill,pass,pass,pass,,explicit,,2396,not individually live-tested
+openai-life-science-research-research-router-skill,pass,pass,pass,,explicit,,6046,not individually live-tested
+openai-life-science-research-rhea-skill,pass,pass,pass,,explicit,,1990,not individually live-tested
+openai-life-science-research-rnacentral-skill,pass,pass,pass,,explicit,,2209,not individually live-tested
+openai-life-science-research-string-skill,pass,pass,pass,,explicit,,2555,not individually live-tested
+openai-life-science-research-tpmi-phewas-skill,pass,pass,pass,evidence,1,2.02,2375,not individually live-tested
+openai-life-science-research-ukb-topmed-phewas-skill,pass,pass,pass,evidence,1,2.17,2427,not individually live-tested
+openai-life-science-research-uniprot-skill,pass,pass,pass,,explicit,,2733,not individually live-tested
+openai-magicpath-magicpath,pass,pass,pass,implement,1,2.04,6279,not individually live-tested
+openai-mixpanel-headless-dashboard-expert,pass,pass,pass,evaluate,1,0.98,15725,not individually live-tested
+openai-mixpanel-headless-mixpanel-auth,pass,pass,pass,evaluate,1,1.0,9906,not individually live-tested
+openai-mixpanel-headless-mixpanelyst,pass,pass,pass,evaluate,1,1.0,59141,not individually live-tested
+openai-mixpanel-headless-setup,pass,pass,pass,evaluate,1,1.03,7075,not individually live-tested
+openai-ngs-analysis-ngs-amplicon-microbiome,pass,pass,pass,,explicit,,5791,not individually live-tested
+openai-ngs-analysis-ngs-analysis-router,pass,pass,pass,,explicit,,4413,not individually live-tested
+openai-ngs-analysis-ngs-atacseq-peaks-qc,pass,pass,pass,,explicit,,3532,not individually live-tested
+openai-ngs-analysis-ngs-bcl-to-fastq,pass,pass,pass,,explicit,,3946,not individually live-tested
+openai-ngs-analysis-ngs-bulk-rnaseq,pass,pass,pass,,explicit,,3703,not individually live-tested
+openai-ngs-analysis-ngs-bulk-rnaseq-counts-qc,pass,pass,pass,,explicit,,4037,not individually live-tested
+openai-ngs-analysis-ngs-bulk-rnaseq-differential-expression,pass,pass,pass,,explicit,,3540,not individually live-tested
+openai-ngs-analysis-ngs-chip-cutrun-peaks-qc,pass,pass,pass,,explicit,,3756,not individually live-tested
+openai-ngs-analysis-ngs-dna-germline-variants,pass,pass,pass,,explicit,,3805,not individually live-tested
+openai-ngs-analysis-ngs-dna-somatic-variants,pass,pass,pass,,explicit,,3814,not individually live-tested
+openai-ngs-analysis-ngs-dna-umi-panel-variants,pass,pass,pass,,explicit,,3799,not individually live-tested
+openai-ngs-analysis-ngs-dna-variant-calling,pass,pass,pass,,explicit,,3754,not individually live-tested
+openai-ngs-analysis-ngs-epigenomics-peaks,pass,pass,pass,,explicit,,2555,not individually live-tested
+openai-ngs-analysis-ngs-fastq-qc,pass,pass,pass,,explicit,,4384,not individually live-tested
+openai-ngs-analysis-ngs-runtime-env,pass,pass,pass,,explicit,,6378,not individually live-tested
+openai-ngs-analysis-ngs-scrna-seq,pass,pass,pass,,explicit,,3874,not individually live-tested
+openai-ngs-analysis-ngs-shotgun-metagenomics,pass,pass,pass,,explicit,,4886,not individually live-tested
+openai-ngs-analysis-scrna-seq-qc,pass,pass,pass,,explicit,,8340,not individually live-tested
+openai-notion-notion-knowledge-capture,pass,pass,pass,implement,1,2.01,4498,not individually live-tested
+openai-notion-notion-meeting-intelligence,pass,pass,pass,implement,1,1.93,4387,not individually live-tested
+openai-notion-notion-research-documentation,pass,pass,pass,implement,1,1.88,4253,not individually live-tested
+openai-notion-notion-spec-to-implementation,pass,pass,pass,implement,1,1.79,4552,not individually live-tested
+openai-nvidia-aiq-deploy,pass,pass,pass,implement,1,1.86,13321,not individually live-tested
+openai-nvidia-aiq-research,pass,pass,pass,evidence,1,1.02,12821,not individually live-tested
+openai-nvidia-cuopt-user-rules,pass,pass,pass,implement,1,1.85,8268,not individually live-tested
+openai-nvidia-dynamo-interconnect-check,pass,pass,pass,review,1,1.04,6405,not individually live-tested
+openai-nvidia-dynamo-router-starter,pass,pass,pass,implement,1,3.67,5712,not individually live-tested
+openai-nvidia-nemoclaw-user-get-started,pass,pass,pass,,explicit,,10996,not individually live-tested
+openai-nvidia-nvidia-skill-finder,pass,pass,pass,,explicit,,8352,not individually live-tested
+openai-nvidia-omniverse-cad-to-simready,pass,pass,pass,implement,1,1.96,17961,not individually live-tested
+openai-nvidia-omniverse-realtime-viewer,pass,pass,pass,implement,1,1.91,7611,not individually live-tested
+openai-nvidia-omniverse-usd-performance-tuning,pass,pass,pass,implement,1,1.95,17632,not individually live-tested
+openai-nvidia-physical-ai-infrastructure-setup-and-res-e8f145cd3,pass,pass,pass,,explicit,,11120,not individually live-tested
+openai-nvidia-physical-ai-neural-reconstruction,pass,pass,pass,implement,1,1.92,16694,not individually live-tested
+openai-openai-ads-conversions-openai-ads-conversions-setup,pass,pass,pass,,explicit,,20953,not individually live-tested
+openai-openai-developers-agents-sdk,pass,pass,pass,evidence,1,1.1,9961,not individually live-tested
+openai-openai-developers-build-chatgpt-app,pass,pass,pass,evidence,1,1.09,19656,not individually live-tested
+openai-openai-developers-chatgpt-app-submission,pass,pass,pass,evidence,1,1.09,11256,not individually live-tested
+openai-openai-developers-openai-api-troubleshooting,pass,pass,pass,evidence,1,1.08,3930,not individually live-tested
+openai-openai-developers-openai-platform-api-key,pass,pass,pass,evidence,1,1.14,13472,not individually live-tested
+openai-plugin-creator,pass,pass,pass,implement,1,2.05,7596,not individually live-tested
+openai-plugin-eval-evaluate-plugin,pass,pass,pass,evaluate,1,1.24,1878,not individually live-tested
+openai-plugin-eval-evaluate-skill,pass,pass,pass,evaluate,2,1.09,2639,not individually live-tested
+openai-plugin-eval-improve-skill,pass,pass,pass,evaluate,1,1.01,1258,not individually live-tested
+openai-plugin-eval-metric-pack-designer,pass,pass,pass,evaluate,1,1.1,984,not individually live-tested
+openai-plugin-eval-plugin-eval,pass,pass,pass,evaluate,1,1.08,4283,not individually live-tested
+openai-posthog-posthog,pass,pass,pass,evaluate,1,0.97,5580,not individually live-tested
+openai-product-design-audit,pass,pass,pass,design,1,1.23,8514,not individually live-tested
+openai-product-design-design-qa,pass,pass,pass,design,1,1.23,12379,not individually live-tested
+openai-product-design-get-context,pass,pass,pass,design,1,1.24,3015,not individually live-tested
+openai-product-design-ideate,pass,pass,pass,design,1,1.22,12810,not individually live-tested
+openai-product-design-image-to-code,pass,pass,pass,design,1,1.21,9852,not individually live-tested
+openai-product-design-index,pass,pass,pass,design,1,1.17,9967,not individually live-tested
+openai-product-design-research,pass,pass,pass,design,1,1.2,3394,not individually live-tested
+openai-product-design-share,pass,pass,pass,design,1,1.2,2253,not individually live-tested
+openai-product-design-url-to-code,pass,pass,pass,design,1,1.28,7537,not individually live-tested
+openai-product-design-user-context,pass,pass,pass,design,1,1.36,6088,not individually live-tested
+openai-public-equity-investing-catalyst-calendar,pass,pass,pass,evidence,1,1.02,11904,not individually live-tested
+openai-public-equity-investing-company-tearsheet,pass,pass,pass,evidence,1,1.04,13200,not individually live-tested
+openai-public-equity-investing-comps-valuation,pass,pass,pass,evaluate,1,0.94,7810,not individually live-tested
+openai-public-equity-investing-dcf-model-builder,pass,pass,pass,evaluate,1,1.04,9651,not individually live-tested
+openai-public-equity-investing-deck-report-qc,pass,pass,pass,evidence,1,0.98,17026,not individually live-tested
+openai-public-equity-investing-earnings-deep-dive,pass,pass,pass,evidence,1,1.0,14349,not individually live-tested
+openai-public-equity-investing-earnings-preview,pass,pass,pass,evidence,1,2.15,14539,not individually live-tested
+openai-public-equity-investing-economic-impact-report,pass,pass,pass,evidence,1,1.51,16771,not individually live-tested
+openai-public-equity-investing-equity-model-update,pass,pass,pass,evaluate,1,1.41,11342,not individually live-tested
+openai-public-equity-investing-event-driven-analyzer,pass,pass,pass,evidence,1,1.41,14411,not individually live-tested
+openai-public-equity-investing-financials-normalizer,pass,pass,pass,evidence,1,1.48,10538,not individually live-tested
+openai-public-equity-investing-idea-generation,pass,pass,pass,evidence,1,1.37,11701,not individually live-tested
+openai-public-equity-investing-initiating-coverage,pass,pass,pass,evidence,1,1.19,13008,not individually live-tested
+openai-public-equity-investing-long-short-pitch,pass,pass,pass,evidence,1,1.23,17201,not individually live-tested
+openai-public-equity-investing-meeting-prep,pass,pass,pass,evidence,1,1.08,13962,not individually live-tested
+openai-public-equity-investing-memo-builder,pass,pass,pass,evidence,1,1.05,12588,not individually live-tested
+openai-public-equity-investing-model-audit-tieout,pass,pass,pass,evaluate,1,0.98,13722,not individually live-tested
+openai-public-equity-investing-portfolio-risk-management,pass,pass,pass,evaluate,1,0.94,16107,not individually live-tested
+openai-public-equity-investing-public-equity-investing,pass,pass,pass,,explicit,,15821,not individually live-tested
+openai-public-equity-investing-scenario-sensitivity-generator,pass,pass,pass,evaluate,1,0.94,16859,not individually live-tested
+openai-public-equity-investing-thesis-tracker,pass,pass,pass,evidence,1,0.94,14473,not individually live-tested
+openai-public-equity-investing-three-statement-model-builder,pass,pass,pass,evaluate,1,0.92,9343,not individually live-tested
+openai-public-equity-investing-user-context,pass,pass,pass,,explicit,,6070,not individually live-tested
+openai-remotion-remotion-best-practices,pass,pass,pass,implement,1,1.87,2939,not individually live-tested
+openai-remotion-remotion-captions,pass,pass,pass,implement,1,1.83,954,not individually live-tested
+openai-remotion-remotion-create,pass,pass,pass,implement,1,1.89,2209,not individually live-tested
+openai-remotion-remotion-docs,pass,pass,pass,implement,1,1.8,1379,not individually live-tested
+openai-remotion-remotion-interactivity,pass,pass,pass,implement,1,1.85,7442,not individually live-tested
+openai-remotion-remotion-maps,pass,pass,pass,implement,1,1.86,1030,not individually live-tested
+openai-remotion-remotion-markup,pass,pass,pass,implement,1,1.85,10823,not individually live-tested
+openai-remotion-remotion-multimedia,pass,pass,pass,implement,1,1.84,705,not individually live-tested
+openai-remotion-remotion-render,pass,pass,pass,implement,1,1.95,470,not individually live-tested
+openai-remotion-remotion-saas,pass,pass,pass,implement,1,1.86,1051,not individually live-tested
+openai-remotion-remotion-studio,pass,pass,pass,implement,1,1.79,958,not individually live-tested
+openai-remotion-remotion-upgrade,pass,pass,pass,implement,1,1.95,1880,not individually live-tested
+openai-sentry-sentry,pass,pass,pass,diagnose,1,1.11,4146,not individually live-tested
+openai-shopify-shopify-admin,pass,pass,pass,implement,1,2.37,6508,not individually live-tested
+openai-shopify-shopify-app-store-review,pass,pass,pass,implement,1,2.43,6971,not individually live-tested
+openai-shopify-shopify-custom-data,pass,pass,pass,implement,1,2.26,6124,not individually live-tested
+openai-shopify-shopify-customer,pass,pass,pass,implement,1,2.14,5584,not individually live-tested
+openai-shopify-shopify-dev,pass,pass,pass,implement,1,2.13,1624,not individually live-tested
+openai-shopify-shopify-functions,pass,pass,pass,implement,1,2.06,25432,not individually live-tested
+openai-shopify-shopify-hydrogen,pass,pass,pass,implement,1,2.16,142557,not individually live-tested
+openai-shopify-shopify-liquid,pass,pass,pass,implement,1,2.09,14782,not individually live-tested
+openai-shopify-shopify-onboarding-dev,pass,pass,pass,implement,1,2.47,3552,not individually live-tested
+openai-shopify-shopify-onboarding-merchant,pass,pass,pass,implement,1,2.2,24370,not individually live-tested
+openai-shopify-shopify-partner,pass,pass,pass,implement,1,2.21,5251,not individually live-tested
+openai-shopify-shopify-payments-apps,pass,pass,pass,implement,1,2.09,5415,not individually live-tested
+openai-shopify-shopify-polaris-admin-extensions,pass,pass,pass,implement,1,2.22,20774,not individually live-tested
+openai-shopify-shopify-polaris-app-home,pass,pass,pass,implement,1,2.4,12043,not individually live-tested
+openai-shopify-shopify-polaris-checkout-extensions,pass,pass,pass,implement,1,2.17,13627,not individually live-tested
+openai-shopify-shopify-polaris-customer-account-extensions,pass,pass,pass,implement,1,2.12,15370,not individually live-tested
+openai-shopify-shopify-pos-ui,pass,pass,pass,implement,1,2.45,24835,not individually live-tested
+openai-shopify-shopify-storefront-graphql,pass,pass,pass,implement,1,3.04,5145,not individually live-tested
+openai-shopify-shopify-use-shopify-cli,pass,pass,pass,implement,1,2.22,11405,not individually live-tested
+openai-shopify-ucp,pass,pass,pass,implement,1,2.6,19408,not individually live-tested
+openai-stripe-connect-recommend,pass,pass,pass,implement,1,1.92,21157,not individually live-tested
+openai-stripe-stripe-apps,pass,pass,pass,implement,1,2.26,12910,not individually live-tested
+openai-stripe-stripe-best-practices,pass,pass,pass,implement,1,2.43,4886,not individually live-tested
+openai-stripe-stripe-directory,pass,pass,pass,implement,1,2.53,5483,not individually live-tested
+openai-stripe-stripe-docs,pass,pass,pass,implement,1,1.88,899,not individually live-tested
+openai-stripe-stripe-projects,pass,pass,pass,implement,1,1.9,6773,not individually live-tested
+openai-stripe-upgrade-stripe,pass,pass,pass,implement,1,1.92,5620,not individually live-tested
+openai-supabase-supabase,pass,pass,pass,implement,1,1.78,11265,not individually live-tested
+openai-supabase-supabase-postgres-best-practices,pass,pass,pass,implement,1,1.99,2576,not individually live-tested
+openai-superpowers-brainstorming,pass,pass,pass,,explicit,,15456,not individually live-tested
+openai-superpowers-dispatching-parallel-agents,pass,pass,pass,,explicit,,6078,not individually live-tested
+openai-superpowers-executing-plans,pass,pass,pass,,explicit,,2305,not individually live-tested
+openai-superpowers-finishing-a-development-branch,pass,pass,pass,,explicit,,7781,not individually live-tested
+openai-superpowers-receiving-code-review,pass,pass,pass,,explicit,,6203,not individually live-tested
+openai-superpowers-requesting-code-review,pass,pass,pass,,explicit,,2956,not individually live-tested
+openai-superpowers-subagent-driven-development,pass,pass,pass,,explicit,,32339,not individually live-tested
+openai-superpowers-systematic-debugging,pass,pass,pass,,explicit,,9465,not individually live-tested
+openai-superpowers-test-driven-development,pass,pass,pass,,explicit,,9015,not individually live-tested
+openai-superpowers-using-git-worktrees,pass,pass,pass,,explicit,,6813,not individually live-tested
+openai-superpowers-using-superpowers,pass,pass,pass,,explicit,,3108,not individually live-tested
+openai-superpowers-verification-before-completion,pass,pass,pass,,explicit,,3646,not individually live-tested
+openai-superpowers-writing-plans,pass,pass,pass,,explicit,,7053,not individually live-tested
+openai-superpowers-writing-skills,pass,pass,pass,,explicit,,26360,not individually live-tested
+openai-temporal-temporal-cloud-setup,pass,pass,pass,implement,1,2.37,70314,not individually live-tested
+openai-temporal-temporal-developer,pass,pass,pass,implement,1,1.88,7618,not individually live-tested
+openai-temporal-temporal-ops,pass,pass,pass,implement,1,2.0,34535,not individually live-tested
+openai-temporal-temporal-serverless,pass,pass,pass,implement,1,1.86,37330,not individually live-tested
+openai-test-android-apps-android-emulator-qa,pass,pass,pass,diagnose review,1 1,2.35,3262,not individually live-tested
+openai-test-android-apps-android-performance,pass,pass,pass,diagnose review,1 1,2.51,13709,not individually live-tested
+openai-twilio-developer-kit-twilio-account-setup,pass,pass,pass,implement,1,3.55,10806,not individually live-tested
+openai-twilio-developer-kit-twilio-agent-augmentation-architect,pass,pass,pass,implement,1,3.2,14460,not individually live-tested
+openai-twilio-developer-kit-twilio-agent-connect,pass,pass,pass,implement,1,3.45,16835,not individually live-tested
+openai-twilio-developer-kit-twilio-ai-agent-architect,pass,pass,pass,implement,1,3.31,19840,not individually live-tested
+openai-twilio-developer-kit-twilio-call-recordings,pass,pass,pass,implement,1,3.66,10675,not individually live-tested
+openai-twilio-developer-kit-twilio-cli-reference,pass,pass,pass,implement,1,3.15,7653,not individually live-tested
+openai-twilio-developer-kit-twilio-compliance-onboarding,pass,pass,pass,implement,1,3.61,15982,not individually live-tested
+openai-twilio-developer-kit-twilio-compliance-traffic,pass,pass,pass,implement,1,3.95,11010,not individually live-tested
+openai-twilio-developer-kit-twilio-conference-calls,pass,pass,pass,implement,1,4.19,11558,not individually live-tested
+openai-twilio-developer-kit-twilio-content-template-builder,pass,pass,pass,implement,1,5.28,5673,not individually live-tested
+openai-twilio-developer-kit-twilio-conversation-intelligence,pass,pass,pass,implement,1,3.82,37163,not individually live-tested
+openai-twilio-developer-kit-twilio-conversation-orchestrator,pass,pass,pass,implement,1,3.76,36880,not individually live-tested
+openai-twilio-developer-kit-twilio-conversations-classic-api,pass,pass,pass,implement,1,3.96,17072,not individually live-tested
+openai-twilio-developer-kit-twilio-customer-memory,pass,pass,pass,implement,1,3.8,13412,not individually live-tested
+openai-twilio-developer-kit-twilio-customer-support-architect,pass,pass,pass,implement,1,3.62,13502,not individually live-tested
+openai-twilio-developer-kit-twilio-debugging-observability,pass,pass,pass,implement,1,3.52,16305,not individually live-tested
+openai-twilio-developer-kit-twilio-email-deliverability-advisor,pass,pass,pass,implement,1,4.07,4886,not individually live-tested
+openai-twilio-developer-kit-twilio-email-send,pass,pass,pass,implement,1,3.74,6945,not individually live-tested
+openai-twilio-developer-kit-twilio-enterprise-knowledge,pass,pass,pass,implement,1,3.63,12901,not individually live-tested
+openai-twilio-developer-kit-twilio-iam-auth-setup,pass,pass,pass,implement,1,3.29,9582,not individually live-tested
+openai-twilio-developer-kit-twilio-identity-verification-advisor,pass,pass,pass,implement,1,3.66,10051,not individually live-tested
+openai-twilio-developer-kit-twilio-lookup-phone-intelligence,pass,pass,pass,implement,1,3.99,5336,not individually live-tested
+openai-twilio-developer-kit-twilio-marketing-promotions-advisor,pass,pass,pass,implement,1,3.49,11188,not individually live-tested
+openai-twilio-developer-kit-twilio-messaging-channel-advisor,pass,pass,pass,implement,1,3.49,6260,not individually live-tested
+openai-twilio-developer-kit-twilio-messaging-overview,pass,pass,pass,implement,1,3.58,6023,not individually live-tested
+openai-twilio-developer-kit-twilio-messaging-services,pass,pass,pass,implement,1,3.98,12846,not individually live-tested
+openai-twilio-developer-kit-twilio-messaging-webhooks,pass,pass,pass,implement,1,3.48,8093,not individually live-tested
+openai-twilio-developer-kit-twilio-notifications-alerts-advisor,pass,pass,pass,implement,1,3.43,9806,not individually live-tested
+openai-twilio-developer-kit-twilio-numbers-senders,pass,pass,pass,implement,1,3.63,13829,not individually live-tested
+openai-twilio-developer-kit-twilio-organizations-setup,pass,pass,pass,implement,1,4.24,9829,not individually live-tested
+openai-twilio-developer-kit-twilio-rcs-messaging,pass,pass,pass,implement,1,3.64,10344,not individually live-tested
+openai-twilio-developer-kit-twilio-regulatory-compliance-bundles,pass,pass,pass,implement,1,3.52,7666,not individually live-tested
+openai-twilio-developer-kit-twilio-reliability-patterns,pass,pass,pass,implement,1,4.31,11067,not individually live-tested
+openai-twilio-developer-kit-twilio-security-api-auth,pass,pass,pass,implement,1,3.92,5757,not individually live-tested
+openai-twilio-developer-kit-twilio-security-compliance-hipaa,pass,pass,pass,implement,1,3.95,7703,not individually live-tested
+openai-twilio-developer-kit-twilio-security-hardening,pass,pass,pass,implement,1,3.32,7472,not individually live-tested
+openai-twilio-developer-kit-twilio-send-message,pass,pass,pass,implement,1,3.27,7725,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-account-setup,pass,pass,pass,implement,1,3.31,5477,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-deliverabi-7cb19e256,pass,pass,pass,implement,1,4.47,15217,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-email-send,pass,pass,pass,implement,1,3.29,6767,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-email-settings,pass,pass,pass,implement,1,3.34,4008,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-engagement-quality,pass,pass,pass,implement,1,3.46,5659,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-inbound-parse,pass,pass,pass,implement,1,3.82,4469,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-suppressions,pass,pass,pass,implement,1,3.82,4832,not individually live-tested
+openai-twilio-developer-kit-twilio-sendgrid-webhooks,pass,pass,pass,implement,1,3.41,5887,not individually live-tested
+openai-twilio-developer-kit-twilio-sms-isv-setup,pass,pass,pass,implement,1,3.38,11261,not individually live-tested
+openai-twilio-developer-kit-twilio-sms-send-message,pass,pass,pass,implement,1,3.55,7553,not individually live-tested
+openai-twilio-developer-kit-twilio-taskrouter-routing,pass,pass,pass,implement,1,3.85,14129,not individually live-tested
+openai-twilio-developer-kit-twilio-verify-send-otp,pass,pass,pass,implement,1,4.25,10977,not individually live-tested
+openai-twilio-developer-kit-twilio-voice-conversation-relay,pass,pass,pass,implement,1,4.06,7634,not individually live-tested
+openai-twilio-developer-kit-twilio-voice-outbound-calls,pass,pass,pass,implement,1,4.01,10321,not individually live-tested
+openai-twilio-developer-kit-twilio-voice-twiml,pass,pass,pass,implement,1,4.55,10632,not individually live-tested
+openai-twilio-developer-kit-twilio-webhook-architecture,pass,pass,pass,implement,1,3.62,15020,not individually live-tested
+openai-twilio-developer-kit-twilio-whatsapp-manage-senders,pass,pass,pass,implement,1,4.38,6046,not individually live-tested
+openai-twilio-developer-kit-twilio-whatsapp-send-message,pass,pass,pass,implement,1,4.87,5757,not individually live-tested
+openai-vercel-agent-browser,pass,pass,pass,implement diagnose,1 1,6.16,6616,not individually live-tested
+openai-vercel-agent-browser-verify,pass,pass,pass,implement diagnose,1 1,6.58,6563,not individually live-tested
+openai-vercel-ai-elements,pass,pass,pass,implement diagnose,1 1,5.85,21514,not individually live-tested
+openai-vercel-ai-gateway,pass,pass,pass,implement diagnose,1 1,6.96,19134,not individually live-tested
+openai-vercel-ai-generation-persistence,pass,pass,pass,implement diagnose,1 1,6.4,7749,not individually live-tested
+openai-vercel-ai-sdk,pass,pass,pass,implement diagnose,1 1,5.53,6366,not individually live-tested
+openai-vercel-auth,pass,pass,pass,implement diagnose,1 1,5.95,9387,not individually live-tested
+openai-vercel-bootstrap,pass,pass,pass,implement diagnose,1 1,7.04,6987,not individually live-tested
+openai-vercel-cdn-caching,pass,pass,pass,implement diagnose,1 1,6.58,18904,not individually live-tested
+openai-vercel-chat-sdk,pass,pass,pass,implement diagnose,1 1,8.65,11071,not individually live-tested
+openai-vercel-cms,pass,pass,pass,implement diagnose,1 1,8.21,10530,not individually live-tested
+openai-vercel-cron-jobs,pass,pass,pass,implement diagnose,1 1,6.16,2093,not individually live-tested
+openai-vercel-deployments-cicd,pass,pass,pass,implement diagnose,1 1,5.83,11164,not individually live-tested
+openai-vercel-email,pass,pass,pass,implement diagnose,1 1,5.17,10376,not individually live-tested
+openai-vercel-env-vars,pass,pass,pass,implement diagnose,1 1,4.89,9161,not individually live-tested
+openai-vercel-eve,pass,pass,pass,implement diagnose,1 1,4.7,4654,not individually live-tested
+openai-vercel-geist,pass,pass,pass,implement diagnose,1 1,4.8,6896,not individually live-tested
+openai-vercel-geistdocs,pass,pass,pass,implement diagnose,1 1,4.82,8264,not individually live-tested
+openai-vercel-investigation-mode,pass,pass,pass,implement diagnose,1 1,5.99,9306,not individually live-tested
+openai-vercel-json-render,pass,pass,pass,implement diagnose,1 1,5.36,10376,not individually live-tested
+openai-vercel-knowledge-update,pass,pass,pass,implement diagnose,1 1,6.01,7126,not individually live-tested
+openai-vercel-marketplace,pass,pass,pass,implement diagnose,1 1,6.53,6614,not individually live-tested
+openai-vercel-micro,pass,pass,pass,implement diagnose,1 1,8.69,4001,not individually live-tested
+openai-vercel-microfrontends,pass,pass,pass,implement diagnose,1 1,6.42,4305,not individually live-tested
+openai-vercel-ncc,pass,pass,pass,implement diagnose,1 1,5.71,4513,not individually live-tested
+openai-vercel-next-cache-components,pass,pass,pass,implement diagnose,1 1,5.65,10324,not individually live-tested
+openai-vercel-next-forge,pass,pass,pass,implement diagnose,1 1,4.95,7514,not individually live-tested
+openai-vercel-next-upgrade,pass,pass,pass,implement diagnose,1 1,6.66,2928,not individually live-tested
+openai-vercel-nextjs,pass,pass,pass,implement diagnose,1 1,4.45,5328,not individually live-tested
+openai-vercel-observability,pass,pass,pass,implement diagnose,1 1,5.71,26510,not individually live-tested
+openai-vercel-payments,pass,pass,pass,implement diagnose,1 1,5.3,10589,not individually live-tested
+openai-vercel-react-best-practices,pass,pass,pass,implement diagnose,1 1,5.02,6951,not individually live-tested
+openai-vercel-routing-middleware,pass,pass,pass,implement diagnose,1 1,4.53,9502,not individually live-tested
+openai-vercel-runtime-cache,pass,pass,pass,implement diagnose,1 1,4.49,7962,not individually live-tested
+openai-vercel-satori,pass,pass,pass,implement diagnose,1 1,5.03,7321,not individually live-tested
+openai-vercel-shadcn,pass,pass,pass,implement diagnose,1 1,4.67,19533,not individually live-tested
+openai-vercel-sign-in-with-vercel,pass,pass,pass,implement diagnose,1 1,5.52,2317,not individually live-tested
+openai-vercel-swr,pass,pass,pass,implement diagnose,1 1,6.4,5774,not individually live-tested
+openai-vercel-turbopack,pass,pass,pass,implement diagnose,1 1,5.29,9933,not individually live-tested
+openai-vercel-turborepo,pass,pass,pass,implement diagnose,1 1,5.05,16867,not individually live-tested
+openai-vercel-v0-dev,pass,pass,pass,implement diagnose,1 1,5.8,14603,not individually live-tested
+openai-vercel-vercel-agent,pass,pass,pass,implement diagnose,1 1,5.54,2352,not individually live-tested
+openai-vercel-vercel-api,pass,pass,pass,implement diagnose,1 1,6.13,9815,not individually live-tested
+openai-vercel-vercel-cli,pass,pass,pass,implement diagnose,1 1,6.5,5241,not individually live-tested
+openai-vercel-vercel-connect,pass,pass,pass,implement diagnose,1 1,5.5,17554,not individually live-tested
+openai-vercel-vercel-firewall,pass,pass,pass,implement diagnose,1 1,6.34,20060,not individually live-tested
+openai-vercel-vercel-flags,pass,pass,pass,implement diagnose,1 1,4.99,10354,not individually live-tested
+openai-vercel-vercel-functions,pass,pass,pass,implement diagnose,1 1,4.98,14367,not individually live-tested
+openai-vercel-vercel-queues,pass,pass,pass,implement diagnose,1 1,4.47,8356,not individually live-tested
+openai-vercel-vercel-sandbox,pass,pass,pass,implement diagnose,1 1,4.52,10918,not individually live-tested
+openai-vercel-vercel-services,pass,pass,pass,implement diagnose,1 1,5.37,7465,not individually live-tested
+openai-vercel-vercel-storage,pass,pass,pass,implement diagnose,1 1,5.12,15334,not individually live-tested
+openai-vercel-verification,pass,pass,pass,implement diagnose,1 1,4.86,7516,not individually live-tested
+openai-vercel-workflow,pass,pass,pass,implement diagnose,1 1,4.67,27514,not individually live-tested
+openai-zoom-build-zoom-bot,pass,pass,pass,implement,1,2.44,1073,not individually live-tested
+openai-zoom-build-zoom-meeting-app,pass,pass,pass,implement,1,2.59,1162,not individually live-tested
+openai-zoom-choose-zoom-approach,pass,pass,pass,implement,1,2.55,1482,not individually live-tested
+openai-zoom-cobrowse-sdk,pass,pass,pass,implement,1,2.41,1558,not individually live-tested
+openai-zoom-contact-center,pass,pass,pass,implement,1,2.29,1438,not individually live-tested
+openai-zoom-contact-center-android,pass,pass,pass,implement,1,3.04,1492,not individually live-tested
+openai-zoom-contact-center-ios,pass,pass,pass,implement,1,2.78,1443,not individually live-tested
+openai-zoom-contact-center-web,pass,pass,pass,implement,1,3.22,1574,not individually live-tested
+openai-zoom-debug-zoom,pass,pass,pass,implement,1,3.0,976,not individually live-tested
+openai-zoom-debug-zoom-integration,pass,pass,pass,implement,1,2.82,905,not individually live-tested
+openai-zoom-general,pass,pass,pass,implement,1,2.51,1448,not individually live-tested
+openai-zoom-meeting-sdk,pass,pass,pass,implement,1,2.43,1460,not individually live-tested
+openai-zoom-meeting-sdk-android,pass,pass,pass,implement,1,2.35,1618,not individually live-tested
+openai-zoom-meeting-sdk-electron,pass,pass,pass,implement,1,2.58,2817,not individually live-tested
+openai-zoom-meeting-sdk-ios,pass,pass,pass,implement,1,2.74,1233,not individually live-tested
+openai-zoom-meeting-sdk-linux,pass,pass,pass,implement,1,2.32,15312,not individually live-tested
+openai-zoom-meeting-sdk-macos,pass,pass,pass,implement,1,2.55,1267,not individually live-tested
+openai-zoom-meeting-sdk-react-native,pass,pass,pass,implement,1,2.57,3684,not individually live-tested
+openai-zoom-meeting-sdk-unreal,pass,pass,pass,implement,1,2.48,1296,not individually live-tested
+openai-zoom-meeting-sdk-web,pass,pass,pass,implement,1,3.79,34583,not individually live-tested
+openai-zoom-meeting-sdk-web-client-view,pass,pass,pass,implement,1,3.34,16634,not individually live-tested
+openai-zoom-meeting-sdk-web-component-view,pass,pass,pass,implement,1,2.61,14114,not individually live-tested
+openai-zoom-meeting-sdk-windows,pass,pass,pass,implement,1,2.35,45112,not individually live-tested
+openai-zoom-oauth,pass,pass,pass,implement,1,2.2,1813,not individually live-tested
+openai-zoom-phone,pass,pass,pass,implement,1,2.21,1422,not individually live-tested
+openai-zoom-plan-zoom-integration,pass,pass,pass,implement,1,2.27,1158,not individually live-tested
+openai-zoom-plan-zoom-product,pass,pass,pass,implement,1,2.33,1165,not individually live-tested
+openai-zoom-probe-sdk,pass,pass,pass,implement,1,2.38,1262,not individually live-tested
+openai-zoom-rest-api,pass,pass,pass,implement,1,2.53,1601,not individually live-tested
+openai-zoom-rivet-sdk,pass,pass,pass,implement,1,2.33,1311,not individually live-tested
+openai-zoom-rtms,pass,pass,pass,implement,1,2.19,1674,not individually live-tested
+openai-zoom-scribe,pass,pass,pass,implement,1,2.44,1511,not individually live-tested
+openai-zoom-setup-zoom-oauth,pass,pass,pass,implement,1,2.68,1128,not individually live-tested
+openai-zoom-start,pass,pass,pass,implement,1,2.86,1647,not individually live-tested
+openai-zoom-team-chat,pass,pass,pass,implement,1,2.63,1566,not individually live-tested
+openai-zoom-ui-toolkit,pass,pass,pass,implement,1,2.62,1283,not individually live-tested
+openai-zoom-video-sdk,pass,pass,pass,implement,1,2.72,1500,not individually live-tested
+openai-zoom-video-sdk-android,pass,pass,pass,implement,1,2.71,1272,not individually live-tested
+openai-zoom-video-sdk-flutter,pass,pass,pass,implement,1,2.78,2885,not individually live-tested
+openai-zoom-video-sdk-ios,pass,pass,pass,implement,1,2.86,1217,not individually live-tested
+openai-zoom-video-sdk-linux,pass,pass,pass,implement,1,2.78,15698,not individually live-tested
+openai-zoom-video-sdk-macos,pass,pass,pass,implement,1,2.91,1243,not individually live-tested
+openai-zoom-video-sdk-react-native,pass,pass,pass,implement,1,2.87,2786,not individually live-tested
+openai-zoom-video-sdk-unity,pass,pass,pass,implement,1,2.86,1240,not individually live-tested
+openai-zoom-video-sdk-web,pass,pass,pass,implement,1,2.78,26226,not individually live-tested
+openai-zoom-video-sdk-windows,pass,pass,pass,implement,1,2.54,40729,not individually live-tested
+openai-zoom-virtual-agent,pass,pass,pass,implement,1,2.51,1230,not individually live-tested
+openai-zoom-virtual-agent-android,pass,pass,pass,implement,1,2.69,1315,not individually live-tested
+openai-zoom-virtual-agent-ios,pass,pass,pass,implement,1,2.6,1245,not individually live-tested
+openai-zoom-virtual-agent-web,pass,pass,pass,implement,1,2.56,1331,not individually live-tested
+openai-zoom-webhooks,pass,pass,pass,implement,1,2.32,1272,not individually live-tested
+openai-zoom-websockets,pass,pass,pass,implement,1,2.27,1215,not individually live-tested
+openai-zoom-zoom-apps-sdk,pass,pass,pass,implement,1,3.47,1582,not individually live-tested
+openai-zotero-zotero,pass,pass,pass,evidence,1,1.14,4992,not individually live-tested
+matt-ask-matt,pass,pass,pass,implement,1,2.38,12594,not individually live-tested
+matt-chief-of-staff,pass,pass,pass,,explicit,,4470,not individually live-tested
+matt-claude-handoff,pass,pass,pass,,explicit,,1424,not individually live-tested
+matt-code-review,pass,pass,pass,review,1,1.23,6721,not individually live-tested
+matt-codebase-design,pass,pass,pass,design,1,1.42,6446,not individually live-tested
+matt-diagnosing-bugs,pass,pass,pass,diagnose,1,2.07,8664,not individually live-tested
+matt-domain-modeling,pass,pass,pass,design map,1 1,2.21,3346,not individually live-tested
+matt-git-guardrails-claude-code,pass,pass,pass,,explicit,,2313,not individually live-tested
+matt-grill-me,pass,pass,pass,design,1,1.1,157,not individually live-tested
+matt-grill-with-docs,pass,pass,pass,design,1,1.19,247,not individually live-tested
+matt-grilling,pass,pass,pass,design,1,1.09,2077,not individually live-tested
+matt-handoff,pass,pass,pass,plan,1,1.06,940,not individually live-tested
+matt-implement,pass,pass,pass,implement,1,2.12,652,not individually live-tested
+matt-implement-spec,pass,pass,pass,implement,1,1.99,2835,not individually live-tested
+matt-improve-codebase-architecture,pass,pass,pass,map,1,0.94,6028,not individually live-tested
+matt-loop-me,pass,pass,pass,,explicit,,2522,not individually live-tested
+matt-migrate-to-shoehorn,pass,pass,pass,implement,1,1.81,2795,not individually live-tested
+matt-perfect-docs,pass,pass,pass,implement,1,1.84,4892,not individually live-tested
+matt-pr,pass,pass,pass,implement,1,2.08,4169,not individually live-tested
+matt-prototype,pass,pass,pass,design,1,2.11,2931,not individually live-tested
+matt-research,pass,pass,pass,evidence recent,1 1,2.69,832,not individually live-tested
+matt-retro,pass,pass,pass,plan,1,1.25,4369,not individually live-tested
+matt-scaffold-exercises,pass,pass,pass,implement,1,2.39,3589,not individually live-tested
+matt-setup-matt-pocock-skills,pass,pass,pass,,explicit,,7526,not individually live-tested
+matt-setup-pre-commit,pass,pass,pass,implement,1,4.76,2258,not individually live-tested
+matt-setup-ts-deep-modules,pass,pass,pass,implement,1,3.96,7546,not individually live-tested
+matt-software-factory,pass,pass,pass,,explicit,,6110,not individually live-tested
+matt-tdd,pass,pass,pass,implement,1,1.83,3629,not individually live-tested
+matt-teach,pass,pass,pass,implement,1,1.86,9733,not individually live-tested
+matt-to-questionnaire,pass,pass,pass,design,1,1.02,2904,not individually live-tested
+matt-to-spec,pass,pass,pass,design,1,1.06,3043,not individually live-tested
+matt-to-tickets,pass,pass,pass,plan,1,0.99,5775,not individually live-tested
+matt-triage,pass,pass,pass,diagnose,1,1.12,6558,not individually live-tested
+matt-wait-what,pass,pass,pass,implement,1,1.75,396,not individually live-tested
+matt-wayfinder,pass,pass,pass,implement,1,1.88,12408,not individually live-tested
+matt-wizard,pass,pass,pass,implement,1,1.75,4123,not individually live-tested
+matt-writing-beats,pass,pass,pass,implement,1,1.98,4855,not individually live-tested
+matt-writing-for-agents,pass,pass,pass,implement,1,2.44,10886,not individually live-tested
+matt-writing-fragments,pass,pass,pass,implement,1,2.15,3558,not individually live-tested
+matt-writing-shape,pass,pass,pass,implement,1,2.1,5922,not individually live-tested
+superpowers-brainstorming,pass,pass,pass,design,1,1.09,15190,not individually live-tested
+superpowers-diagnosing-superpowers,pass,pass,pass,diagnose,1,1.12,6941,not individually live-tested
+superpowers-dispatching-parallel-agents,pass,pass,pass,,explicit,,6078,not individually live-tested
+superpowers-executing-plans,pass,pass,pass,plan,1,0.91,18364,not individually live-tested
+superpowers-finishing-a-development-branch,pass,pass,pass,implement,1,1.89,7781,not individually live-tested
+superpowers-receiving-code-review,pass,pass,pass,review,1,1.13,6203,not individually live-tested
+superpowers-requesting-code-review,pass,pass,pass,review,1,1.22,2974,not individually live-tested
+superpowers-subagent-driven-development,pass,pass,pass,,explicit,,19740,not individually live-tested
+superpowers-systematic-debugging,pass,pass,pass,diagnose,1,1.11,9530,not individually live-tested
+superpowers-test-driven-development,pass,pass,pass,implement,2,2.13,9578,not individually live-tested
+superpowers-using-git-worktrees,pass,pass,pass,implement,1,1.83,6813,not individually live-tested
+superpowers-using-superpowers,pass,pass,pass,,explicit,,3192,not individually live-tested
+superpowers-verification-before-completion,pass,pass,pass,review,1,1.1,3646,not individually live-tested
+superpowers-writing-plans,pass,pass,pass,plan,1,0.91,10335,not individually live-tested
+superpowers-writing-skills,pass,pass,pass,implement,1,1.85,16738,not individually live-tested
+addy-accessibility-engineering,pass,pass,pass,implement review,1 1,3.56,7846,not individually live-tested
+addy-api-and-interface-design,pass,pass,pass,design,1,1.31,14938,not individually live-tested
+addy-browser-testing-with-devtools,pass,pass,pass,review evaluate,1 1,1.98,14640,not individually live-tested
+addy-ci-cd-and-automation,pass,pass,pass,implement,1,2.1,11677,not individually live-tested
+addy-code-review-and-quality,pass,pass,pass,review,1,1.14,21650,not individually live-tested
+addy-code-simplification,pass,pass,pass,implement,1,1.76,13719,not individually live-tested
+addy-constraint-driven-development,pass,pass,pass,implement,1,2.06,22205,not individually live-tested
+addy-context-engineering,pass,pass,pass,plan,1,0.98,15514,not individually live-tested
+addy-debugging-and-error-recovery,pass,pass,pass,diagnose,1,1.16,11169,not individually live-tested
+addy-deprecation-and-migration,pass,pass,pass,implement,1,1.81,12839,not individually live-tested
+addy-documentation-and-adrs,pass,pass,pass,implement,1,1.93,12594,not individually live-tested
+addy-doubt-driven-development,pass,pass,pass,implement,1,2.0,16755,not individually live-tested
+addy-frontend-ui-engineering,pass,pass,pass,implement,1,1.99,12573,not individually live-tested
+addy-git-workflow-and-versioning,pass,pass,pass,implement,1,1.91,14403,not individually live-tested
+addy-idea-refine,pass,pass,pass,design,1,1.04,9404,not individually live-tested
+addy-incremental-implementation,pass,pass,pass,implement,1,1.77,9630,not individually live-tested
+addy-interview-me,pass,pass,pass,design,1,1.05,15080,not individually live-tested
+addy-observability-and-instrumentation,pass,pass,pass,review,1,1.01,13949,not individually live-tested
+addy-performance-optimization,pass,pass,pass,diagnose review,1 1,2.28,16785,not individually live-tested
+addy-planning-and-task-breakdown,pass,pass,pass,plan,1,0.96,10678,not individually live-tested
+addy-security-and-hardening,pass,pass,pass,,explicit,,17595,not individually live-tested
+addy-shipping-and-launch,pass,pass,pass,implement,1,1.83,11544,not individually live-tested
+addy-source-driven-development,pass,pass,pass,implement evidence,1 1,2.9,10104,not individually live-tested
+addy-spec-driven-development,pass,pass,pass,design,1,1.45,17003,not individually live-tested
+addy-test-driven-development,pass,pass,pass,implement,1,2.21,16985,not individually live-tested
+addy-using-agent-skills,pass,pass,pass,,explicit,,10647,not individually live-tested
+last30days-last30days,pass,pass,pass,recent,1,0.91,31986,not individually live-tested
+ars-academic-research-suite,pass,pass,pass,evidence literature,1 1,2.05,56444,not individually live-tested
+orchestra-a-evolve,pass,pass,pass,,explicit,,14603,not individually live-tested
+orchestra-academic-plotting,pass,pass,pass,evaluate,1,0.95,21149,not individually live-tested
+orchestra-accelerate,pass,pass,pass,implement,1,1.98,8340,not individually live-tested
+orchestra-audiocraft,pass,pass,pass,implement,1,2.09,16308,not individually live-tested
+orchestra-autogpt,pass,pass,pass,,explicit,,9304,not individually live-tested
+orchestra-autoresearch,pass,pass,pass,,explicit,,24945,not individually live-tested
+orchestra-awq,pass,pass,pass,implement,1,1.99,8383,not individually live-tested
+orchestra-axolotl,pass,pass,pass,implement,1,1.75,4797,not individually live-tested
+orchestra-bigcode-evaluation-harness,pass,pass,pass,evaluate,1,1.04,11696,not individually live-tested
+orchestra-bitsandbytes,pass,pass,pass,implement,1,1.75,10126,not individually live-tested
+orchestra-blip-2,pass,pass,pass,implement,1,2.02,18616,not individually live-tested
+orchestra-brainstorming-research-ideas,pass,pass,pass,literature,1,0.95,19150,not individually live-tested
+orchestra-chroma,pass,pass,pass,implement,1,1.8,9165,not individually live-tested
+orchestra-clip,pass,pass,pass,implement,1,1.86,6884,not individually live-tested
+orchestra-compiler,pass,pass,pass,implement,1,1.75,14931,not individually live-tested
+orchestra-constitutional-ai,pass,pass,pass,implement,1,1.8,8177,not individually live-tested
+orchestra-cosmos-policy,pass,pass,pass,,explicit,,14606,not individually live-tested
+orchestra-creative-thinking-for-research,pass,pass,pass,evidence,1,1.02,21962,not individually live-tested
+orchestra-crewai,pass,pass,pass,,explicit,,13469,not individually live-tested
+orchestra-deepspeed,pass,pass,pass,implement,1,1.82,144988,not individually live-tested
+orchestra-dspy,pass,pass,pass,implement,1,1.89,15291,not individually live-tested
+orchestra-faiss,pass,pass,pass,implement,1,1.75,5048,not individually live-tested
+orchestra-flash-attention,pass,pass,pass,implement,1,2.05,10201,not individually live-tested
+orchestra-gguf,pass,pass,pass,implement,1,1.82,10320,not individually live-tested
+orchestra-gptq,pass,pass,pass,implement,1,1.95,11593,not individually live-tested
+orchestra-grpo-rl-training,pass,pass,pass,implement,1,2.06,17200,not individually live-tested
+orchestra-guidance,pass,pass,pass,implement,1,2.05,14515,not individually live-tested
+orchestra-hqq,pass,pass,pass,implement,1,2.01,11466,not individually live-tested
+orchestra-huggingface-tokenizers,pass,pass,pass,implement,1,1.77,13674,not individually live-tested
+orchestra-instructor,pass,pass,pass,implement,1,2.01,16827,not individually live-tested
+orchestra-knowledge-distillation,pass,pass,pass,implement,1,2.1,13600,not individually live-tested
+orchestra-lambda-labs,pass,pass,pass,implement,1,1.8,12153,not individually live-tested
+orchestra-langchain,pass,pass,pass,implement,1,1.81,12839,not individually live-tested
+orchestra-langsmith,pass,pass,pass,implement,1,1.89,9693,not individually live-tested
+orchestra-litgpt,pass,pass,pass,implement,1,1.96,11010,not individually live-tested
+orchestra-llama-cpp,pass,pass,pass,implement,1,1.75,5912,not individually live-tested
+orchestra-llama-factory,pass,pass,pass,implement,1,2.11,2472,not individually live-tested
+orchestra-llamaguard,pass,pass,pass,implement,1,2.07,9204,not individually live-tested
+orchestra-llamaindex,pass,pass,pass,implement,1,2.01,14726,not individually live-tested
+orchestra-llava,pass,pass,pass,implement,1,1.85,7833,not individually live-tested
+orchestra-lm-evaluation-harness,pass,pass,pass,evaluate,1,1.04,11895,not individually live-tested
+orchestra-long-context,pass,pass,pass,implement,1,2.04,15577,not individually live-tested
+orchestra-mamba,pass,pass,pass,implement,1,2.07,7368,not individually live-tested
+orchestra-megatron-core,pass,pass,pass,implement,1,1.8,9706,not individually live-tested
+orchestra-miles,pass,pass,pass,implement,1,2.08,8900,not individually live-tested
+orchestra-ml-paper-writing,pass,pass,pass,literature,1,1.36,37635,not individually live-tested
+orchestra-ml-training-recipes,pass,pass,pass,implement,1,2.55,11483,not individually live-tested
+orchestra-mlflow,pass,pass,pass,implement,1,2.56,15599,not individually live-tested
+orchestra-modal,pass,pass,pass,implement,1,2.23,8555,not individually live-tested
+orchestra-model-merging,pass,pass,pass,implement,1,2.12,12818,not individually live-tested
+orchestra-model-pruning,pass,pass,pass,implement,1,2.06,13744,not individually live-tested
+orchestra-moe-training,pass,pass,pass,implement,1,2.22,14968,not individually live-tested
+orchestra-nanogpt,pass,pass,pass,implement,1,1.95,6752,not individually live-tested
+orchestra-nemo-curator,pass,pass,pass,implement,1,1.8,9338,not individually live-tested
+orchestra-nemo-evaluator,pass,pass,pass,evaluate,1,1.33,12225,not individually live-tested
+orchestra-nemo-guardrails,pass,pass,pass,implement,1,1.86,7642,not individually live-tested
+orchestra-nnsight,pass,pass,pass,implement,1,2.01,13066,not individually live-tested
+orchestra-openpi,pass,pass,pass,,explicit,,14242,not individually live-tested
+orchestra-openrlhf,pass,pass,pass,implement,1,1.82,8379,not individually live-tested
+orchestra-openvla-oft,pass,pass,pass,,explicit,,14858,not individually live-tested
+orchestra-outlines,pass,pass,pass,implement,1,1.78,15951,not individually live-tested
+orchestra-peft,pass,pass,pass,implement,1,1.82,12210,not individually live-tested
+orchestra-phoenix,pass,pass,pass,implement,1,1.75,11466,not individually live-tested
+orchestra-pinecone,pass,pass,pass,implement,1,1.86,7827,not individually live-tested
+orchestra-presenting-conference-talks,pass,pass,pass,implement,1,1.75,10253,not individually live-tested
+orchestra-prompt-guard,pass,pass,pass,implement,1,1.96,9455,not individually live-tested
+orchestra-pytorch-fsdp2,pass,pass,pass,implement,1,1.95,10992,not individually live-tested
+orchestra-pytorch-lightning,pass,pass,pass,implement,1,1.88,9121,not individually live-tested
+orchestra-pyvene,pass,pass,pass,implement,1,1.83,14144,not individually live-tested
+orchestra-qdrant,pass,pass,pass,implement,1,2.05,13451,not individually live-tested
+orchestra-ray-data,pass,pass,pass,implement,1,1.94,7328,not individually live-tested
+orchestra-ray-train,pass,pass,pass,implement,1,1.84,10696,not individually live-tested
+orchestra-research-manager,pass,pass,pass,,explicit,,12625,not individually live-tested
+orchestra-rigor-reviewer,pass,pass,pass,evaluate,1,0.93,17848,not individually live-tested
+orchestra-rwkv,pass,pass,pass,implement,1,1.85,7099,not individually live-tested
+orchestra-saelens,pass,pass,pass,implement,1,1.8,12754,not individually live-tested
+orchestra-segment-anything,pass,pass,pass,implement,1,1.73,13403,not individually live-tested
+orchestra-sentence-transformers,pass,pass,pass,implement,1,1.79,6327,not individually live-tested
+orchestra-sentencepiece,pass,pass,pass,implement,1,1.78,5632,not individually live-tested
+orchestra-sglang,pass,pass,pass,implement,1,2.34,11431,not individually live-tested
+orchestra-simpo,pass,pass,pass,implement,1,1.96,5916,not individually live-tested
+orchestra-skypilot,pass,pass,pass,implement,1,1.86,9641,not individually live-tested
+orchestra-slime,pass,pass,pass,implement,1,1.98,11600,not individually live-tested
+orchestra-speculative-decoding,pass,pass,pass,implement,1,1.93,14072,not individually live-tested
+orchestra-stable-diffusion,pass,pass,pass,implement,1,1.77,12989,not individually live-tested
+orchestra-swanlab,pass,pass,pass,implement,1,1.86,9759,not individually live-tested
+orchestra-systems-paper-writing,pass,pass,pass,literature,1,0.93,14355,not individually live-tested
+orchestra-tensorboard,pass,pass,pass,implement,1,1.95,15276,not individually live-tested
+orchestra-tensorrt-llm,pass,pass,pass,implement,1,2.11,5039,not individually live-tested
+orchestra-torchforge,pass,pass,pass,implement,1,1.91,10734,not individually live-tested
+orchestra-torchtitan,pass,pass,pass,implement,1,2.09,8927,not individually live-tested
+orchestra-transformer-lens,pass,pass,pass,implement,1,1.8,12036,not individually live-tested
+orchestra-trl-fine-tuning,pass,pass,pass,implement,1,2.01,11451,not individually live-tested
+orchestra-unsloth,pass,pass,pass,implement,1,2.46,2307,not individually live-tested
+orchestra-verl,pass,pass,pass,implement,1,2.15,10323,not individually live-tested
+orchestra-vllm,pass,pass,pass,implement,1,1.79,9026,not individually live-tested
+orchestra-weights-and-biases,pass,pass,pass,implement,1,1.82,12454,not individually live-tested
+orchestra-whisper,pass,pass,pass,implement,1,1.91,7466,not individually live-tested
+graphify-graphify,pass,pass,pass,map,1,0.87,50920,not individually live-tested
+planning-planning-with-files,pass,pass,pass,plan,1,0.96,13741,not individually live-tested
+ecc-accessibility,pass,pass,pass,implement,1,2.03,7104,not individually live-tested
+ecc-agent-architecture-audit,pass,pass,pass,review,1,1.17,10278,not individually live-tested
+ecc-agent-eval,pass,pass,pass,implement,1,1.82,4696,not individually live-tested
+ecc-agent-harness-construction,pass,pass,pass,implement,1,1.92,3438,not individually live-tested
+ecc-agent-introspection-debugging,pass,pass,pass,diagnose,1,1.1,5616,not individually live-tested
+ecc-agent-payment-x402,pass,pass,pass,,explicit,,36610,not individually live-tested
+ecc-agent-runtime-gateway-smoke-test,pass,pass,pass,implement,1,1.92,5556,not individually live-tested
+ecc-agent-security-hardening,pass,pass,pass,,explicit,,10678,not individually live-tested
+ecc-agent-self-evaluation,pass,pass,pass,evaluate,1,1.03,8303,not individually live-tested
+ecc-agent-sort,pass,pass,pass,,explicit,,5911,not individually live-tested
+ecc-agentic-engineering,pass,pass,pass,implement,1,2.02,5527,not individually live-tested
+ecc-agentic-os,pass,pass,pass,,explicit,,12349,not individually live-tested
+ecc-ai-first-engineering,pass,pass,pass,implement,1,1.99,1454,not individually live-tested
+ecc-ai-regression-testing,pass,pass,pass,diagnose implement evaluate,1 1 1,4.07,11659,not individually live-tested
+ecc-android-clean-architecture,pass,pass,pass,design,1,1.13,8887,not individually live-tested
+ecc-angular-developer,pass,pass,pass,implement,1,2.01,11021,not individually live-tested
+ecc-api-connector-builder,pass,pass,pass,implement,1,1.76,2664,not individually live-tested
+ecc-api-design,pass,pass,pass,design,1,1.21,13216,not individually live-tested
+ecc-architecture-decision-records,pass,pass,pass,design,1,1.06,7182,not individually live-tested
+ecc-article-writing,pass,pass,pass,implement,1,1.86,2915,not individually live-tested
+ecc-automation-audit-ops,pass,pass,pass,review,1,1.18,4167,not individually live-tested
+ecc-autonomous-agent-harness,pass,pass,pass,,explicit,,12864,not individually live-tested
+ecc-autonomous-loops,pass,pass,pass,,explicit,,25314,not individually live-tested
+ecc-backend-patterns,pass,pass,pass,implement,1,2.53,13932,not individually live-tested
+ecc-benchmark,pass,pass,pass,evaluate,1,1.05,2630,not individually live-tested
+ecc-benchmark-methodology,pass,pass,pass,evaluate,1,0.95,9811,not individually live-tested
+ecc-benchmark-optimization-loop,pass,pass,pass,evaluate,1,1.07,8050,not individually live-tested
+ecc-bengali-nlp,pass,pass,pass,implement,1,1.74,16109,not individually live-tested
+ecc-blender-motion-state-inspection,pass,pass,pass,review,1,1.46,8124,not individually live-tested
+ecc-blueprint,pass,pass,pass,design,1,1.03,5153,not individually live-tested
+ecc-brand-discovery,pass,pass,pass,design,1,1.15,7527,not individually live-tested
+ecc-brand-voice,pass,pass,pass,design,1,1.06,3637,not individually live-tested
+ecc-brownfield-retrospective,pass,pass,pass,plan,1,0.98,11440,not individually live-tested
+ecc-browser-qa,pass,pass,pass,implement,1,1.78,4101,not individually live-tested
+ecc-bun-runtime,pass,pass,pass,implement,1,1.84,5744,not individually live-tested
+ecc-canary-watch,pass,pass,pass,implement,1,2.18,3115,not individually live-tested
+ecc-carrier-relationship-management,pass,pass,pass,implement,1,2.23,23645,not individually live-tested
+ecc-change-impact,pass,pass,pass,map,1,1.07,6216,not individually live-tested
+ecc-cisco-ios-patterns,pass,pass,pass,implement,1,2.97,5305,not individually live-tested
+ecc-ck,pass,pass,pass,,explicit,,5862,not individually live-tested
+ecc-click-path-audit,pass,pass,pass,review,1,1.35,7975,not individually live-tested
+ecc-clickhouse-io,pass,pass,pass,implement,1,2.18,10731,not individually live-tested
+ecc-code-tour,pass,pass,pass,map,1,1.06,8030,not individually live-tested
+ecc-codebase-onboarding,pass,pass,pass,map,1,1.14,8235,not individually live-tested
+ecc-codehealth-mcp,pass,pass,pass,review,1,1.23,7463,not individually live-tested
+ecc-coding-standards,pass,pass,pass,review,1,1.26,12855,not individually live-tested
+ecc-competitive-platform-analysis,pass,pass,pass,implement,1,2.1,12004,not individually live-tested
+ecc-competitive-report-structure,pass,pass,pass,implement,1,2.09,8477,not individually live-tested
+ecc-compose-multiplatform-patterns,pass,pass,pass,implement,1,2.71,8229,not individually live-tested
+ecc-config-gc,pass,pass,pass,implement,1,2.2,7942,not individually live-tested
+ecc-config-health,pass,pass,pass,review,1,1.26,14421,not individually live-tested
+ecc-configure-ecc,pass,pass,pass,,explicit,,7979,not individually live-tested
+ecc-connections-optimizer,pass,pass,pass,implement,1,2.11,5477,not individually live-tested
+ecc-content-engine,pass,pass,pass,implement,1,2.09,4359,not individually live-tested
+ecc-content-hash-cache-pattern,pass,pass,pass,implement,1,2.09,5732,not individually live-tested
+ecc-context-and-decisions,pass,pass,pass,implement,1,2.18,8318,not individually live-tested
+ecc-context-budget,pass,pass,pass,implement,1,2.11,6225,not individually live-tested
+ecc-continuous-agent-loop,pass,pass,pass,,explicit,,1190,not individually live-tested
+ecc-continuous-learning,pass,pass,pass,,explicit,,6128,not individually live-tested
+ecc-continuous-learning-v2,pass,pass,pass,,explicit,,14461,not individually live-tested
+ecc-contract-first,pass,pass,pass,design,1,1.12,9761,not individually live-tested
+ecc-conventional-commit-review,pass,pass,pass,review,1,1.22,4647,not individually live-tested
+ecc-cost-aware-llm-pipeline,pass,pass,pass,implement,1,2.09,5992,not individually live-tested
+ecc-cost-tracking,pass,pass,pass,implement,1,1.97,5102,not individually live-tested
+ecc-council,pass,pass,pass,implement,1,2.02,6358,not individually live-tested
+ecc-council-multi-model,pass,pass,pass,implement,1,2.12,5987,not individually live-tested
+ecc-counterparty-channel-discipline,pass,pass,pass,,explicit,,9023,not individually live-tested
+ecc-cpp-coding-standards,pass,pass,pass,review,1,1.24,22291,not individually live-tested
+ecc-cpp-testing,pass,pass,pass,diagnose implement,1 1,3.47,9175,not individually live-tested
+ecc-crosspost,pass,pass,pass,implement,1,4.35,3436,not individually live-tested
+ecc-csharp-testing,pass,pass,pass,diagnose implement,1 1,3.63,8726,not individually live-tested
+ecc-customer-billing-ops,pass,pass,pass,implement,1,4.19,4289,not individually live-tested
+ecc-customs-trade-compliance,pass,pass,pass,review,1,1.09,29039,not individually live-tested
+ecc-dart-flutter-patterns,pass,pass,pass,implement,1,3.19,16024,not individually live-tested
+ecc-dashboard-builder,pass,pass,pass,implement,1,2.13,2358,not individually live-tested
+ecc-data-scraper-agent,pass,pass,pass,implement,1,2.45,26449,not individually live-tested
+ecc-data-throughput-accelerator,pass,pass,pass,implement,1,2.02,2832,not individually live-tested
+ecc-database-migrations,pass,pass,pass,implement,1,1.88,16232,not individually live-tested
+ecc-deep-research,pass,pass,pass,evidence,1,1.1,4583,not individually live-tested
+ecc-deepseek-harness-setup,pass,pass,pass,,explicit,,3717,not individually live-tested
+ecc-defi-amm-security,pass,pass,pass,,explicit,,5390,not individually live-tested
+ecc-delivery-gate,pass,pass,pass,implement,1,1.85,6129,not individually live-tested
+ecc-deployment-patterns,pass,pass,pass,implement,1,2.45,11113,not individually live-tested
+ecc-design-system,pass,pass,pass,design,1,1.26,2815,not individually live-tested
+ecc-dev-team,pass,pass,pass,implement,1,1.79,8318,not individually live-tested
+ecc-devfleet,pass,pass,pass,implement,1,1.78,6209,not individually live-tested
+ecc-django-celery,pass,pass,pass,implement,1,2.27,16254,not individually live-tested
+ecc-django-patterns,pass,pass,pass,implement,1,2.64,21116,not individually live-tested
+ecc-django-security,pass,pass,pass,review,1,1.11,17222,not individually live-tested
+ecc-django-tdd,pass,pass,pass,implement,1,1.89,21031,not individually live-tested
+ecc-django-verification,pass,pass,pass,review,1,1.09,11733,not individually live-tested
+ecc-dmux-workflows,pass,pass,pass,implement,1,1.79,4719,not individually live-tested
+ecc-docker-patterns,pass,pass,pass,implement,1,2.58,16807,not individually live-tested
+ecc-docs-governance,pass,pass,pass,plan,1,1.19,6016,not individually live-tested
+ecc-documentation-lookup,pass,pass,pass,evidence,1,0.95,4901,not individually live-tested
+ecc-dotnet-patterns,pass,pass,pass,implement,1,2.31,9316,not individually live-tested
+ecc-dynamic-workflow-mode,pass,pass,pass,implement,1,1.86,8062,not individually live-tested
+ecc-e2e-testing,pass,pass,pass,diagnose implement,1 1,3.17,8159,not individually live-tested
+ecc-ecc-contribution-review,pass,pass,pass,review,1,1.27,3597,not individually live-tested
+ecc-ecc-conventions,pass,pass,pass,implement,1,2.08,14767,not individually live-tested
+ecc-ecc-guide,pass,pass,pass,implement,1,1.98,5713,not individually live-tested
+ecc-ecc-recipes,pass,pass,pass,implement,1,1.94,6451,not individually live-tested
+ecc-ecc-tools-cost-audit,pass,pass,pass,review,1,1.21,6477,not individually live-tested
+ecc-email-ops,pass,pass,pass,implement,1,2.44,4401,not individually live-tested
+ecc-energy-procurement,pass,pass,pass,implement,1,1.72,29934,not individually live-tested
+ecc-enterprise-agent-ops,pass,pass,pass,implement,1,2.04,1536,not individually live-tested
+ecc-error-handling,pass,pass,pass,diagnose,1,1.09,10984,not individually live-tested
+ecc-esign-field-placement,pass,pass,pass,implement,1,1.79,10333,not individually live-tested
+ecc-eval-harness,pass,pass,pass,evaluate,1,1.01,5610,not individually live-tested
+ecc-evm-token-decimals,pass,pass,pass,implement,1,2.26,3988,not individually live-tested
+ecc-exa-search,pass,pass,pass,evidence,1,0.97,4816,not individually live-tested
+ecc-fal-ai-media,pass,pass,pass,implement,1,1.75,6857,not individually live-tested
+ecc-fastapi-patterns,pass,pass,pass,implement,1,2.47,15646,not individually live-tested
+ecc-finance-billing-ops,pass,pass,pass,implement,1,3.93,3831,not individually live-tested
+ecc-flox-environments,pass,pass,pass,implement,1,2.07,14185,not individually live-tested
+ecc-flutter-dart-code-review,pass,pass,pass,review,1,1.21,23194,not individually live-tested
+ecc-foundation-models-on-device,pass,pass,pass,implement,1,2.07,8255,not individually live-tested
+ecc-frontend-a11y,pass,pass,pass,implement,1,1.92,12861,not individually live-tested
+ecc-frontend-design-direction,pass,pass,pass,design,1,1.27,8820,not individually live-tested
+ecc-frontend-patterns,pass,pass,pass,implement,1,2.62,16059,not individually live-tested
+ecc-frontend-slides,pass,pass,pass,implement,1,2.43,6559,not individually live-tested
+ecc-fsharp-testing,pass,pass,pass,diagnose implement,1 1,3.01,7941,not individually live-tested
+ecc-gan-style-harness,pass,pass,pass,implement,1,1.86,12431,not individually live-tested
+ecc-gateguard,pass,pass,pass,implement,1,1.82,43702,not individually live-tested
+ecc-generating-python-installer,pass,pass,pass,implement,1,1.76,30327,not individually live-tested
+ecc-git-workflow,pass,pass,pass,implement,1,2.72,15308,not individually live-tested
+ecc-github-ops,pass,pass,pass,implement,1,2.04,6202,not individually live-tested
+ecc-godot-patterns,pass,pass,pass,implement,1,2.42,9366,not individually live-tested
+ecc-godot-testing,pass,pass,pass,diagnose implement,1 1,2.93,8861,not individually live-tested
+ecc-golang-patterns,pass,pass,pass,implement,1,2.34,14497,not individually live-tested
+ecc-golang-testing,pass,pass,pass,diagnose implement,1 1,2.96,16744,not individually live-tested
+ecc-google-workspace-ops,pass,pass,pass,implement,1,1.98,2736,not individually live-tested
+ecc-growth-log,pass,pass,pass,implement,1,1.79,7034,not individually live-tested
+ecc-healthcare-cdss-patterns,pass,pass,pass,design,1,1.06,9461,not individually live-tested
+ecc-healthcare-emr-patterns,pass,pass,pass,design,1,1.1,6746,not individually live-tested
+ecc-healthcare-eval-harness,pass,pass,pass,evaluate,1,1.02,7849,not individually live-tested
+ecc-healthcare-phi-compliance,pass,pass,pass,review,1,1.02,5753,not individually live-tested
+ecc-hermes-imports,pass,pass,pass,,explicit,,3006,not individually live-tested
+ecc-hexagonal-architecture,pass,pass,pass,design,1,1.11,11520,not individually live-tested
+ecc-hipaa-compliance,pass,pass,pass,review,1,1.02,3631,not individually live-tested
+ecc-homelab-network-readiness,pass,pass,pass,review,1,1.06,7782,not individually live-tested
+ecc-homelab-network-setup,pass,pass,pass,implement,1,3.91,4432,not individually live-tested
+ecc-homelab-pihole-dns,pass,pass,pass,implement,1,1.81,9592,not individually live-tested
+ecc-homelab-vlan-segmentation,pass,pass,pass,implement,1,2.03,10290,not individually live-tested
+ecc-homelab-wireguard-vpn,pass,pass,pass,implement,1,1.83,10628,not individually live-tested
+ecc-hookify-rules,pass,pass,pass,,explicit,,4801,not individually live-tested
+ecc-i18n-sync,pass,pass,pass,implement,1,1.76,7051,not individually live-tested
+ecc-inherit-legacy-style,pass,pass,pass,implement,1,1.77,8416,not individually live-tested
+ecc-intent-driven-development,pass,pass,pass,implement,1,2.04,20774,not individually live-tested
+ecc-inventory-demand-planning,pass,pass,pass,plan,1,0.98,24381,not individually live-tested
+ecc-investor-materials,pass,pass,pass,design,1,1.26,2724,not individually live-tested
+ecc-investor-outreach,pass,pass,pass,design,1,1.02,2644,not individually live-tested
+ecc-ios-icon-gen,pass,pass,pass,implement,1,1.95,5653,not individually live-tested
+ecc-issue-review,pass,pass,pass,review,1,1.27,22972,not individually live-tested
+ecc-iterative-retrieval,pass,pass,pass,implement,1,2.04,6786,not individually live-tested
+ecc-ito-baskets,pass,pass,pass,implement,1,1.78,13385,not individually live-tested
+ecc-ito-compute,pass,pass,pass,implement,1,1.85,6619,not individually live-tested
+ecc-ito-inference,pass,pass,pass,implement,1,1.98,6147,not individually live-tested
+ecc-ito-training,pass,pass,pass,implement,1,1.99,6087,not individually live-tested
+ecc-java-coding-standards,pass,pass,pass,review,1,1.18,11550,not individually live-tested
+ecc-jira-integration,pass,pass,pass,implement,1,1.77,9849,not individually live-tested
+ecc-jpa-patterns,pass,pass,pass,implement,1,2.48,4679,not individually live-tested
+ecc-knowledge-ops,pass,pass,pass,implement,1,2.46,6752,not individually live-tested
+ecc-kotlin-coroutines-flows,pass,pass,pass,implement,1,1.82,7869,not individually live-tested
+ecc-kotlin-exposed-patterns,pass,pass,pass,implement,1,2.38,22119,not individually live-tested
+ecc-kotlin-ktor-patterns,pass,pass,pass,implement,1,2.47,19536,not individually live-tested
+ecc-kotlin-patterns,pass,pass,pass,implement,1,2.48,18951,not individually live-tested
+ecc-kotlin-testing,pass,pass,pass,diagnose implement,1 1,3.06,20800,not individually live-tested
+ecc-kubernetes-patterns,pass,pass,pass,implement,1,2.43,22589,not individually live-tested
+ecc-laravel-patterns,pass,pass,pass,implement,1,2.35,10664,not individually live-tested
+ecc-laravel-plugin-discovery,pass,pass,pass,evidence,1,0.98,6393,not individually live-tested
+ecc-laravel-security,pass,pass,pass,review,1,1.03,26827,not individually live-tested
+ecc-laravel-tdd,pass,pass,pass,implement,1,2.51,17863,not individually live-tested
+ecc-laravel-verification,pass,pass,pass,review,1,1.4,4376,not individually live-tested
+ecc-latency-critical-systems,pass,pass,pass,implement,1,2.06,2500,not individually live-tested
+ecc-lead-intelligence,pass,pass,pass,,explicit,,13111,not individually live-tested
+ecc-leanrea,pass,pass,pass,implement,1,1.82,7850,not individually live-tested
+ecc-liquid-glass-design,pass,pass,pass,design,1,1.25,9119,not individually live-tested
+ecc-living-docs-governance,pass,pass,pass,plan,1,1.01,9042,not individually live-tested
+ecc-llm-trading-agent-security,pass,pass,pass,,explicit,,4632,not individually live-tested
+ecc-logistics-exception-management,pass,pass,pass,implement,1,2.29,16818,not individually live-tested
+ecc-loop-design-check,pass,pass,pass,review,1,1.09,11941,not individually live-tested
+ecc-mailtrap-email-integration,pass,pass,pass,implement,1,1.85,3820,not individually live-tested
+ecc-make-interfaces-feel-better,pass,pass,pass,implement,1,2.09,4795,not individually live-tested
+ecc-manim-video,pass,pass,pass,implement,1,1.98,2906,not individually live-tested
+ecc-market-research,pass,pass,pass,evidence,1,1.04,2227,not individually live-tested
+ecc-marketing-campaign,pass,pass,pass,design,1,1.11,5293,not individually live-tested
+ecc-master-agreement-generator,pass,pass,pass,implement,1,1.83,11550,not individually live-tested
+ecc-mcp-dependency-review,pass,pass,pass,review,1,1.21,10234,not individually live-tested
+ecc-mcp-server-patterns,pass,pass,pass,implement,1,2.45,3977,not individually live-tested
+ecc-messages-ops,pass,pass,pass,implement,1,2.16,2896,not individually live-tested
+ecc-ml-adoption-playbook,pass,pass,pass,implement,1,2.04,3899,not individually live-tested
+ecc-mle-workflow,pass,pass,pass,implement,1,1.95,22477,not individually live-tested
+ecc-module-governance,pass,pass,pass,plan,1,0.98,6659,not individually live-tested
+ecc-module-regression,pass,pass,pass,implement,1,1.74,8124,not individually live-tested
+ecc-motion-advanced,pass,pass,pass,implement,1,2.11,18800,not individually live-tested
+ecc-motion-foundations,pass,pass,pass,implement,1,2.16,9797,not individually live-tested
+ecc-motion-patterns,pass,pass,pass,implement,1,2.75,13418,not individually live-tested
+ecc-mybatis-patterns,pass,pass,pass,implement,1,3.02,18106,not individually live-tested
+ecc-mysql-patterns,pass,pass,pass,implement,1,2.73,12169,not individually live-tested
+ecc-nanoclaw-repl,pass,pass,pass,,explicit,,1144,not individually live-tested
+ecc-nasiko-control-plane,pass,pass,pass,plan,1,1.04,2639,not individually live-tested
+ecc-nestjs-patterns,pass,pass,pass,implement,1,2.77,6533,not individually live-tested
+ecc-netmiko-ssh-automation,pass,pass,pass,implement,1,2.29,6046,not individually live-tested
+ecc-network-bgp-diagnostics,pass,pass,pass,diagnose,1,1.21,5641,not individually live-tested
+ecc-network-config-validation,pass,pass,pass,review,1,1.08,7727,not individually live-tested
+ecc-network-interface-health,pass,pass,pass,review,1,1.06,5754,not individually live-tested
+ecc-nextjs-turbopack,pass,pass,pass,implement,1,1.79,2163,not individually live-tested
+ecc-nodejs-keccak256,pass,pass,pass,implement,1,1.9,2992,not individually live-tested
+ecc-nutrient-document-processing,pass,pass,pass,implement,1,1.96,6015,not individually live-tested
+ecc-nuxt4-patterns,pass,pass,pass,implement,1,2.35,4761,not individually live-tested
+ecc-openclaw-persona-forge,pass,pass,pass,,explicit,,12525,not individually live-tested
+ecc-opensource-pipeline,pass,pass,pass,implement,1,2.39,11578,not individually live-tested
+ecc-operator-approval-loop,pass,pass,pass,,explicit,,13126,not individually live-tested
+ecc-orch-add-feature,pass,pass,pass,,explicit,,1803,not individually live-tested
+ecc-orch-build-mvp,pass,pass,pass,,explicit,,2399,not individually live-tested
+ecc-orch-change-feature,pass,pass,pass,,explicit,,1711,not individually live-tested
+ecc-orch-fix-defect,pass,pass,pass,,explicit,,1684,not individually live-tested
+ecc-orch-pipeline,pass,pass,pass,,explicit,,6402,not individually live-tested
+ecc-orch-refine-code,pass,pass,pass,,explicit,,1819,not individually live-tested
+ecc-osint-investigation,pass,pass,pass,,explicit,,22735,not individually live-tested
+ecc-parallel-execution-optimizer,pass,pass,pass,implement,1,1.96,8598,not individually live-tested
+ecc-perl-patterns,pass,pass,pass,implement,1,2.39,11591,not individually live-tested
+ecc-perl-security,pass,pass,pass,review,1,1.07,13704,not individually live-tested
+ecc-perl-testing,pass,pass,pass,diagnose implement,1 1,2.89,11282,not individually live-tested
+ecc-plan-canvas,pass,pass,pass,plan,1,0.92,8580,not individually live-tested
+ecc-plan-orchestrate,pass,pass,pass,,explicit,,18649,not individually live-tested
+ecc-plankton-code-quality,pass,pass,pass,review,1,1.06,12896,not individually live-tested
+ecc-platform-factory,pass,pass,pass,implement,1,1.85,6380,not individually live-tested
+ecc-postgres-patterns,pass,pass,pass,implement,1,2.32,3914,not individually live-tested
+ecc-prediction-market-oracle-research,pass,pass,pass,evidence,1,1.01,2306,not individually live-tested
+ecc-prediction-market-risk-review,pass,pass,pass,review,1,1.16,1882,not individually live-tested
+ecc-prisma-patterns,pass,pass,pass,implement,1,3.08,15281,not individually live-tested
+ecc-product-capability,pass,pass,pass,implement,1,2.7,4425,not individually live-tested
+ecc-product-lens,pass,pass,pass,implement,1,1.94,3373,not individually live-tested
+ecc-production-audit,pass,pass,pass,review,1,1.27,7727,not individually live-tested
+ecc-production-scheduling,pass,pass,pass,implement,1,2.01,28542,not individually live-tested
+ecc-project-flow-ops,pass,pass,pass,implement,1,2.01,3145,not individually live-tested
+ecc-prompt-caching-strategy,pass,pass,pass,implement,1,1.84,10109,not individually live-tested
+ecc-prompt-optimizer,pass,pass,pass,implement,1,1.87,16077,not individually live-tested
+ecc-python-patterns,pass,pass,pass,implement,1,2.4,16914,not individually live-tested
+ecc-python-testing,pass,pass,pass,diagnose implement,1 1,3.44,19552,not individually live-tested
+ecc-pytorch-patterns,pass,pass,pass,implement,1,2.49,11797,not individually live-tested
+ecc-quality-nonconformance,pass,pass,pass,review,1,1.1,30261,not individually live-tested
+ecc-quarkus-patterns,pass,pass,pass,implement,1,2.39,21520,not individually live-tested
+ecc-quarkus-security,pass,pass,pass,review,1,1.04,12401,not individually live-tested
+ecc-quarkus-tdd,pass,pass,pass,implement,1,1.84,25526,not individually live-tested
+ecc-quarkus-verification,pass,pass,pass,review,1,1.07,10739,not individually live-tested
+ecc-rails-patterns,pass,pass,pass,implement,1,2.38,16514,not individually live-tested
+ecc-rails-security,pass,pass,pass,review,1,1.0,16124,not individually live-tested
+ecc-ralphinho-rfc-pipeline,pass,pass,pass,implement,1,1.9,1837,not individually live-tested
+ecc-react-native-patterns,pass,pass,pass,implement,1,2.4,11752,not individually live-tested
+ecc-react-patterns,pass,pass,pass,implement,1,2.37,11466,not individually live-tested
+ecc-react-performance,pass,pass,pass,implement,1,1.81,18184,not individually live-tested
+ecc-react-testing,pass,pass,pass,diagnose implement,1 1,3.38,13168,not individually live-tested
+ecc-recsys-pipeline-architect,pass,pass,pass,implement,1,1.84,7788,not individually live-tested
+ecc-recursive-decision-ledger,pass,pass,pass,implement,1,1.81,2803,not individually live-tested
+ecc-redis-patterns,pass,pass,pass,implement,1,2.33,11977,not individually live-tested
+ecc-regex-vs-llm-structured-text,pass,pass,pass,implement,1,1.81,6749,not individually live-tested
+ecc-remotion-video-creation,pass,pass,pass,implement,1,2.24,3642,not individually live-tested
+ecc-repo-scan,pass,pass,pass,map,1,0.91,7242,not individually live-tested
+ecc-research-ops,pass,pass,pass,evidence,1,1.13,3605,not individually live-tested
+ecc-returns-reverse-logistics,pass,pass,pass,implement,1,1.79,24668,not individually live-tested
+ecc-roundhouse-x402,pass,pass,pass,,explicit,,12891,not individually live-tested
+ecc-rules-distill,pass,pass,pass,implement,1,1.84,9586,not individually live-tested
+ecc-rust-patterns,pass,pass,pass,implement,1,2.51,13500,not individually live-tested
+ecc-rust-testing,pass,pass,pass,diagnose implement,1 1,3.34,11798,not individually live-tested
+ecc-safety-guard,pass,pass,pass,implement,1,1.8,2533,not individually live-tested
+ecc-santa-method,pass,pass,pass,implement,1,1.88,12991,not individually live-tested
+ecc-scientific-db-openalex-database,pass,pass,pass,evidence,1,1.12,6881,not individually live-tested
+ecc-scientific-db-pubmed-database,pass,pass,pass,evidence,1,1.09,4827,not individually live-tested
+ecc-scientific-db-uspto-database,pass,pass,pass,evidence,1,1.0,6331,not individually live-tested
+ecc-scientific-pkg-gget,pass,pass,pass,,explicit,,5089,not individually live-tested
+ecc-scientific-thinking-literature-review,pass,pass,pass,evidence literature,1 1,2.14,5227,not individually live-tested
+ecc-scientific-thinking-scholar-evaluation,pass,pass,pass,evaluate,1,1.02,4906,not individually live-tested
+ecc-search-first,pass,pass,pass,evidence,1,0.96,8210,not individually live-tested
+ecc-security-bounty-hunter,pass,pass,pass,,explicit,,3628,not individually live-tested
+ecc-security-review,pass,pass,pass,,explicit,,12911,not individually live-tested
+ecc-security-scan,pass,pass,pass,,explicit,,4592,not individually live-tested
+ecc-seo,pass,pass,pass,implement,1,1.82,4320,not individually live-tested
+ecc-short-video-distribution,pass,pass,pass,implement,1,2.07,8432,not individually live-tested
+ecc-skill-comply,pass,pass,pass,implement,1,1.8,3865,not individually live-tested
+ecc-skill-host-compat,pass,pass,pass,implement,1,1.91,3777,not individually live-tested
+ecc-skill-scout,pass,pass,pass,implement,1,2.08,4486,not individually live-tested
+ecc-skill-stocktake,pass,pass,pass,implement,1,1.95,12389,not individually live-tested
+ecc-social-graph-ranker,pass,pass,pass,implement,1,1.95,4156,not individually live-tested
+ecc-social-publisher,pass,pass,pass,implement,1,4.12,5195,not individually live-tested
+ecc-springboot-patterns,pass,pass,pass,implement,1,2.96,10047,not individually live-tested
+ecc-springboot-security,pass,pass,pass,review,1,1.43,8133,not individually live-tested
+ecc-springboot-tdd,pass,pass,pass,implement,1,1.98,3786,not individually live-tested
+ecc-springboot-verification,pass,pass,pass,review,1,1.11,6079,not individually live-tested
+ecc-story-lifecycle,pass,pass,pass,implement,1,1.93,17744,not individually live-tested
+ecc-strategic-compact,pass,pass,pass,implement,1,1.87,6583,not individually live-tested
+ecc-swift-actor-persistence,pass,pass,pass,implement,1,1.9,4906,not individually live-tested
+ecc-swift-concurrency-6-2,pass,pass,pass,implement,1,1.84,8117,not individually live-tested
+ecc-swift-protocol-di-testing,pass,pass,pass,diagnose implement,1 1,2.9,6112,not individually live-tested
+ecc-swiftui-patterns,pass,pass,pass,implement,1,2.35,7039,not individually live-tested
+ecc-taste,pass,pass,pass,implement,1,1.83,15406,not individually live-tested
+ecc-taste-application,pass,pass,pass,implement,1,1.83,19794,not individually live-tested
+ecc-taste-distillation,pass,pass,pass,implement,1,1.83,9133,not individually live-tested
+ecc-tasteforge-video,pass,pass,pass,implement,1,1.87,14932,not individually live-tested
+ecc-tdd-workflow,pass,pass,pass,implement,1,2.0,15538,not individually live-tested
+ecc-team-agent-orchestration,pass,pass,pass,,explicit,,4897,not individually live-tested
+ecc-team-builder,pass,pass,pass,implement,1,2.01,7478,not individually live-tested
+ecc-terminal-opener,pass,pass,pass,,explicit,,2539,not individually live-tested
+ecc-terminal-ops,pass,pass,pass,implement,1,2.56,2997,not individually live-tested
+ecc-terraform-patterns,pass,pass,pass,implement,1,2.55,17777,not individually live-tested
+ecc-test-collaboration,pass,pass,pass,implement,1,1.85,11127,not individually live-tested
+ecc-tinystruct-patterns,pass,pass,pass,implement,1,2.32,31395,not individually live-tested
+ecc-token-budget-advisor,pass,pass,pass,implement,1,1.82,5740,not individually live-tested
+ecc-token-card,pass,pass,pass,implement,1,2.02,5153,not individually live-tested
+ecc-typescript-patterns,pass,pass,pass,implement,1,2.53,23655,not individually live-tested
+ecc-ui-canvas,pass,pass,pass,implement,1,1.81,12223,not individually live-tested
+ecc-ui-demo,pass,pass,pass,implement,1,1.81,15256,not individually live-tested
+ecc-ui-to-vue,pass,pass,pass,implement,1,1.81,4809,not individually live-tested
+ecc-uncloud,pass,pass,pass,implement,1,1.74,9282,not individually live-tested
+ecc-unified-memory,pass,pass,pass,,explicit,,7860,not individually live-tested
+ecc-unified-notifications-ops,pass,pass,pass,implement,1,1.95,5630,not individually live-tested
+ecc-verification-loop,pass,pass,pass,,explicit,,3480,not individually live-tested
+ecc-video-editing,pass,pass,pass,implement,1,1.87,9692,not individually live-tested
+ecc-videodb,pass,pass,pass,implement,1,1.72,14434,not individually live-tested
+ecc-visa-doc-translate,pass,pass,pass,implement,1,3.43,4153,not individually live-tested
+ecc-vite-patterns,pass,pass,pass,implement,1,2.65,17115,not individually live-tested
+ecc-vue-patterns,pass,pass,pass,implement,1,2.8,13182,not individually live-tested
+ecc-web-perimeter-owasp-2025-audit,pass,pass,pass,,explicit,,19026,not individually live-tested
+ecc-windows-desktop-e2e,pass,pass,pass,implement,1,1.9,30577,not individually live-tested
+ecc-workspace-surface-audit,pass,pass,pass,review,1,1.09,5163,not individually live-tested
+ecc-x-api,pass,pass,pass,implement,1,1.96,6459,not individually live-tested
+ecc-yoruba-localization-testing,pass,pass,pass,diagnose implement,1 1,3.23,4845,not individually live-tested

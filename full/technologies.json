@@ -1,0 +1,15 @@
+{
+  "service": {
+    "implement": ["airtable", "build-ios-apps", "build-macos-apps", "circleci", "cloudflare", "expo", "figma", "google-drive", "notion", "remotion", "shopify", "stripe", "supabase", "temporal", "twilio-developer-kit", "vercel", "zoom"],
+    "design": ["figma", "product-design", "build-web-apps", "game-studio"],
+    "diagnose": ["circleci", "expo", "sentry", "test-android-apps", "vercel"],
+    "evidence": ["data-analytics", "openai-developers", "zotero"],
+    "evaluate": ["data-analytics", "plugin-eval", "posthog", "mixpanel-headless"],
+    "review": ["coderabbit", "test-android-apps", "build-web-data-visualization"]
+  },
+  "framework": {
+    "implement": ["accelerate", "awq", "axolotl", "bitsandbytes", "blip-2", "chroma", "clip", "deepspeed", "dspy", "faiss", "flash-attention", "gguf", "gptq", "guidance", "hqq", "huggingface-tokenizers", "instructor", "knowledge-distillation", "lambda-labs", "langchain", "langsmith", "litgpt", "llama-cpp", "llama-factory", "llamaindex", "llava", "long-context", "mamba", "megatron-core", "ml-training-recipes", "mlflow", "modal", "model-merging", "model-pruning", "moe-training", "nanogpt", "nemo-curator", "outlines", "peft", "phoenix", "pinecone", "pytorch-fsdp2", "pytorch-lightning", "qdrant", "ray-data", "ray-train", "rwkv", "sentence-transformers", "sentencepiece", "sglang", "skypilot", "speculative-decoding", "swanlab", "tensorboard", "tensorrt-llm", "torchtitan", "transformer-lens", "trl-fine-tuning", "unsloth", "vllm", "weights-and-biases", "whisper"],
+    "evaluate": ["bigcode-evaluation-harness", "nemo-evaluator", "academic-plotting", "rigor-reviewer"],
+    "literature": ["systems-paper-writing", "brainstorming-research-ideas"]
+  }
+}

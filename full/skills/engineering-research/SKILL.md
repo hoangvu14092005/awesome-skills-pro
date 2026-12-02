@@ -1,0 +1,11 @@
+---
+name: engineering-research
+description: "Use for software implementation, bug fixes, technical research briefs, evidence reviews, and turning findings into tested software changes. Also use for named public research databases, equity analysis or specifically requested business, design and connector workflows. Covers sửa lỗi, triển khai tính năng, nghiên cứu kỹ thuật, và dùng bằng chứng để sửa code."
+---
+
+From the task workspace run the adjacent helper by its installed absolute path:
+`python -B "<skill-dir>/select_skill.py" find MODE INTENT "domain terms" --apply`. This selects and returns one verified method in the same call. For straightforward repairs or a brief from supplied sources use an empty query (or omit it) for the standard method. For a specific technology use concise English terms. Use the method immediately. For advanced cases needing the complete original, run `read ID`. If the selected method mismatches the outcome, omit --apply to inspect alternatives.
+
+Engineering: diagnose, implement, design, review, map, plan or evaluate. Reproduce and verify the smallest repair. Research: evidence, literature, recent or evaluate. Cite primary evidence, access date and limits. Hybrid: first find hybrid evidence, retain source → decision → acceptance criterion, then find hybrid implement and run acceptance tests. Read only relevant sections of inputs. Keep one plan for long work. Stop when output is verified. Respect task scope, tool availability and authorization; never launch installers, nested orchestration, recurring jobs or external mutations as side effects of selection.
+
+For conditional specialists include the named service/domain and exact operation in the query (e.g. “Dropbox share”, “equity DCF model builder”). Repeat `--allow SCOPE` only for a matching authorized action and available resource: public-query (public data lookup), private-read (authorized private inputs), external-write, external-delete, external-share, billing-operation or system-change. Scope flags attest existing task authorization; credentials alone grant none. Match the target, recipient, operation and budget before any effect. For local analysis/drafts keep external actions out of scope. The helper returns guidance only; enforce host approval and scope again at execution.

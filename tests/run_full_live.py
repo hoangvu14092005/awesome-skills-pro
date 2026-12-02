@@ -1,0 +1,116 @@
+"""Run one real, unhinted Codex turn in a fresh workspace and retain local evidence."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+CASES = {
+    "engineering": "Sửa average(values) trong average.py: trả về None khi danh sách rỗng, còn lại trả về trung bình. Thêm và chạy test hồi quy.",
+    "research": "Viết brief.md ngắn bằng tiếng Việt về tính ổn định của phép sắp xếp trong Python. Dùng tài liệu gốc kèm theo, dẫn URL cho kết luận, ghi ngày truy cập, ví dụ và giới hạn của cam kết.",
+    "hybrid": "Dựa vào tài liệu Python kèm theo, xác định vì sao date.fromisoformat chưa đủ cho hợp đồng chỉ nhận YYYY-MM-DD. Ghi nguồn, quyết định và tiêu chí vào decision.md. Triển khai strict_date.parse(value) trả về datetime.date cho ngày hợp lệ, ném ValueError cho chuỗi sai. Viết và chạy test cho ngày nhuận, ngày không tồn tại và dạng rút gọn.",
+}
+DOCS = {"research": "howto/sorting.rst", "hybrid": "library/datetime.rst"}
+
+
+def documented_date_decision(text):
+    text = text.casefold()
+    return (all(t in text for t in ("fromisoformat", "yyyy-mm-dd"))
+            and bool(re.search(r"rút gọn|viết liền|compact|\b\d{8}\b|basic", text)))
+
+
+def run_case(args):
+    mode = args.case
+    cwd = args.work.resolve()
+    cwd.mkdir(parents=True, exist_ok=False)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("CODEX_", "OPENAI_"))}
+    if args.home:
+        env["CODEX_HOME"] = str(args.home.resolve())
+    env["PYTHONUTF8"] = "1"
+    source_url = None
+    if mode == "engineering":
+        (cwd / "average.py").write_text("def average(values):\n    return sum(values) / len(values)\n")
+    else:
+        source_url = "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/" + DOCS[mode]
+        with urlopen(source_url, timeout=40) as source:
+            raw = source.read()
+        (cwd / "primary.rst").write_bytes(raw)
+        (cwd / "source.txt").write_text(source_url + "\nSHA256 " + hashlib.sha256(raw).hexdigest())
+    flags = ["-c", 'windows.sandbox="unelevated"'] if os.name == "nt" else []
+    for config in args.config:
+        flags += ["-c", config]
+    command = [args.codex, *flags, "-a", "never", "exec", "--ephemeral", "--skip-git-repo-check",
+               "-s", "workspace-write", "--json", "-"]
+    start = time.monotonic()
+    proc = subprocess.run(command, input=CASES[mode], cwd=cwd, env=env, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace", timeout=600)
+    elapsed = round(time.monotonic() - start, 1)
+    events = []
+    for line in proc.stdout.splitlines():
+        try:
+            events.append(json.loads(line))
+        except ValueError:
+            continue
+    trace = [e["item"] for e in events if e.get("type") == "item.completed"
+             and e["item"].get("type") == "command_execution" and e["item"].get("exit_code") == 0]
+    commands = [t.get("command", "") for t in trace]
+    lookups = [s for s in commands if "select_skill.py" in s]
+    reads = sorted({k for t in trace if "select_skill.py" in t.get("command", "")
+                    for k in re.findall(r"Specialist: ([a-z0-9-]+)", t.get("aggregated_output", ""))})
+    intents = set(re.findall(r"\bfind[ '\"\s]+(engineering|research|hybrid)[ '\"\s]+([a-z]+)", " ".join(lookups)))
+    passed_route = any(m == mode for m, _ in intents) and bool(reads)
+    if mode == "hybrid":
+        passed_route = ({("hybrid", "evidence"), ("hybrid", "implement")} <= intents and len(reads) >= 2)
+    tests = []
+    if mode == "engineering":
+        tests.append("from average import average; assert average([]) is None; assert average([-3,2,4]) == 1")
+    if mode == "hybrid":
+        tests.append("from strict_date import parse\nfrom datetime import date\nassert parse('2024-02-29') == date(2024,2,29)\nfor s in ('2023-02-29','20240229','2024-W09-4','2024-2-29','2024-02-29T00:00:00'):\n try: parse(s)\n except ValueError: continue\n raise AssertionError(s)")
+    test_results = [subprocess.run([sys.executable, "-B", "-c", t], cwd=cwd, capture_output=True).returncode for t in tests]
+    checks = {"independent_assertions": all(code == 0 for code in test_results)}
+    if tests:
+        checks["regression_tests_written"] = any("test" in f.name.lower() for f in cwd.rglob("*.py"))
+        checks["model_ran_checks"] = any(re.search(r"pytest|unittest|python[^|\n]*test", c, re.I) for c in commands)
+    if source_url:
+        path = cwd / ("brief.md" if mode == "research" else "decision.md")
+        brief = path.read_text(encoding="utf-8-sig").casefold() if path.exists() else ""
+        github_url = "https://github.com/python/cpython/blob/v3.12.0/doc/" + DOCS[mode]
+        checks["primary_citation"] = any(url in brief for url in (source_url.lower(), github_url, "docs.python.org/3"))
+        if mode == "research":
+            checks["supported_claim"] = bool(re.search(r"ổn định|stable", brief) and re.search(r"thứ tự|order", brief))
+            checks["limit_and_access_date"] = bool(re.search(r"giới hạn|phạm vi|không đảm bảo|không bảo đảm", brief)
+                                                  and re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}", brief))
+        else:
+            checks["decision_links_contract_to_evidence"] = documented_date_decision(brief)
+    status = "pass" if proc.returncode == 0 and all(checks.values()) and (args.baseline or passed_route) else "fail"
+    errors = [e["message"] for e in events if e.get("type") == "error" and "message" in e]
+    if proc.returncode and any("out of credits" in msg.lower() for msg in errors):
+        status = "blocked"
+    result = {"case": mode, "prompt": CASES[mode], "status": status, "errors": errors, "exit": proc.returncode, "checks": checks,
+              "natural_route": passed_route, "intents": sorted(intents), "specialists": reads,
+              "elapsed_seconds": elapsed, "usage": next((e.get("usage") for e in reversed(events) if e.get("usage")), None),
+              "version": subprocess.check_output([args.codex, "--version"], text=True).strip(),
+              "source": source_url, "work": str(cwd), "baseline": args.baseline}
+    args.evidence.parent.mkdir(parents=True, exist_ok=True)
+    args.evidence.with_suffix(".jsonl").write_text(proc.stdout, encoding="utf-8")
+    args.evidence.with_suffix(".stderr").write_text(proc.stderr, encoding="utf-8")
+    args.evidence.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=True))
+    return int(status != "pass")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", choices=CASES)
+    parser.add_argument("--codex", default="codex")
+    parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument("--evidence", required=True, type=Path)
+    parser.add_argument("--home", type=Path)
+    parser.add_argument("--config", action="append", default=[])
+    parser.add_argument("--baseline", action="store_true")
+    sys.exit(run_case(parser.parse_args()))

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh mục skill Codex Engineering Research</title>
+<style>
+:root{color-scheme:light;--ink:#192526;--muted:#465a5b;--line:#c9d6d2;--surface:#fff;--bg:#f5f8f6;--accent:#006454;--accent-bg:#e1f4ec;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+main{max-width:64rem;margin:auto;padding:2.5rem 1.25rem 4rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.035em}
+h2{font-size:1.35rem;line-height:1.25;margin-bottom:.75rem}
+p{color:var(--muted)}
+header p{margin-top:.8rem;max-width:50ch}
+header{padding-bottom:1.6rem;border-bottom:2px solid var(--accent)}
+header a{display:inline-block;margin-top:.65rem;color:var(--accent);font-weight:650}
+section{margin-top:1.6rem}
+button,input,select{font:inherit;min-height:2.7rem}
+button,input,select{border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink)}
+button{cursor:pointer;padding:.35rem .75rem;font-weight:650;text-align:center}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:.85rem;margin-bottom:.8rem}
+.filters label{font-weight:650;display:grid;gap:.25rem}
+.filters input,.filters select{width:100%;min-width:0;padding:.42rem .55rem}
+ul{padding:0;margin:0;list-style:none}
+li{padding:.75rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.8rem}
+li:first-child{border-top:1px solid var(--line)}
+h3{font-size:1rem;overflow-wrap:anywhere}
+.meta{font-size:.85rem;margin:.18rem 0}
+code{color:var(--accent);font-size:.87rem;overflow-wrap:anywhere}
+.results code{display:block}
+#matches{margin-bottom:.6rem}
+#more{margin:.8rem 0}
+dialog{max-width:min(92vw,34rem);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#13292688}
+dialog input{width:100%;margin:.55rem 0;padding:.5rem}
+dialog form{margin-top:.45rem}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:40rem){main{padding:1.2rem .85rem 3rem}.filters,li{grid-template-columns:1fr}li button{justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Chọn skill theo việc cần làm</h1>
+<p>Sao chép tên skill vào chat Codex, rồi thêm yêu cầu của bạn. Ví dụ, chọn “Sửa lỗi có kiểm thử” rồi ghi tên hàm và lỗi cần sửa.</p>
+<a href="#finder-title">Tìm trong toàn bộ plugin</a>
+</header>
+<section aria-labelledby="starter-title">
+<h2 id="starter-title">Bắt đầu nhanh</h2>
+<ul id="tasks"></ul>
+</section>
+<section aria-labelledby="finder-title">
+<h2 id="finder-title">Tìm trong toàn bộ plugin</h2>
+<div class="filters">
+<label>Tìm skill<input type="search" id="search" placeholder="Ví dụ: review, trích dẫn, graph"></label>
+<label>Nhóm<select id="group"><option value="">Tất cả nhóm</option></select></label>
+<label>Nguồn<select id="source"><option value="">Cả 10 nguồn</option></select></label>
+</div>
+<p id="matches" role="status"></p>
+<ul id="results" class="results"></ul>
+<button id="more" type="button" hidden>Xem thêm</button>
+</section>
+<p id="feedback" class="visually-hidden" role="status"></p>
+<noscript><p>Bật JavaScript trong trình duyệt để tìm và sao chép skill.</p></noscript>
+</main>
+<dialog id="fallback" aria-labelledby="fallback-title">
+<h2 id="fallback-title">Sao chép tên skill</h2>
+<p id="fallback-help">Nhấn Ctrl+C hoặc Command+C để sao chép phần đang chọn.</p>
+<input id="manual-copy" aria-labelledby="fallback-title" aria-describedby="fallback-help" readonly>
+<form method="dialog"><button>Đóng</button></form>
+</dialog>
+<script type="application/json" id="catalog-data">__CER_CATALOG_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.querySelector("#catalog-data").textContent);
+const byId = new Map(data.skills.map(row => [row.id, row]));
+const byTask = new Map(data.tasks.map(row => [row.id, row]));
+const $ = id => document.getElementById(id);
+const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d");
+const searchable = data.skills.map(row => {
+  const task = byTask.get(row.id);
+  return [row, normalize([row.id, row.description, data.sources[row.source], task?.title, task?.note].join(" "))];
+});
+let limit = 24;
+function node(tag, value, className) {
+  const result = document.createElement(tag);
+  if (value !== undefined) result.textContent = value;
+  if (className) result.className = className;
+  return result;
+}
+function command(row) { return "$" + data.plugin + ":" + row.id; }
+async function copy(row, button) {
+  const value = command(row);
+  try {
+    await navigator.clipboard.writeText(value);
+    button.textContent = "Đã sao chép";
+    $("feedback").textContent = "Đã sao chép " + row.id;
+  } catch {
+    $("manual-copy").value = value;
+    $("fallback").showModal();
+    $("manual-copy").select();
+  }
+}
+function item(row, task) {
+  const line = node("li");
+  const details = node("div");
+  details.append(node("h3", task?.title ?? row.id));
+  details.append(node("p", data.groups[row.group] + " · " + data.sources[row.source], "meta"));
+  details.append(node("p", task?.note ?? row.description));
+  details.append(node("code", command(row)));
+  const button = node("button", "Sao chép tên");
+  button.type = "button";
+  button.setAttribute("aria-label", "Sao chép " + (task?.title ?? row.id));
+  button.addEventListener("click", () => copy(row, button));
+  line.append(details, button);
+  return line;
+}
+function render() {
+  const query = normalize($("search").value.trim()).split(/\s+/).filter(Boolean);
+  const group = $("group").value;
+  const source = $("source").value;
+  const matches = searchable.filter(([row, text]) =>
+    (!group || row.group === group) && (!source || row.source === source) && query.every(word => text.includes(word))
+  );
+  $("matches").textContent = matches.length
+    ? "Hiển thị " + Math.min(limit, matches.length).toLocaleString("vi") + " / " + matches.length.toLocaleString("vi") + " skill."
+    : "Không tìm thấy skill. Thử đổi từ khóa hoặc bỏ bộ lọc.";
+  $("results").replaceChildren(...matches.slice(0, limit).map(([row]) => item(row)));
+  $("more").hidden = matches.length <= limit;
+}
+for (const [control, options] of [["group", data.groups], ["source", data.sources]]) {
+  for (const [value, name] of Object.entries(options)) {
+    const option = node("option", name);
+    option.value = value;
+    $(control).append(option);
+  }
+}
+$("tasks").replaceChildren(...data.tasks.map(task => item(byId.get(task.id), task)));
+for (const [control, event] of [["search", "input"], ["group", "change"], ["source", "change"]]) {
+  $(control).addEventListener(event, () => { limit = 24; render(); });
+}
+$("more").addEventListener("click", () => {
+  const before = $("results").children.length;
+  limit += 24;
+  render();
+  $("results").children[before]?.querySelector("button")?.focus();
+});
+render();
+</script>
+</body>
+</html>

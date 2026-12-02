@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0-full.7
+
+- Parse original skill descriptions as YAML during packaging. Keep normalized text, identity and content integrity auditable per specialist.
+- Use the unrestricted stage fallback directly for a query without domain terms.
+- Repair the portable archive's documentation dependency. Add a release-wide audit and correct the Full installation example.
+
+## 1.1.0-full.6
+
+- Add 101 conditional specialists. Match task stage, domain terms and applicable operation scope. Keep scope information local to each lookup.
+- Rank an exact specialist name ahead of overlapping candidates at the same stage, including Kotlin patterns.
+- Verify domain and permission omissions on the installed artifact with `tests/check_conditional_routes.py`.
+
+## 1.1.0-full.5
+
+- Record dispositions for all 574 previously manual specialists. Admit 334 through task-stage and domain-term matching.
+- Add single-call selection and loading, with compact methods for four common tasks and checksum-verified access to full instructions.
+
+## 1.1.0-full.4 (local candidate)
+
+- Add a naturally discoverable Engineering & Research entry and a stage-specific offline shortlist. Technology-specific methods require matching task terms.
+- Preserve direct specialist names, upstream bytes and per-skill integrity checks. Add source, installed-artifact and natural-language acceptance tests.
+
+## 1.1.0
+
+- Add optional specialist workflows for API evolution, frontend accessibility, browser checks, defensive review, performance, delivery operations and decision records.
+- Add systematic literature screening with duplicate tracking and adjudication, paired evaluation with seeded uncertainty and slice summaries, and Hacker News discovery.
+- Exercise specialist routing, screening and evaluation from an independently extracted artifact in CI.
+
 ## 1.0.0
 
 - Single Codex plugin with Engineering, Research and Research-to-Engineering workflows.
