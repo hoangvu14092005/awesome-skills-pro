@@ -1,0 +1,41 @@
+import hashlib
+import os
+import stat
+import unittest
+import zipfile
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from support import ROOT
+from cer.core import CerError, dump, load
+from cer.package import build, verify_archive
+
+
+class ArchiveVerificationTests(unittest.TestCase):
+    def setUp(self):
+        workspace = TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.directory = Path(workspace.name)
+        self.result = build(output=self.directory / "release")
+        self.archive = Path(self.result["archive"])
+        self.receipt = Path(self.result["provenance"])
+        self.extracted = self.directory / "verified"
+
+    def edit_receipt(self, update):
+        receipt = load(self.receipt)
+        update(receipt)
+        self.receipt.write_text(dump(receipt), encoding="utf-8")
+
+    def test_failed_receipt_verification_allows_retry(self):
+        original = self.receipt.read_bytes()
+        self.extracted.mkdir()
+        self.edit_receipt(lambda receipt: receipt.update(license="Unknown"))
+        with self.assertRaisesRegex(CerError, "provenance receipt"):
+            verify_archive(self.archive, self.extracted)
+
+        self.assertEqual(list(self.extracted.iterdir()), [])
+        self.receipt.write_bytes(original)
+        report = verify_archive(self.archive, self.extracted)
+
+        self.assertEqual(report["sha256"], self.result["sha256"])
+        self.assertTrue((self.extracted / "plugin.json").is_file())

@@ -209,7 +209,24 @@ def verify_archive(archive, root):
     checksum = digest(archive.read_bytes())
     fail_if(expected_checksum != [checksum, archive.name], "archive checksum mismatch")
     fail_if(is_link(root) or (root.exists() and any(root.iterdir())), "extract only to an empty directory")
-    root.mkdir(parents=True, exist_ok=True)
+    root.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root.parent, prefix=".cer-verify-") as temporary:
+        staged = Path(temporary) / "plugin"
+        staged.mkdir()
+        version, count = verify_contents(archive, staged, checksum)
+        existed = root.exists()
+        if existed:
+            root.rmdir()
+        try:
+            staged.rename(root)
+        except OSError:
+            if existed:
+                root.mkdir(exist_ok=True)
+            raise
+    return {"version": version, "sha256": checksum, "files": count, "root": str(root)}
+
+
+def verify_contents(archive, root, checksum):
     with zipfile.ZipFile(archive) as zf:
         entries = zf.infolist()
         fail_if(len(entries) > 300 or sum(e.file_size for e in entries) > 20 * 1024 * 1024,
@@ -236,7 +253,7 @@ def verify_archive(archive, root):
         fail_if(receipt["files"][name] != {
             "sha256": digest((root / name).read_bytes()), "classification": "original implementation"
         }, f"provenance file hash mismatch: {name}")
-    return {"version": version, "sha256": checksum, "files": len(allowlist), "root": str(root)}
+    return version, len(allowlist)
 
 
 def remote_head(url):
