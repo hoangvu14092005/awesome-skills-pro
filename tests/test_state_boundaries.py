@@ -81,3 +81,18 @@ class StateBoundaryTests(unittest.TestCase):
         plan = self.update("--next-action", "Review the notes")
         self.assertEqual(plan["next_action"], "Review the notes")
         self.assertEqual(self.plan_path.read_text(encoding="utf-8").split("\n---\n", 1)[1], body)
+
+    def test_context_exposes_recent_evidence_and_document_links(self):
+        self.h.init()
+        records = [self.evidence(f"E{index}") for index in range(7)]
+        options = []
+        for record in records:
+            path = put(self.h.base / f"{record['id']}.json", record)
+            options.extend(("--evidence", path))
+        self.update(*options)
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["recent_evidence"], records[-5:])
+        self.assertEqual(self.show()["evidence"], records)
+        self.assertEqual(len(context["task_documents"]), 3)
+        for name in context["task_documents"]:
+            self.assertTrue((self.h.root / name).is_file(), name)
