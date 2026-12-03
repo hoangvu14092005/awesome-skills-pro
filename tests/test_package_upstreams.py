@@ -107,3 +107,26 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
         self.assertEqual(report["default_branch"], "next")
         self.assertFalse(report["applied"])
         self.assertEqual(self.lock_path.read_bytes(), original)
+
+    def test_license_sync_requires_nonblank_review_note(self):
+        original = self.lock_path.read_bytes()
+        entry = self.lock["sources"][1]
+        revised = "f" * 40
+        blobs = [dict(row, sha256="f" * 64) if row["path"] == "LICENSE" else row
+                 for row in entry["files"]]
+        with mock.patch("cer.package.remote_head", return_value=("next", revised)), \
+                mock.patch("cer.package.fetched_blobs", return_value=blobs):
+            for note in (None, "  "):
+                with self.subTest(note=note):
+                    with self.assertRaisesRegex(CerError, "supply --license-note"):
+                        sync(self.root, entry["repository"], revised, license_note=note, apply=True)
+                    self.assertEqual(self.lock_path.read_bytes(), original)
+            report = sync(self.root, entry["repository"], revised,
+                          license_note="Reviewed license text for this revision", apply=True)
+
+        updated = load(self.lock_path)["sources"][1]
+        self.assertTrue(report["applied"])
+        self.assertEqual(updated["revision"], revised)
+        self.assertEqual(updated["default_branch"], "next")
+        self.assertEqual(updated["files"], blobs)
+        self.assertEqual(updated["license"], "Reviewed license text for this revision")

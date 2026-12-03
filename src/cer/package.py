@@ -304,7 +304,8 @@ def sync(root, repository, expected, license_note=None, apply=False):
     fail_if(expected != revision, f"review the new default revision before syncing: {revision}")
     blobs = fetched_blobs(entry, revision)
     changed = [after["path"] for before, after in zip(entry["files"], blobs) if before != after]
-    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed) and not license_note,
+    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed)
+            and (not isinstance(license_note, str) or not license_note.strip()),
             "review the changed license and supply --license-note")
     result = {"repository": repository, "previous": entry["revision"], "revision": revision,
               "default_branch": branch, "changed_audited_paths": changed, "applied": apply}
