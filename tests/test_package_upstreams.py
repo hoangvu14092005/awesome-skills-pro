@@ -1,0 +1,32 @@
+import hashlib
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import mock
+
+from support import ROOT, run
+from cer.core import CerError, dump, load
+from cer.package import check_upstreams, fetched_blobs, sync
+
+
+class UpstreamPackageVerificationTests(unittest.TestCase):
+    def setUp(self):
+        workspace = TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name)
+        self.lock = load(ROOT / "upstream.lock.json")
+        self.lock_path = self.root / "upstream.lock.json"
+        self.write_lock()
+
+    def write_lock(self):
+        self.lock_path.write_text(dump(self.lock), encoding="utf-8")
+
+    def test_offline_lock_check_reads_only_metadata(self):
+        with mock.patch("cer.package.git_bytes", side_effect=AssertionError("Unexpected Git command")):
+            report = check_upstreams(self.root)
+
+        self.assertEqual(report, {
+            "sources": len(self.lock["sources"]),
+            "blobs": sum(len(entry["files"]) for entry in self.lock["sources"]),
+            "verification": "lock metadata only",
+        })
