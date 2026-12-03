@@ -96,7 +96,10 @@ def build(workspace, task_id, output, source_roots=("src",)):
             encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
             tree = ast.parse(raw.decode(encoding), filename=path)
         except (SyntaxError, UnicodeError, LookupError) as exc:
-            diagnostics.append({"path": path, "reason": f"parse error: {type(exc).__name__}"})
+            diagnostic = {"path": path, "reason": f"parse error: {type(exc).__name__}"}
+            if isinstance(exc, SyntaxError) and exc.lineno is not None:
+                diagnostic["line"] = exc.lineno
+            diagnostics.append(diagnostic)
             nodes[path] = []
             continue
         nodes[path] = [{"name": node.name, "kind": type(node).__name__, "line": node.lineno}

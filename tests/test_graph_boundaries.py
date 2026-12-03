@@ -248,3 +248,12 @@ class GraphBoundaryTests(unittest.TestCase):
                 self.assertIn("incompatible graph or different task workspace", error)
                 self.assertIn("rebuild it in the selected task workspace", error)
                 self.assertNotIn("Traceback", error)
+
+    def test_syntax_diagnostic_includes_line_and_other_files_stay_queryable(self):
+        self.source("broken.py", "VALUE = 1\ndef malformed(\n")
+        self.source("working.py", "def known(): pass\n")
+        result = self.build()
+        self.assertEqual(result["diagnostics"], [
+            {"path": "broken.py", "reason": "parse error: SyntaxError", "line": 2},
+        ])
+        self.assertEqual(self.query("known")["target"], "working.py")
