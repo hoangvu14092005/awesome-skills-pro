@@ -81,3 +81,14 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
         self.assertEqual(fetched_blobs(entry, revision, checkout=self.root), [
             {"path": "README.md", "sha256": hashlib.sha256(expected).hexdigest()},
         ])
+
+    def test_sync_refuses_a_revision_that_differs_from_reviewed_head(self):
+        entry = self.lock["sources"][0]
+        original = self.lock_path.read_bytes()
+        discovered = "f" * 40
+        with mock.patch("cer.package.remote_head", return_value=("main", discovered)), \
+                mock.patch("cer.package.fetched_blobs", side_effect=AssertionError("Unexpected fetch")):
+            with self.assertRaisesRegex(CerError, f"review the new default revision before syncing: {discovered}"):
+                sync(self.root, entry["repository"], entry["revision"], apply=True)
+
+        self.assertEqual(self.lock_path.read_bytes(), original)
