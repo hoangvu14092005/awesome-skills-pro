@@ -70,4 +70,7 @@ CASES = (
     ("spring-transaction-retry", "engineering", "implement",
      "ecc-springboot-patterns",
      "Use Spring Boot Springboot patterns for retry boundaries around a service transaction"),
+    ("mlflow-run-artifacts", "engineering", "implement",
+     "orchestra-mlflow",
+     "Log model artifacts and hyperparameters with MLflow for reproducible training runs"),
 )
