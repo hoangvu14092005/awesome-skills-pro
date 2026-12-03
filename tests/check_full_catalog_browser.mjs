@@ -121,6 +121,20 @@ try {
     return button.type === 'button' && button.getAttribute('aria-label').includes(card.querySelector('h3').textContent);
   })()`));
 
+  async function field(id, value) {
+    await evaluate(`(() => {
+      const control = document.getElementById(${JSON.stringify(id)});
+      control.value = ${JSON.stringify(value)};
+      control.dispatchEvent(new Event(control.tagName === "INPUT" ? "input" : "change"));
+    })()`);
+  }
+
+  await field("search", "");
+  await field("source", "");
+  await field("group", "");
+  await evaluate(`document.querySelector('#more').click()`);
+  assert(await evaluate(`document.activeElement === document.querySelectorAll('#results > li')[24].querySelector('button')`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
