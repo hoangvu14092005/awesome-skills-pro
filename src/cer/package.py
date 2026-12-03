@@ -20,6 +20,8 @@ REPO = re.compile(r"https://github.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
                     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?")
 CONTRACTS = ("task-v1", "task-v2", "claims", "research-handoff", "engineering-handoff")
+ARCHIVE_FILE_LIMIT = 300
+ARCHIVE_SIZE_LIMIT = 20 * 1024 * 1024
 REQUIRED = {"plugin.json", ".agents/plugins/marketplace.json", "capabilities.json", "README.md",
             "LICENSE", "LICENSES/README.md", "THIRD_PARTY_NOTICES.md", "upstream.lock.json",
             "package-files.json", "scripts/cer.py", "pyproject.toml", "uv.lock",
@@ -44,7 +46,8 @@ def lock_entries(root):
     entries = indexed(lock["sources"], "repository")
     for url, entry in entries.items():
         fail_if(not REPO.fullmatch(url) or not REV.fullmatch(entry["revision"])
-                or not entry["default_branch"] or not entry["license"], "invalid upstream provenance")
+                or any(not isinstance(entry[key], str) or not entry[key].strip()
+                       for key in ("default_branch", "license")), "invalid upstream provenance")
         fail_if(entry["classification"] != "reference" or entry["redistributed"] is not False,
                 "this release policy permits reference-only upstreams")
         files = indexed(entry["files"], "path")
@@ -62,7 +65,7 @@ def validate_root(root, source=False, manifest_schema=None):
         fail_if(schema.get("$id") != SCHEMA_URL, "requested schema is not Agent Plugins 1.0.0")
         validate(manifest, schema)
     version = manifest.get("version", "")
-    match = SEMVER.fullmatch(version)
+    match = SEMVER.fullmatch(version) if isinstance(version, str) else None
     fail_if(manifest.get("$schema") != SCHEMA_URL or manifest.get("name") != IDENTITY or not match,
             "invalid portable manifest identity, schema or SemVer")
     fail_if(match[4] and any(s.isdigit() and len(s) > 1 and s.startswith("0") for s in match[4].split(".")),
@@ -173,14 +176,19 @@ def validate_root(root, source=False, manifest_schema=None):
 
 def build(root=ROOT, output=None, source=True):
     version, names, lock = validate_root(root, source=source)
+    fail_if(len(names) > ARCHIVE_FILE_LIMIT, "archive exceeds validation bounds")
+    files = {}
+    size = 0
+    for name in names:
+        path = contained(root, name)
+        data = path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
+        size += len(data)
+        fail_if(size > ARCHIVE_SIZE_LIMIT, "archive exceeds validation bounds")
+        files[name] = data
     out = (output or root / "dist").resolve()
     out.mkdir(parents=True, exist_ok=True)
     stem = f"{IDENTITY}-{version}"
     archive = out / f"{stem}.zip"
-    files = {}
-    for name in names:
-        path = contained(root, name)
-        files[name] = path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
     with tempfile.NamedTemporaryFile(dir=out, prefix=".cer-build-", delete=False) as stream:
         staging = Path(stream.name)
     try:
@@ -208,11 +216,38 @@ def verify_archive(archive, root):
     expected_checksum = archive.with_suffix(".zip.sha256").read_text(encoding="utf-8").split()
     checksum = digest(archive.read_bytes())
     fail_if(expected_checksum != [checksum, archive.name], "archive checksum mismatch")
-    fail_if(is_link(root) or (root.exists() and any(root.iterdir())), "extract only to an empty directory")
-    root.mkdir(parents=True, exist_ok=True)
+    existed = root.exists()
+    fail_if(is_link(root) or (existed and any(root.iterdir())), "extract only to an empty directory")
+    root.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root if existed else root.parent, prefix=".cer-verify-") as temporary:
+        working = Path(temporary)
+        staged = working / "plugin"
+        staged.mkdir()
+        version, count = verify_contents(archive, staged, checksum)
+        if existed:
+            fail_if(any(path.name != working.name for path in root.iterdir()), "extract only to an empty directory")
+            move_verified_files(staged, root)
+        else:
+            fail_if(root.exists() or is_link(root), "extract only to an empty directory")
+            staged.rename(root)
+    return {"version": version, "sha256": checksum, "files": count, "root": str(root)}
+
+
+def move_verified_files(staged, root):
+    published = []
+    try:
+        for member in list(staged.iterdir()):
+            published.append(member.rename(root / member.name))
+    except OSError:
+        for member in reversed(published):
+            member.rename(staged / member.name)
+        raise
+
+
+def verify_contents(archive, root, checksum):
     with zipfile.ZipFile(archive) as zf:
         entries = zf.infolist()
-        fail_if(len(entries) > 300 or sum(e.file_size for e in entries) > 20 * 1024 * 1024,
+        fail_if(len(entries) > ARCHIVE_FILE_LIMIT or sum(e.file_size for e in entries) > ARCHIVE_SIZE_LIMIT,
                 "archive exceeds validation bounds")
         names = set()
         for entry in entries:
@@ -236,7 +271,7 @@ def verify_archive(archive, root):
         fail_if(receipt["files"][name] != {
             "sha256": digest((root / name).read_bytes()), "classification": "original implementation"
         }, f"provenance file hash mismatch: {name}")
-    return {"version": version, "sha256": checksum, "files": len(allowlist), "root": str(root)}
+    return version, len(allowlist)
 
 
 def remote_head(url):
@@ -279,12 +314,13 @@ def sync(root, repository, expected, license_note=None, apply=False):
     fail_if(expected != revision, f"review the new default revision before syncing: {revision}")
     blobs = fetched_blobs(entry, revision)
     changed = [after["path"] for before, after in zip(entry["files"], blobs) if before != after]
-    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed) and not license_note,
+    note = license_note.strip() if isinstance(license_note, str) else ""
+    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed) and not note,
             "review the changed license and supply --license-note")
     result = {"repository": repository, "previous": entry["revision"], "revision": revision,
               "default_branch": branch, "changed_audited_paths": changed, "applied": apply}
     if apply:
         entry.update(default_branch=branch, revision=revision, files=blobs,
-                     license=license_note or entry["license"])
+                     license=note or entry["license"])
         write_atomic(root / "upstream.lock.json", dump(lock))
     return result
