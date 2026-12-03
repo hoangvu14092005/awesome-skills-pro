@@ -60,3 +60,21 @@ class ProviderDiscoveryTests(unittest.TestCase):
         self.assertEqual([lead["detail"]["is_pull_request"] for lead in report["leads"]],
                          [False, True])
         self.assertEqual({lead["role"] for lead in report["leads"]}, {"community-signal"})
+
+    def test_repeated_provider_and_duplicate_url_do_not_inflate_coverage(self):
+        shared_url = "https://doi.org/10.1234/retrieval"
+        issue = {"html_url": shared_url, "title": "First reported lead",
+                 "created_at": "2025-01-13T12:00:00Z", "comments": 1}
+        responses = {
+            "github": {"items": [issue, dict(issue, title="Repeated lead")]},
+            "crossref": {"message": {"items": [
+                {"DOI": "10.1234/retrieval", "title": ["Catalog entry"]},
+            ]}},
+        }
+        with mock.patch("cer.research.fetch",
+                        side_effect=lambda provider, params: json.dumps(responses[provider]).encode()):
+            report = self.discover(["github", "crossref", "github"])
+
+        self.assertEqual([(row["provider"], row["leads"]) for row in report["provider_coverage"]],
+                         [("github", 1), ("crossref", 0)])
+        self.assertEqual([row["title"] for row in report["leads"]], ["First reported lead"])
