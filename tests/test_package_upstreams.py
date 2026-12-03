@@ -130,3 +130,14 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
         self.assertEqual(updated["default_branch"], "next")
         self.assertEqual(updated["files"], blobs)
         self.assertEqual(updated["license"], "Reviewed license text for this revision")
+
+    def test_sync_preserves_license_with_blank_optional_note(self):
+        entry = self.lock["sources"][0]
+        revised = "f" * 40
+        with mock.patch("cer.package.remote_head", return_value=("next", revised)), \
+                mock.patch("cer.package.fetched_blobs", return_value=entry["files"]):
+            sync(self.root, entry["repository"], revised, license_note="  ", apply=True)
+
+        updated = load(self.lock_path)["sources"][0]
+        self.assertEqual(updated["revision"], revised)
+        self.assertEqual(updated["license"], entry["license"])

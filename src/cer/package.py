@@ -304,13 +304,13 @@ def sync(root, repository, expected, license_note=None, apply=False):
     fail_if(expected != revision, f"review the new default revision before syncing: {revision}")
     blobs = fetched_blobs(entry, revision)
     changed = [after["path"] for before, after in zip(entry["files"], blobs) if before != after]
-    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed)
-            and (not isinstance(license_note, str) or not license_note.strip()),
+    note = license_note.strip() if isinstance(license_note, str) else ""
+    fail_if(apply and any("license" in name.lower().split("/")[-1] for name in changed) and not note,
             "review the changed license and supply --license-note")
     result = {"repository": repository, "previous": entry["revision"], "revision": revision,
               "default_branch": branch, "changed_audited_paths": changed, "applied": apply}
     if apply:
         entry.update(default_branch=branch, revision=revision, files=blobs,
-                     license=license_note or entry["license"])
+                     license=note or entry["license"])
         write_atomic(root / "upstream.lock.json", dump(lock))
     return result
