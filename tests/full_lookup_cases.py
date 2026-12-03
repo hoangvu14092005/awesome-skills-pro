@@ -97,4 +97,7 @@ CASES = (
     ("vega-chart-accessibility", "engineering", "review",
      "openai-build-web-data-visualization-accessibility-and-7115beb44",
      "Review build web data visualization for accessibility and color contrast in a chart"),
+    ("frontend-network-mocks", "engineering", "diagnose",
+     "openai-build-web-apps-frontend-testing-debugging",
+     "Debug frontend testing and flaky browser assertions with deterministic network mocks"),
 )
