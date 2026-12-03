@@ -1,10 +1,10 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
-from subprocess import CompletedProcess
+from subprocess import CompletedProcess, TimeoutExpired
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from support import ROOT, run
 from cer.cli import main
@@ -54,3 +54,13 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
             result = run(sys.executable, "-B", "-X", "utf8", "-c", runner)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), [0, "\ufffd"])
+
+    def test_auth_probe_requires_the_full_flag(self):
+        with patch("cer.runtime.shutil.which", return_value="codex fixture"), patch(
+            "cer.runtime.run_status", return_value=(0, "codex-cli 0.6.0")
+        ) as probe:
+            result = invoke("doctor", "--check")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("--check", result.stderr)
+        probe.assert_not_called()
