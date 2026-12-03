@@ -48,3 +48,12 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertIn("task already exists", error)
         self.assertEqual(self.plan_path.read_bytes(), original)
         self.assertEqual(self.show(), previous)
+
+    def test_resume_rejects_a_checkpoint_copied_to_another_workspace(self):
+        self.h.init()
+        copy = self.h.base / "copied-workspace"
+        shutil.copytree(self.h.root, copy)
+        error = self.h.cli("state", "resume", "--workspace", copy, "--task", self.h.task,
+                           "--session", self.h.session, ok=False)
+        self.assertIn("bound to another workspace or task ID", error)
+        self.assertEqual(self.h.cli("state", "resume", *self.h.selector)["task_id"], self.h.task)
