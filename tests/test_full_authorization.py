@@ -264,3 +264,17 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines()[0], f"Specialist: {IMPLEMENT_FALLBACK}")
         self.assertNotIn("Restricted method body.", result.stdout)
+
+    def test_successful_lookup_does_not_persist_permission_for_a_later_explicit_read(self):
+        method = self.method("service-atlas-report", domain=["atlas", "report"],
+                             requires=["private-read"])
+        self.configure(method)
+        selected = self.run_selector("find", "engineering", "implement", "atlas report",
+                                     "--allow", "private-read", "--apply")
+        self.assertEqual(selected.returncode, 0, selected.stderr)
+        self.assertIn("Specialist: service-atlas-report", selected.stdout)
+
+        denied = self.run_selector("read", method["id"])
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertIn("authorization", denied.stderr)
+        self.assertEqual(denied.stdout, "")
