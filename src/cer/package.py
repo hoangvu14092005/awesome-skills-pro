@@ -20,6 +20,8 @@ REPO = re.compile(r"https://github.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
                     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?")
 CONTRACTS = ("task-v1", "task-v2", "claims", "research-handoff", "engineering-handoff")
+ARCHIVE_FILE_LIMIT = 300
+ARCHIVE_SIZE_LIMIT = 20 * 1024 * 1024
 REQUIRED = {"plugin.json", ".agents/plugins/marketplace.json", "capabilities.json", "README.md",
             "LICENSE", "LICENSES/README.md", "THIRD_PARTY_NOTICES.md", "upstream.lock.json",
             "package-files.json", "scripts/cer.py", "pyproject.toml", "uv.lock",
@@ -173,14 +175,19 @@ def validate_root(root, source=False, manifest_schema=None):
 
 def build(root=ROOT, output=None, source=True):
     version, names, lock = validate_root(root, source=source)
+    fail_if(len(names) > ARCHIVE_FILE_LIMIT, "archive exceeds validation bounds")
+    files = {}
+    size = 0
+    for name in names:
+        path = contained(root, name)
+        data = path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
+        size += len(data)
+        fail_if(size > ARCHIVE_SIZE_LIMIT, "archive exceeds validation bounds")
+        files[name] = data
     out = (output or root / "dist").resolve()
     out.mkdir(parents=True, exist_ok=True)
     stem = f"{IDENTITY}-{version}"
     archive = out / f"{stem}.zip"
-    files = {}
-    for name in names:
-        path = contained(root, name)
-        files[name] = path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
     with tempfile.NamedTemporaryFile(dir=out, prefix=".cer-build-", delete=False) as stream:
         staging = Path(stream.name)
     try:
@@ -229,7 +236,7 @@ def verify_archive(archive, root):
 def verify_contents(archive, root, checksum):
     with zipfile.ZipFile(archive) as zf:
         entries = zf.infolist()
-        fail_if(len(entries) > 300 or sum(e.file_size for e in entries) > 20 * 1024 * 1024,
+        fail_if(len(entries) > ARCHIVE_FILE_LIMIT or sum(e.file_size for e in entries) > ARCHIVE_SIZE_LIMIT,
                 "archive exceeds validation bounds")
         names = set()
         for entry in entries:

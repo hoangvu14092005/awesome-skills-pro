@@ -114,3 +114,18 @@ class ArchiveVerificationTests(unittest.TestCase):
         with zipfile.ZipFile(rebuilt["archive"]) as archive:
             self.assertNotIn(".env.test", archive.namelist())
             self.assertNotIn("local-notes.md", archive.namelist())
+
+    def test_builder_rejects_file_count_that_verifier_cannot_accept(self):
+        verify_archive(self.archive, self.extracted)
+        allowlist = self.extracted / "package-files.json"
+        names = load(allowlist)["files"]
+        for number in range(301 - len(names)):
+            name = f"sample-{number:03}.txt"
+            (self.extracted / name).write_text("Example", encoding="utf-8")
+            names.append(name)
+        allowlist.write_text(dump({"files": names}), encoding="utf-8")
+        output = self.directory / "oversize"
+
+        with self.assertRaisesRegex(CerError, "archive exceeds validation bounds"):
+            build(root=self.extracted, output=output, source=False)
+        self.assertFalse(list(output.glob("*.zip*")))
