@@ -67,3 +67,11 @@ class ContractBoundaryTests(unittest.TestCase):
         self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record]}, advance=False)
         error = self.register("research_handoff", self.research_handoff(record))
         self.assertIn("design decision needs primary evidence", error)
+
+    def test_engineering_handoff_rejects_a_modified_test_receipt(self):
+        handoff = self.engineering_handoff()
+        handoff["tests"][0]["detail"] = "Unrecorded assertion about what was tested"
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("test receipt does not match recorded execution evidence", error)
+        plan = self.h.cli("state", "resume", *self.h.selector)
+        self.assertEqual([output["kind"] for output in plan["outputs"]], ["diff"])
