@@ -179,3 +179,18 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(result.stdout.splitlines(),
                          ["Specialist: service-atlas-report", f"Resources: {folder}", "",
                           "Báo cáo thử nghiệm.", ""])
+
+    def test_explicit_read_requires_both_private_read_and_billing_scope(self):
+        method = self.method("service-atlas-billing", requires=["private-read", "billing-operation"])
+        self.configure(method)
+        for partial in ("private-read", "billing-operation"):
+            with self.subTest(partial=partial):
+                denied = self.run_selector("read", method["id"], "--allow", partial)
+                self.assertEqual(denied.returncode, 2, denied.stderr)
+                self.assertIn("authorization", denied.stderr)
+                self.assertEqual(denied.stdout, "")
+
+        allowed = self.run_selector("read", method["id"], "--allow", "private-read",
+                                    "--allow", "billing-operation")
+        self.assertEqual(allowed.returncode, 0, allowed.stderr)
+        self.assertIn("Synthetic method body.", allowed.stdout)
