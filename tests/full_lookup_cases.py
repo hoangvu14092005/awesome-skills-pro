@@ -37,4 +37,7 @@ CASES = (
     ("ports-and-adapters", "engineering", "design",
      "ecc-hexagonal-architecture",
      "Model a hexagonal architecture with storage ports and adapters so unit tests can run without a database"),
+    ("fastapi-request-validation", "engineering", "implement",
+     "ecc-fastapi-patterns",
+     "Add FastAPI patterns for request validation and dependency injection in a new endpoint"),
 )
