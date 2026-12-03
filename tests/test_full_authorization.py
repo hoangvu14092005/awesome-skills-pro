@@ -220,3 +220,15 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 2, denied.stderr)
         self.assertIn("checksum", denied.stderr)
         self.assertEqual(denied.stdout, "")
+
+    def test_authorized_shortlist_uses_metadata_without_loading_upstream_file(self):
+        method = self.method("service-atlas-lookup", domain=["atlas", "lookup"],
+                             requires=["public-query"])
+        self.configure(method)
+        (self.package / method["upstream"]).unlink()
+
+        found = self.run_selector("find", "engineering", "implement", "atlas lookup",
+                                  "--allow", "public-query")
+        self.assertEqual(found.returncode, 0, found.stderr)
+        self.assertEqual(json.loads(found.stdout)[0],
+                         {"id": "service-atlas-lookup", "purpose": "Synthetic method for selector tests."})
