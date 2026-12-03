@@ -22,4 +22,7 @@ CASES = (
     ("disabled-cache-regression", "engineering", "diagnose",
      "addy-performance-optimization",
      "Reproduce a performance optimization regression with a disabled cache and compare p95 latency"),
+    ("checkout-telemetry", "engineering", "review",
+     "addy-observability-and-instrumentation",
+     "Review checkout observability and instrumentation for useful traces without customer payloads"),
 )
