@@ -57,3 +57,9 @@ class FullCatalogTests(TestCase):
         sources[0]["skills"] = [row for row in sources[0]["skills"] if row["name"] != "matt-domain-modeling"]
         with self.assertRaisesRegex(ValueError, "recommended skills absent.*matt-domain-modeling"):
             catalog.render("test-plugin", "1.2.3", sources)
+
+    def test_catalog_rejects_ids_duplicated_across_sources(self):
+        sources = self.sources()
+        sources[1]["skills"].append(sources[0]["skills"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate skills in catalog"):
+            catalog.render("test-plugin", "1.2.3", sources)
