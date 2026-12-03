@@ -85,4 +85,7 @@ CASES = (
     ("bigcode-reference-tests", "research", "evaluate",
      "orchestra-bigcode-evaluation-harness",
      "Use BigCode evaluation harness to measure pass rates with fixed generation settings"),
+    ("academic-confidence-plot", "research", "evaluate",
+     "orchestra-academic-plotting",
+     "Use academic plotting for a publication figure with bootstrap confidence intervals"),
 )
