@@ -49,3 +49,11 @@ class ArchiveVerificationTests(unittest.TestCase):
 
         self.assertEqual(list(self.extracted.iterdir()), [original])
         self.assertEqual(original.read_bytes(), b"maintainer notes")
+
+    def test_checksum_requires_the_matching_archive_filename(self):
+        checksum = self.archive.with_suffix(".zip.sha256")
+        checksum.write_text(f"{self.result['sha256']}  another-release.zip\n", encoding="utf-8")
+
+        with self.assertRaisesRegex(CerError, "checksum mismatch"):
+            verify_archive(self.archive, self.extracted)
+        self.assertFalse(self.extracted.exists())
