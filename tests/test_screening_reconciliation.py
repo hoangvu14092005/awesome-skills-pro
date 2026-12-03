@@ -46,3 +46,11 @@ class ScreeningReconciliationTests(unittest.TestCase):
 
         self.assertEqual(report["duplicates"], {"pdf": "abstract"})
         self.assertEqual(report["counts"]["screened_unique"], 2)
+
+    def test_duplicate_study_review_names_the_canonical_record(self):
+        corpus = [
+            study("primary", "https://doi.org/10.1234/a"),
+            study("mirror", "https://mirror.example/paper", doi="10.1234/A"),
+        ]
+        with self.assertRaisesRegex(CerError, "canonical study primary"):
+            screen(corpus, [review("mirror", "r1")], reviews=1)
