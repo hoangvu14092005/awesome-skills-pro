@@ -44,3 +44,10 @@ class FullCatalogTests(TestCase):
 
     def test_generic_openai_skill_is_categorized_as_tools(self):
         self.assertEqual(catalog.group_for("openai", "openai-project-setup"), "tools")
+
+    def test_research_category_uses_complete_skill_name_tokens(self):
+        for name, group in (("ecc-deep-research", "research"),
+                            ("ecc-literature-review", "research"),
+                            ("ecc-researchable-index", "engineering")):
+            with self.subTest(name=name):
+                self.assertEqual(catalog.group_for("ecc", name), group)
