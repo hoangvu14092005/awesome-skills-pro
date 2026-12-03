@@ -106,3 +106,13 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], query), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], query, allowed=["external-write"]),
                          ["service-atlas-publish", IMPLEMENT_FALLBACK])
+
+    def test_denied_matches_do_not_crowd_out_permitted_alternatives(self):
+        methods = [
+            route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"]),
+            route("service-atlas-share-file", domain=["atlas", "share"], requires=["external-share"]),
+            route("guide-atlas-review"),
+            route("guide-atlas-draft"),
+        ]
+        self.assertEqual(self.find_ids(methods, "atlas share"),
+                         ["guide-atlas-draft", "guide-atlas-review", IMPLEMENT_FALLBACK])
