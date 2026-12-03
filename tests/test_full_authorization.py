@@ -202,3 +202,11 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 2, denied.stderr)
         self.assertIn("ineligible", denied.stderr)
         self.assertEqual(denied.stdout, "")
+
+    def test_explicit_read_does_not_resolve_a_partial_id(self):
+        method = self.method("service-atlas-lookup", requires=["public-query"])
+        self.configure(method)
+        denied = self.run_selector("read", "atlas-lookup", "--allow", "public-query")
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertIn("unknown", denied.stderr)
+        self.assertEqual(denied.stdout, "")
