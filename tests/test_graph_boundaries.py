@@ -217,3 +217,12 @@ class GraphBoundaryTests(unittest.TestCase):
         result = self.query("start", depth=0)
         self.assertEqual(result["matches"], [])
         self.assertEqual(result["symbols"][0]["name"], "start")
+
+    def test_foreign_index_is_rejected_even_for_an_identical_tree(self):
+        self.source("runner.py", "def run(): pass\n")
+        self.build()
+        other_workspace = self.h.base / "copy"
+        shutil.copytree(self.h.root, other_workspace)
+        error = self.h.cli("graph", "query", "--workspace", other_workspace, "--task", self.h.task,
+                           "--index", self.index, "--target", "runner.py", ok=False)
+        self.assertIn("incompatible graph or different task workspace", error)
