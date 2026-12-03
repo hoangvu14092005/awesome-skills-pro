@@ -37,13 +37,19 @@ def find(rows, mode, intent, query, allowed=()):
         raise ValueError(f"{intent} is unavailable for {mode}")
     default = DEFAULT[intent]
     tokens = terms(query)
+
+    def restricted(row):
+        return row.get("requires") or row.get("domain")
+
     if not tokens:
         fallback = next((row for row in rows if row["id"] == default and intent in row["intents"]
-                         and not row.get("requires") and not row.get("domain")), None)
+                         and not restricted(row)), None)
         if fallback is None:
             raise ValueError(f"missing unrestricted fallback for {intent}")
         return [{"id": default, "purpose": fallback["description"][:240]}]
     def in_scope(row):
+        if row["id"] == default and restricted(row):
+            return False
         if not set(row.get("domain", ())) <= tokens or not set(row.get("requires", ())) <= set(allowed):
             return False
         guard = row.get("technology", {}).get(intent)
