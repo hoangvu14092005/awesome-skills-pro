@@ -149,3 +149,14 @@ class ProviderDiscoveryTests(unittest.TestCase):
         self.assertEqual([row["published_on"] for row in report["leads"]],
                          ["2025-01-01", "2025-01-31"])
         self.assertEqual(report["provider_coverage"][0]["leads"], 2)
+
+    def test_network_failure_is_distinct_from_empty_search(self):
+        with mock.patch("cer.research.fetch", side_effect=[
+            URLError("network unavailable"), b'{"message":{"items":[]}}',
+        ]):
+            report = self.discover(["github", "crossref"])
+
+        self.assertEqual(report["leads"], [])
+        self.assertEqual([row["status"] for row in report["provider_coverage"]], ["blocked", "pass"])
+        self.assertNotIn("leads", report["provider_coverage"][0])
+        self.assertEqual(report["provider_coverage"][1]["leads"], 0)
