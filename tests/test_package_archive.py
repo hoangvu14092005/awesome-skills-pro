@@ -79,3 +79,14 @@ class ArchiveVerificationTests(unittest.TestCase):
         self.edit_receipt(add_record)
         with self.assertRaisesRegex(CerError, "provenance receipt"):
             verify_archive(self.archive, self.extracted)
+
+    def test_receipt_inventory_and_file_classification(self):
+        receipt = load(self.receipt)
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertEqual(set(receipt["files"]), set(archive.namelist()))
+            for name in ("README.md", "docs/images/engineering-research-hero.png"):
+                self.assertEqual(receipt["files"][name], {
+                    "sha256": hashlib.sha256(archive.read(name)).hexdigest(),
+                    "classification": "original implementation",
+                })
+        self.assertEqual(receipt["third_party_files"], [])
