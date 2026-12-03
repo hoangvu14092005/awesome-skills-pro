@@ -1,0 +1,49 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from support import Harness, put
+from test_state import claim
+
+
+class ContractBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.h = Harness(Path(temporary.name))
+
+    def check_claims(self, claims):
+        path = put(self.h.base / "claims.json", {"schema_version": 1, "claims": claims})
+        return self.h.cli("contract", "claims", path, ok=False)
+
+    def research_handoff(self, record):
+        return {
+            "schema_version": 1, "task_id": self.h.task,
+            "question": "Does the documented format cover this input?",
+            "conclusion": "Check supported input before expanding the format.",
+            "claims": [record], "decision": "Retain the supported format",
+            "decision_claim_ids": [record["id"]], "alternatives": ["Accept more input"],
+            "implementation_impact": ["Parser scope"], "acceptance_criteria": self.h.criteria,
+        }
+
+    def engineering_handoff(self, status="pass"):
+        self.h.init()
+        diff = put(self.h.root / "change.patch", "Proposed parser change").name
+        receipt = {"id": "executed-test", "kind": "command", "status": status,
+                   "detail": "Observed parser check result", "locator": "progress.md"}
+        self.h.attach_receipt("diff", diff, receipt, advance=False)
+        return {
+            "schema_version": 1, "task_id": self.h.task,
+            "changes": [{"requirement_id": "R1", "artifact": diff, "description": "Update parser",
+                         "test_evidence_ids": [receipt["id"]]}],
+            "tests": [receipt], "baseline_failures": [], "unverified": [], "remaining_risks": [],
+        }
+
+    def register(self, kind, handoff, *, ok=False):
+        location = put(self.h.root / "handoff.json", handoff)
+        return self.h.cli("state", "update", *self.h.selector, "--generation", self.h.generation,
+                          "--output", kind, location.name, ok=ok)
+
+    def test_duplicate_claim_ids_are_rejected_by_standalone_validation(self):
+        error = self.check_claims([claim(), claim(statement="A conflicting claim using the same ID.")])
+        self.assertIn("duplicate id: C1", error)
