@@ -30,3 +30,10 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
             "blobs": sum(len(entry["files"]) for entry in self.lock["sources"]),
             "verification": "lock metadata only",
         })
+
+    def test_duplicate_repository_is_rejected(self):
+        self.lock["sources"][1]["repository"] = self.lock["sources"][0]["repository"]
+        self.write_lock()
+
+        with self.assertRaisesRegex(CerError, "duplicate repository"):
+            check_upstreams(self.root)
