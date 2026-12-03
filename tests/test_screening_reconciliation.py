@@ -75,3 +75,14 @@ class ScreeningReconciliationTests(unittest.TestCase):
         self.assertEqual(report["exclusion_reasons"]["full-text"],
                          {"No baseline | No comparator": 1})
         self.assertEqual([row["id"] for row in report["included"]], ["included"])
+
+    def test_multiple_adjudicators_cannot_resolve_one_conflict(self):
+        corpus = [study("paper", "https://journal.example/paper")]
+        decisions = [
+            review("paper", "r1"),
+            review("paper", "r2", "exclude", reason="Outside outcome"),
+            review("paper", "r3", adjudication=True, reason="Outcome is in scope"),
+            review("paper", "r4", adjudication=True, reason="Outcome was secondary"),
+        ]
+        with self.assertRaisesRegex(CerError, "one adjudicator"):
+            screen(corpus, decisions, reviews=2)
