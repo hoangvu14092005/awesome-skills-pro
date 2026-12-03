@@ -240,12 +240,15 @@ def mutate(workspace, task_id, session, generation, opts):
         if opts.criteria is not None:
             fail_if(plan["stage"] not in ("requirements", "question", "decision"),
                     "acceptance criteria can change only while scoping or deciding")
-            indexed(opts.criteria)
             plan["acceptance_criteria"] = opts.criteria
         if opts.blockers is not None:
             plan["blockers"] = opts.blockers
         for evidence in opts.evidence:
             plan["evidence"].append(evidence)
+        if opts.criteria is not None or opts.evidence:
+            contract("task-v2", plan)
+        if opts.criteria is not None:
+            indexed(plan["acceptance_criteria"])
         indexed(plan["evidence"])
         for collection in ("inputs", "outputs"):
             for kind, name in getattr(opts, collection):
