@@ -140,3 +140,9 @@ class GraphBoundaryTests(unittest.TestCase):
         for name in ("method", "nested"):
             with self.subTest(name=name):
                 self.assertIn(f"target not found: {name}", self.query(name, ok=False))
+
+    def test_namespace_packages_without_init_have_static_edges(self):
+        self.source("src/namespace/module.py", "VALUE = 3\n")
+        self.source("runner.py", "from namespace import module\n")
+        self.build()
+        self.assertEqual(self.targets("runner.py"), ["src/namespace/module.py"])
