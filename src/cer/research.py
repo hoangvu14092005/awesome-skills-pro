@@ -106,6 +106,10 @@ def arxiv(topic, start, end, limit):
         url = row.findtext(f"{ATOM}id", "")
         if "/api/errors" in url:
             raise CerError("arXiv rejected the discovery query")
+        # The Atom API reports abstract identifiers with an HTTP scheme.
+        http_abstract = "http://arxiv.org/abs/"
+        if url.startswith(http_abstract):
+            url = "https://arxiv.org/abs/" + url[len(http_abstract):]
         rows.append(item("arxiv", url, row.findtext(f"{ATOM}title", ""),
                          row.findtext(f"{ATOM}published", "")[:10], {"type": "preprint"}))
     return rows, False
