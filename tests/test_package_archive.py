@@ -39,3 +39,13 @@ class ArchiveVerificationTests(unittest.TestCase):
 
         self.assertEqual(report["sha256"], self.result["sha256"])
         self.assertTrue((self.extracted / "plugin.json").is_file())
+
+    def test_nonempty_destination_keeps_existing_file(self):
+        self.extracted.mkdir()
+        original = self.extracted / "notes.txt"
+        original.write_bytes(b"maintainer notes")
+        with self.assertRaisesRegex(CerError, "empty directory"):
+            verify_archive(self.archive, self.extracted)
+
+        self.assertEqual(list(self.extracted.iterdir()), [original])
+        self.assertEqual(original.read_bytes(), b"maintainer notes")
