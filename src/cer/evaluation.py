@@ -25,7 +25,7 @@ def results(path):
                 f"finite score required for {key}")
         fail_if(not isinstance(label, str) or not label.strip() or len(label) > 200, "invalid slice label")
         fail_if(key in by_id, f"duplicate case ID: {key}")
-        by_id[key] = (float(score), label)
+        by_id[key] = (score, label)
     return by_id, digest(raw)
 
 

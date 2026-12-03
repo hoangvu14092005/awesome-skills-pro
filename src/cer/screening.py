@@ -42,7 +42,8 @@ def source_keys(row):
     fail_if(not isinstance(title, str) or not title.strip() or len(title) > 1000, "invalid study title")
     fail_if(not isinstance(url, str) or len(url) > 2048 or any(c.isspace() for c in url), "invalid study URL")
     parts = urlsplit(url)
-    fail_if(parts.scheme not in ("https", "http") or not parts.hostname or parts.username or parts.password,
+    fail_if(parts.scheme not in ("https", "http") or not parts.hostname
+            or parts.username is not None or parts.password is not None,
             "study URL must be a public HTTP or HTTPS locator")
     key = urlunsplit((parts.scheme, parts.netloc.casefold(), parts.path or "/", parts.query, ""))
     keys = [("url", key)]
