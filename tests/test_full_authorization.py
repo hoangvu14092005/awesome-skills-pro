@@ -167,3 +167,15 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 2, denied.stderr)
         self.assertIn("authorization", denied.stderr)
         self.assertEqual(denied.stdout, "")
+
+    def test_explicit_read_returns_verified_utf8_method_when_authorized(self):
+        method = self.method("service-atlas-report", content="Báo cáo thử nghiệm.\n",
+                             requires=["private-read"])
+        self.configure(method)
+
+        result = self.run_selector("read", method["id"], "--allow", "private-read")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        folder = (self.package / method["upstream"]).parent.resolve()
+        self.assertEqual(result.stdout.splitlines(),
+                         ["Specialist: service-atlas-report", f"Resources: {folder}", "",
+                          "Báo cáo thử nghiệm.", ""])
