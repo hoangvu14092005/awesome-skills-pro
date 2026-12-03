@@ -169,3 +169,15 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
                                              "detail": "query returned zero matches"})
         self.assertEqual(checks["codex_model"]["status"], "unverified")
         network.assert_called_once_with("Python packaging", "2024-01-01", "2025-01-01", ["crossref"], 1)
+
+    def test_network_probe_failure_does_not_override_auth_status(self):
+        provider_result = {"provider_coverage": [{"status": "fail", "detail": "fixture timeout"}]}
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", side_effect=[(0, "codex-cli 0.6.0"), (0, "logged in")]
+        ), patch("cer.runtime.discover", return_value=provider_result):
+            result = invoke("doctor", "--probe-network", "--check-auth")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["network"], {"status": "resource-unavailable", "provider": "crossref",
+                                             "detail": "fixture timeout"})
+        self.assertEqual(checks["codex_model"], {"status": "ready", "model_turn": "unverified"})
