@@ -115,3 +115,14 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(len(updated["inputs"]), 1)
         self.assertNotEqual(updated["inputs"][0]["sha256"], previous["inputs"][0]["sha256"])
         self.assertEqual(self.h.cli("state", "resume", *self.h.selector), updated)
+
+    def test_refresh_revision_rejects_unreviewed_artifact_changes(self):
+        self.h.init()
+        source = put(self.h.root / "input.md", "Approved input")
+        previous = self.update("--input", "notes", source.name)
+        put(source, "Changed input")
+        error = self.update("--refresh-revision", ok=False)
+        self.assertIn("revalidate changed artifacts before checkpointing", error)
+        self.assertEqual(self.show(), previous)
+        updated = self.update("--input", "notes", source.name, "--refresh-revision")
+        self.assertEqual(self.h.cli("state", "resume", *self.h.selector), updated)
