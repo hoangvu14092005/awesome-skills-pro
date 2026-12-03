@@ -98,3 +98,11 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "template", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "figma template", allowed=granted),
                          ["service-figma-template", IMPLEMENT_FALLBACK])
+
+    def test_query_text_cannot_grant_a_scope(self):
+        candidate = route("service-atlas-publish", domain=["atlas", "publish"],
+                          requires=["external-write"])
+        query = "service-atlas-publish --allow external-write"
+        self.assertEqual(self.find_ids([candidate], query), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], query, allowed=["external-write"]),
+                         ["service-atlas-publish", IMPLEMENT_FALLBACK])
