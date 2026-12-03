@@ -162,6 +162,16 @@ try {
   assert.deepEqual(await visibleCommands(), accented);
   assert.deepEqual(accented, ["$codex-engineering-research:graphify-graphify"]);
 
+  await field("search", "");
+  await field("group", "engineering");
+  await field("source", "ars");
+  assert.deepEqual(await visibleCommands(), []);
+  assert(await evaluate(`document.querySelector('#more').hidden`));
+  await field("group", "");
+  await field("source", "");
+  assert.equal((await visibleCommands()).length, 24);
+  assert(await evaluate(`!document.querySelector('#more').hidden`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
