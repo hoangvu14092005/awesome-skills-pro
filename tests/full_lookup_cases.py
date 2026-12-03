@@ -25,4 +25,7 @@ CASES = (
     ("checkout-telemetry", "engineering", "review",
      "addy-observability-and-instrumentation",
      "Review checkout observability and instrumentation for useful traces without customer payloads"),
+    ("pagination-source-contract", "hybrid", "evidence",
+     "addy-source-driven-development",
+     "Use source-driven development for a pagination contract and cite the official specification"),
 )
