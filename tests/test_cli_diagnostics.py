@@ -106,3 +106,14 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
             result = invoke("doctor")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["codex"], {"status": "unverified", "version": None})
+
+    def test_version_timeout_keeps_doctor_reporting(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.subprocess.run", side_effect=TimeoutExpired(["stub", "--version"], 15)
+        ) as process:
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["codex"]["status"], "unverified")
+        self.assertEqual(checks["core"]["status"], "ready")
+        self.assertEqual(process.call_args.kwargs["timeout"], 15)
