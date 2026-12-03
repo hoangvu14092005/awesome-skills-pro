@@ -115,3 +115,10 @@ class GraphBoundaryTests(unittest.TestCase):
         self.assertIn("graph index is stale", self.query("entry", ok=False))
         self.build()
         self.assertEqual(self.query("entry")["target"], "after.py")
+
+    def test_non_git_workspace_subdirectory_is_rejected(self):
+        folder = self.source("nested/file.py", "def entry(): pass\n").parent
+        error = self.h.cli("graph", "build", "--workspace", folder, "--task", self.h.task,
+                           "--output", self.index, ok=False)
+        self.assertIn("graph workspace must be the Git root", error)
+        self.assertFalse((folder / self.index).exists())
