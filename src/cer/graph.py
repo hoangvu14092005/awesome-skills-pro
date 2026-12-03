@@ -21,7 +21,7 @@ MAX_TOTAL_BYTES = 64 * 1024 * 1024
 def snapshot(root):
     fail_if(not shutil.which("git"), "git is required for codebase indexing")
     git = ["git", "-C", str(root)]
-    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, encoding="utf-8",
                          timeout=10, check=False)
     fail_if(top.returncode or Path(top.stdout.strip()).resolve() != root,
             "graph workspace must be the Git root")
@@ -96,7 +96,10 @@ def build(workspace, task_id, output, source_roots=("src",)):
             encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
             tree = ast.parse(raw.decode(encoding), filename=path)
         except (SyntaxError, UnicodeError, LookupError) as exc:
-            diagnostics.append({"path": path, "reason": f"parse error: {type(exc).__name__}"})
+            diagnostic = {"path": path, "reason": f"parse error: {type(exc).__name__}"}
+            if isinstance(exc, SyntaxError) and exc.lineno is not None:
+                diagnostic["line"] = exc.lineno
+            diagnostics.append(diagnostic)
             nodes[path] = []
             continue
         nodes[path] = [{"name": node.name, "kind": type(node).__name__, "line": node.lineno}
@@ -134,8 +137,9 @@ def query(workspace, task_id, index, target, direction, depth):
     file = relative_artifact(root, task_id, index)
     fail_if(not file.is_relative_to(root / ".cer" / "tasks" / task_id), "index belongs to its task")
     data = load(file)
-    fail_if(data["schema_version"] != 1 or data["workspace_id"] != workspace_id(root)
-            or data["task_id"] != task_id, "incompatible graph or different task workspace")
+    fail_if(not isinstance(data, dict) or data.get("schema_version") != 1
+            or data.get("workspace_id") != workspace_id(root) or data.get("task_id") != task_id,
+            "incompatible graph or different task workspace; rebuild it in the selected task workspace")
     fail_if(data["fingerprint"] != fingerprint(*snapshot(root)), "graph index is stale; rebuild it")
     if target in data["nodes"]:
         start = [target]
