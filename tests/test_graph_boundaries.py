@@ -1,5 +1,7 @@
 import json
+import os
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -226,3 +228,14 @@ class GraphBoundaryTests(unittest.TestCase):
         error = self.h.cli("graph", "query", "--workspace", other_workspace, "--task", self.h.task,
                            "--index", self.index, "--target", "runner.py", ok=False)
         self.assertIn("incompatible graph or different task workspace", error)
+
+    def test_graph_workspace_can_use_non_ascii_names(self):
+        workspace = self.h.root.with_name("日本語")
+        self.h.root.rename(workspace)
+        self.h.root = workspace
+        self.source("module.py", "def start(): pass\n")
+        environment = dict(os.environ, PYTHONUTF8="0")
+        result = run(sys.executable, self.h.cer, "graph", "build", "--workspace", workspace,
+                     "--task", self.h.task, "--output", self.index, cwd=workspace, env=environment)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.query("start")["target"], "module.py")
