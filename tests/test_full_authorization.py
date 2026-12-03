@@ -90,3 +90,11 @@ class FullAuthorizationTests(unittest.TestCase):
         evidence = [route("matt-research", intent="evidence"), candidate]
         picks = selector.find(evidence, "research", "evidence", "atlas read", granted)
         self.assertEqual([choice["id"] for choice in picks], ["service-atlas-read", "matt-research"])
+
+    def test_permissions_do_not_bypass_a_technology_constraint(self):
+        candidate = route("service-figma-template", domain=["template"], requires=["external-write"],
+                          technology={"implement": "figma"})
+        granted = ["external-write"]
+        self.assertEqual(self.find_ids([candidate], "template", allowed=granted), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "figma template", allowed=granted),
+                         ["service-figma-template", IMPLEMENT_FALLBACK])
