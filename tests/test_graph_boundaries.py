@@ -46,3 +46,10 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("worker.py", "def work(): pass\n")
         self.assertEqual(self.build()["files"], 1)
         self.assertIn("target not found: generated", self.query("generated", ok=False))
+
+    def test_tracked_python_remains_visible_after_becoming_ignored(self):
+        self.source("cached.py", "def tracked(): pass\n")
+        self.git("add", "cached.py")
+        self.source(".gitignore", "*.py\n")
+        self.assertEqual(self.build()["files"], 1)
+        self.assertEqual(self.query("tracked")["target"], "cached.py")
