@@ -76,3 +76,12 @@ class FullCatalogTests(TestCase):
         _, payload = self.render(sources)
         ids = [row["id"] for row in payload["skills"]]
         self.assertEqual(ids, sorted(catalog.TASKS))
+
+    def test_catalog_preserves_description_text_and_unicode(self):
+        sources = self.sources()
+        source = sources[0]["skills"][0]
+        source["description"] = "Đo thời gian với giá trị < 2 giây."
+        html, payload = self.render(sources)
+        entry = next(row for row in payload["skills"] if row["id"] == source["name"])
+        self.assertEqual(entry["description"], source["description"])
+        self.assertIn(r"\u003c 2 giây", html)
