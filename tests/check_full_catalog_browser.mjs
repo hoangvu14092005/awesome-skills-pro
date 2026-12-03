@@ -114,6 +114,13 @@ try {
       Array.from(select.options).some(option => option.value === 'ponytail' && option.text === 'DietrichGebert/ponytail');
   })()`));
 
+  assert(await evaluate(`(() => {
+    const card = Array.from(document.querySelectorAll('#tasks > li')).find(
+      row => row.querySelector('code').textContent.endsWith(':matt-domain-modeling'));
+    const button = card.querySelector('button');
+    return button.type === 'button' && button.getAttribute('aria-label').includes(card.querySelector('h3').textContent);
+  })()`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
