@@ -71,3 +71,11 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "provenance receipt"):
             verify_archive(self.archive, self.extracted)
         self.assertFalse(self.extracted.exists())
+
+    def test_provenance_cannot_list_an_unshipped_file(self):
+        def add_record(receipt):
+            receipt["files"]["not-shipped.txt"] = receipt["files"]["README.md"]
+
+        self.edit_receipt(add_record)
+        with self.assertRaisesRegex(CerError, "provenance receipt"):
+            verify_archive(self.archive, self.extracted)
