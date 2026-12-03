@@ -155,3 +155,17 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(json.loads(result.stdout)["codex_model"],
                          {"status": "unverified", "model_turn": "unverified"})
         self.assertNotIn("fixture diagnostic only", result.stdout + result.stderr)
+
+    def test_network_probe_only_verifies_bounded_public_provider_coverage(self):
+        provider_result = {"provider_coverage": [{"status": "pass", "detail": "query returned zero matches"}],
+                           "leads": []}
+        with patch("cer.runtime.shutil.which", return_value=None), patch(
+            "cer.runtime.discover", return_value=provider_result
+        ) as network:
+            result = invoke("doctor", "--probe-network")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["network"], {"status": "verified", "provider": "crossref",
+                                             "detail": "query returned zero matches"})
+        self.assertEqual(checks["codex_model"]["status"], "unverified")
+        network.assert_called_once_with("Python packaging", "2024-01-01", "2025-01-01", ["crossref"], 1)
