@@ -65,3 +65,9 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.h.cli("state", "resume", "--workspace", self.h.root,
                            "--task", moved.name, "--session", self.h.session, ok=False)
         self.assertIn("bound to another workspace or task ID", error)
+
+    def test_resume_names_the_missing_companion_note(self):
+        self.h.init()
+        self.plan_path.with_name("progress.md").unlink()
+        error = self.h.cli("state", "resume", *self.h.selector, ok=False)
+        self.assertIn("missing task artifact progress.md", error)
