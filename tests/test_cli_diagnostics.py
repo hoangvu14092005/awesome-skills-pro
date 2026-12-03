@@ -220,3 +220,16 @@ class SetupCliTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["status"], "ready")
         launcher.assert_not_called()
         network.assert_not_called()
+
+
+class RouteCliTests(unittest.TestCase):
+    def test_route_resolves_the_package_registry_even_with_a_workspace_shadow(self):
+        with TemporaryDirectory(prefix="cer-route-") as temporary:
+            workspace = Path(temporary)
+            shadow = put(workspace / "capabilities.json", "not a registry")
+            result = run(sys.executable, "-B", CER, "route", "--mode", "ENGINEERING", cwd=workspace)
+            self.assertEqual(shadow.read_text(encoding="utf-8"), "not a registry")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        route = json.loads(result.stdout)
+        self.assertEqual(route["stage"], "requirements")
+        self.assertEqual([module["id"] for module in route["modules"]], ["requirements"])
