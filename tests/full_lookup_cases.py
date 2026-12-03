@@ -4,4 +4,7 @@ CASES = (
     ("swiftui-frame-hitches", "engineering", "diagnose",
      "openai-build-ios-apps-ios-ettrace-performance",
      "Profile iOS SwiftUI frame hitches with ettrace on a physical iPhone"),
+    ("swiftui-view-invalidation", "engineering", "implement",
+     "openai-build-ios-apps-swiftui-performance-audit",
+     "Audit SwiftUI performance and shrink repeated view invalidation during scrolling"),
 )
