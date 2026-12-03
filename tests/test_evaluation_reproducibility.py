@@ -36,3 +36,16 @@ class PairedEvaluationTests(unittest.TestCase):
             "all": {"cases": 2, "effect": 1.0, "better": 1, "worse": 0, "equal": 1},
             "short": {"cases": 2, "effect": 0.5, "better": 1, "worse": 1, "equal": 0},
         })
+
+    def test_receipt_hashes_the_original_json_bytes(self):
+        baseline = b'[{"id":"a","score":1},{"id":"b","score":2}]'
+        candidate = b'[ {"id": "a", "score": 1}, {"id": "b", "score": 2} ]\r\n'
+        self.baseline.write_bytes(baseline)
+        self.candidate.write_bytes(candidate)
+        report = evaluate(self.baseline, self.candidate, "higher", 0.0, 42, 100)
+
+        self.assertEqual(report["assessment"], "no_observed_effect")
+        self.assertEqual(report["input_sha256"], {
+            "baseline": hashlib.sha256(baseline).hexdigest(),
+            "candidate": hashlib.sha256(candidate).hexdigest(),
+        })
