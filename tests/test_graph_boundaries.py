@@ -209,3 +209,11 @@ class GraphBoundaryTests(unittest.TestCase):
         self.assertEqual(matches[-1],
                          {"file": "core.py", "distance": 2, "path": ["entry.py", "alpha.py", "core.py"]})
         self.assertEqual([row["file"] for row in matches], ["alpha.py", "zeta.py", "core.py"])
+
+    def test_depth_zero_returns_symbols_without_traversing(self):
+        self.source("entry.py", "import helper\ndef start(): pass\n")
+        self.source("helper.py", "def help(): pass\n")
+        self.build()
+        result = self.query("start", depth=0)
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["symbols"][0]["name"], "start")
