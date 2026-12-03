@@ -61,4 +61,7 @@ CASES = (
     ("csharp-background-worker", "engineering", "diagnose",
      "ecc-csharp-testing",
      "Add C# testing for a background worker with a fake clock and shutdown token"),
+    ("react-render-regression", "engineering", "diagnose",
+     "ecc-react-testing",
+     "Use React testing to reproduce a stale validation message after a field is edited"),
 )
