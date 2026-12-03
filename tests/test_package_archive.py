@@ -57,3 +57,10 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "checksum mismatch"):
             verify_archive(self.archive, self.extracted)
         self.assertFalse(self.extracted.exists())
+
+    def test_per_file_receipt_digest_must_match(self):
+        self.edit_receipt(lambda receipt: receipt["files"]["README.md"].update(sha256="0" * 64))
+
+        with self.assertRaisesRegex(CerError, "provenance file hash mismatch: README.md"):
+            verify_archive(self.archive, self.extracted)
+        self.assertFalse(self.extracted.exists())
