@@ -136,3 +136,12 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(json.loads(result.stdout)["codex_model"], {"status": "ready", "model_turn": "unverified"})
         self.assertEqual(local.call_args_list, [call(["stub", "--version"]), call(["stub", "login", "status"])])
         network.assert_not_called()
+
+    def test_explicit_signed_out_result_reports_missing_authorization(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", side_effect=[(0, "codex-cli 0.6.0"), (1, "NOT LOGGED IN")]
+        ):
+            result = invoke("doctor", "--check-auth")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex_model"],
+                         {"status": "authorization-missing", "model_turn": "unverified"})
