@@ -57,3 +57,11 @@ class StateBoundaryTests(unittest.TestCase):
                            "--session", self.h.session, ok=False)
         self.assertIn("bound to another workspace or task ID", error)
         self.assertEqual(self.h.cli("state", "resume", *self.h.selector)["task_id"], self.h.task)
+
+    def test_resume_rejects_renaming_a_task_directory(self):
+        self.h.init()
+        moved = self.plan_path.parent.with_name("renamed-task")
+        self.plan_path.parent.rename(moved)
+        error = self.h.cli("state", "resume", "--workspace", self.h.root,
+                           "--task", moved.name, "--session", self.h.session, ok=False)
+        self.assertIn("bound to another workspace or task ID", error)
