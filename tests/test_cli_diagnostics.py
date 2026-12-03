@@ -249,3 +249,10 @@ class RouteCliTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertIn("short route cannot carry a durable stage", result.stderr)
                 self.assertEqual(result.stdout, "")
+
+    def test_stage_from_another_mode_is_rejected(self):
+        result = invoke("route", "--mode", "ENGINEERING", "--stage", "discovery",
+                        "--use", "literature")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("unknown stage 'discovery' for ENGINEERING", result.stderr)
+        self.assertEqual(result.stdout, "")
