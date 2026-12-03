@@ -44,3 +44,9 @@ class FullAuthorizationTests(unittest.TestCase):
         granted = ["billing-operation", "private-read"]
         self.assertEqual(self.find_ids([candidate], "customer billing", allowed=granted),
                          ["service-customer-billing", IMPLEMENT_FALLBACK])
+
+    def test_repeating_one_scope_does_not_satisfy_a_different_scope(self):
+        candidate = route("service-private-report-publish", domain=["report", "publish"],
+                          requires=["private-read", "external-write"])
+        granted = ["external-write", "external-write"]
+        self.assertEqual(self.find_ids([candidate], "report publish", allowed=granted), [IMPLEMENT_FALLBACK])
