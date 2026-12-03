@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from full_lookup_cases import CASES
 from test_codex import AppServer
 from support import isolated_environment, run
 
@@ -22,6 +23,14 @@ SELECTOR = f"{PLUGIN}@{MARKET}"
 def require(condition, message):
     if not condition:
         raise AssertionError(message)
+
+
+def check_lookup_cases(entry, workdir):
+    for case, mode, intent, expected, query in CASES:
+        result = run(sys.executable, "-B", entry / "select_skill.py", "find", mode, intent, query, cwd=workdir)
+        require(result.returncode == 0, f"{case}: {result.stderr}")
+        ranked = [method["id"] for method in json.loads(result.stdout)]
+        require(ranked and ranked[0] == expected, f"{case}: expected {expected} first, got {ranked}")
 
 
 def bytes_sha(data):
@@ -122,6 +131,7 @@ def check(archive, base, evidence=None):
         choice = json.loads(found.stdout)[0]["id"]
         loaded = run(*command, "read", choice, cwd=base)
         require(loaded.returncode == 0 and choice in loaded.stdout and "---" in loaded.stdout, "specialist unavailable")
+    check_lookup_cases(entry, base)
     catalog = (target / "skill-catalog.html").read_text(encoding="utf-8")
     match = re.search(r'id="catalog-data">(.*?)</script>', catalog, flags=re.DOTALL)
     require(match is not None, "missing offline catalog data")
@@ -166,6 +176,7 @@ def check(archive, base, evidence=None):
               "sources": installed_by_source, "discovered_and_enabled": len(names),
               "automatic_entry": "engineering-research", "auto_eligible": sum(bool(r["intents"]) for r in rows),
               "catalog_entries": len(payload["skills"]), "starter_tasks": len(payload["tasks"]),
+              "lookup_cases": len(CASES),
               "hooks": 0, "mcp_servers": 0, "apps": 0}
     if evidence:
         evidence.parent.mkdir(parents=True, exist_ok=True)
