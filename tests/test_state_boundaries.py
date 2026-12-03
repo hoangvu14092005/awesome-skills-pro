@@ -71,3 +71,13 @@ class StateBoundaryTests(unittest.TestCase):
         self.plan_path.with_name("progress.md").unlink()
         error = self.h.cli("state", "resume", *self.h.selector, ok=False)
         self.assertIn("missing task artifact progress.md", error)
+
+    def test_update_preserves_the_markdown_body(self):
+        self.h.init()
+        body = "\n## Notes\n\n- Preserve this coordinator note.\n---\n"
+        original = self.plan_path.read_text(encoding="utf-8")
+        frontmatter = original.split("\n---\n", 1)[0]
+        put(self.plan_path, f"{frontmatter}\n---\n{body}")
+        plan = self.update("--next-action", "Review the notes")
+        self.assertEqual(plan["next_action"], "Review the notes")
+        self.assertEqual(self.plan_path.read_text(encoding="utf-8").split("\n---\n", 1)[1], body)
