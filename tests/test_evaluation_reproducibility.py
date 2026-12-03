@@ -49,3 +49,15 @@ class PairedEvaluationTests(unittest.TestCase):
             "baseline": hashlib.sha256(baseline).hexdigest(),
             "candidate": hashlib.sha256(candidate).hexdigest(),
         })
+
+    def test_seeded_results_are_stable_across_input_order(self):
+        baseline = [{"id": str(number), "score": 0} for number in range(5)]
+        candidate = [dict(row, score=score) for row, score in zip(baseline, [-1, 2, 0, 10, -2])]
+        ordered = self.compare(baseline, candidate, seed=1, resamples=100)
+        shuffled = self.compare(baseline[2:] + baseline[:2], list(reversed(candidate)),
+                                seed=1, resamples=100)
+
+        self.assertEqual(ordered["effect"], 1.8)
+        self.assertEqual(ordered["interval_95"], shuffled["interval_95"])
+        self.assertEqual(ordered["counts"], shuffled["counts"])
+        self.assertNotEqual(ordered["input_sha256"], shuffled["input_sha256"])
