@@ -128,3 +128,15 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("version.py", "__version__ = '1.0'\n")
         self.assertEqual(self.build()["import_edges"], 0)
         self.assertEqual(self.targets("job.py"), [])
+
+    def test_nested_definitions_do_not_become_public_symbol_queries(self):
+        self.source("entry.py", "class Handler:\n    def method(self): pass\n\nasync def start():\n    def nested(): pass\n")
+        self.build()
+        expected = [
+            {"kind": "ClassDef", "line": 1, "name": "Handler"},
+            {"kind": "AsyncFunctionDef", "line": 4, "name": "start"},
+        ]
+        self.assertEqual(self.query("start")["symbols"], expected)
+        for name in ("method", "nested"):
+            with self.subTest(name=name):
+                self.assertIn(f"target not found: {name}", self.query(name, ok=False))
