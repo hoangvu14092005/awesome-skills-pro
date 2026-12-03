@@ -187,3 +187,14 @@ class GraphBoundaryTests(unittest.TestCase):
         self.assertIn("alpha.py", error)
         self.assertIn("beta.py", error)
         self.assertEqual(self.query("beta.py")["target"], "beta.py")
+
+    def test_cycles_yield_each_dependency_once(self):
+        self.source("a.py", "import b\n")
+        self.source("b.py", "import c\n")
+        self.source("c.py", "import a\nimport b\n")
+        self.build()
+        matches = self.query("a.py", depth=10)["matches"]
+        self.assertEqual(matches, [
+            {"file": "b.py", "distance": 1, "path": ["a.py", "b.py"]},
+            {"file": "c.py", "distance": 2, "path": ["a.py", "b.py", "c.py"]},
+        ])
