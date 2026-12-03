@@ -49,12 +49,17 @@ jobs:
           path: |
             tests/support.py
             tests/test_state.py
+            tests/test_state_boundaries.py
+            tests/test_contract_boundaries.py
             tests/test_scenarios.py
             tests/test_codex.py
             tests/test_evaluation.py
             tests/test_expanded_routes.py
             tests/test_research.py
             tests/test_screening.py
+            tests/test_research_providers.py
+            tests/test_screening_reconciliation.py
+            tests/test_evaluation_reproducibility.py
   artifact:
     needs: build
     runs-on: ubuntu-latest

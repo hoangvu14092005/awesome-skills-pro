@@ -1,5 +1,19 @@
 # Acceptance procedure
 
+## Regression acceptance · 3 December 2026
+
+Lock and package validation passed for the combined change. The default source suite ran 111 cases, with 110 passing and the opt-in Codex CLI lifecycle check skipped. In a separate run, the copied Portable harness passed all 71 tests against the verified, extracted ZIP, including the Codex CLI lifecycle check. Research provider responses used offline fixtures. This acceptance round did not execute the three live model turns required for activation of a new Full candidate.
+
+## Current Full release
+
+See the [Full.8 integration report](full8-integration.md) for the historical release checksum, observed model turns and usage results. The dated sections below describe earlier versions.
+
+Use three checks when evaluating a new Full candidate.
+
+1. Run the source suite. It verifies code behavior, including the rules that control which options the selector can return.
+2. Build the candidate and run `python -B tests/check_full_plugin.py` against its ZIP. The checker verifies extraction, installed skill discovery and the first-ranked specialist on curated task-shaped queries. Save the JSON result alongside the candidate checksum.
+3. Before activating a different installed candidate, run the three natural-language model cases against that exact checksum. Use the [maintenance commands](maintenance.md) and record failed or blocked turns in the acceptance report.
+
 ## Full.6 · 2 December 2026
 
 34 source tests passed. The extracted and installed archive exposes 910 eligible methods, 139 explicit-only specialists and one implicit entry. See [the 240 decisions](full6-route-review.md). All 101 newly admitted methods ranked first on their declared domain query. They disappeared with an empty domain or a missing required scope. Kotlin patterns ranked first. All 334 Full.5 additions also ranked first on their name-derived queries. These tests exercise retrieval. They do not perform external operations.
