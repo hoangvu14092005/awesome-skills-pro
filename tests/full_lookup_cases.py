@@ -55,4 +55,7 @@ CASES = (
     ("terraform-module-state", "engineering", "implement",
      "ecc-terraform-patterns",
      "Use Terraform patterns to organize a reusable module and protect state during migration"),
+    ("rust-vietnamese-request", "engineering", "diagnose",
+     "ecc-rust-testing",
+     "Dùng Rust testing để tái hiện lỗi khi task nền bị hủy"),
 )
