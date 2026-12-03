@@ -92,6 +92,14 @@ try {
   assert.equal(await evaluate('document.getElementById("fallback").open'), true);
   assert.equal(await evaluate('document.getElementById("manual-copy").value'),
     "$codex-engineering-research:ars-academic-research-suite");
+  await evaluate(`document.querySelector('#fallback').close()`);
+
+  assert(await evaluate(`(() => {
+    const fields = ['search', 'group', 'source'];
+    return document.documentElement.lang === 'vi' &&
+      fields.every(id => document.getElementById(id).labels.length === 1);
+  })()`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
