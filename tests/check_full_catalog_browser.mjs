@@ -190,6 +190,17 @@ try {
   })()`));
   await evaluate(`document.querySelector('#fallback').close()`);
 
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => { throw Error('denied'); }}});
+    const trigger = document.querySelector('#results button');
+    trigger.focus();
+    trigger.click()`);
+  await request("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await request("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await until(() => evaluate(`!document.querySelector('#fallback').open`), "Escape closes manual copy");
+  assert(await evaluate(`document.activeElement === document.querySelector('#results button')`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
