@@ -256,3 +256,11 @@ class RouteCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("unknown stage 'discovery' for ENGINEERING", result.stderr)
         self.assertEqual(result.stdout, "")
+
+    def test_other_optional_modules_do_not_satisfy_the_discovery_choice(self):
+        result = invoke("route", "--mode", "RESEARCH", "--stage", "discovery",
+                        "--use", "study-screening")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("select at least one", result.stderr)
+        self.assertIn("literature", result.stderr)
+        self.assertEqual(result.stdout, "")
