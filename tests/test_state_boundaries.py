@@ -105,3 +105,13 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.h.cli("state", "resume", *self.h.selector, ok=False)
         self.assertIn("artifact_changes': ['input.txt']", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_relinking_an_updated_input_replaces_its_checksum(self):
+        self.h.init()
+        source = put(self.h.root / "observations.md", "Original observations")
+        previous = self.update("--input", "notes", source.name)
+        put(source, "Reviewed observations")
+        updated = self.update("--input", "notes", source.name)
+        self.assertEqual(len(updated["inputs"]), 1)
+        self.assertNotEqual(updated["inputs"][0]["sha256"], previous["inputs"][0]["sha256"])
+        self.assertEqual(self.h.cli("state", "resume", *self.h.selector), updated)
