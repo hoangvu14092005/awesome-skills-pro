@@ -187,3 +187,16 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.update("--advance", ok=False)
         self.assertIn("new passing evidence", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_verification_requires_both_exit_artifacts(self):
+        self.h.init()
+        for kind in ("requirements", "design", "diff"):
+            self.h.attach(kind, f"Recorded {kind}")
+        checkpoint = self.show()
+        review = put(self.h.root / "verification.md", "Test command exited successfully")
+        receipt = put(self.h.base / "verify.json", self.evidence("executable-check", kind="command"))
+        error = self.update("--output", "verification", review.name,
+                            "--evidence", receipt, "--advance", ok=False)
+        self.assertIn("requires all exit artifacts", error)
+        self.assertIn("engineering_handoff", error)
+        self.assertEqual(self.show(), checkpoint)
