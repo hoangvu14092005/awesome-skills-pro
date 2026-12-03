@@ -145,3 +145,13 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["codex_model"],
                          {"status": "authorization-missing", "model_turn": "unverified"})
+
+    def test_unexpected_auth_exit_reports_unverified_without_leaking_output(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", side_effect=[(0, "codex-cli 0.6.0"), (1, "fixture diagnostic only")]
+        ):
+            result = invoke("doctor", "--check-auth")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex_model"],
+                         {"status": "unverified", "model_turn": "unverified"})
+        self.assertNotIn("fixture diagnostic only", result.stdout + result.stderr)
