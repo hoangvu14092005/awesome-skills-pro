@@ -74,3 +74,10 @@ class FullAuthorizationTests(unittest.TestCase):
         granted = ["external-share", "external-delete"]
         self.assertEqual(self.find_ids(methods, "atlas share", allowed=granted),
                          ["service-atlas-share", IMPLEMENT_FALLBACK])
+
+    def test_partial_operation_word_does_not_match(self):
+        candidate = route("service-atlas-clean", domain=["atlas", "clean"], requires=["external-delete"])
+        granted = ["external-delete"]
+        self.assertEqual(self.find_ids([candidate], "atlas cleanup", allowed=granted), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "Atlas CLEAN!", allowed=granted),
+                         ["service-atlas-clean", IMPLEMENT_FALLBACK])
