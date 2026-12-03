@@ -44,3 +44,15 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
 
         with self.assertRaisesRegex(CerError, "reference-only upstreams"):
             check_upstreams(self.root)
+
+    def test_lock_requires_nonblank_branch_and_license(self):
+        entry = self.lock["sources"][0]
+        for field in ("default_branch", "license"):
+            for invalid in ("   ", 123):
+                with self.subTest(field=field, invalid=invalid):
+                    original = entry[field]
+                    entry[field] = invalid
+                    self.write_lock()
+                    with self.assertRaisesRegex(CerError, "invalid upstream provenance"):
+                        check_upstreams(self.root)
+                    entry[field] = original

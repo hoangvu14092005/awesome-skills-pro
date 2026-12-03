@@ -46,7 +46,8 @@ def lock_entries(root):
     entries = indexed(lock["sources"], "repository")
     for url, entry in entries.items():
         fail_if(not REPO.fullmatch(url) or not REV.fullmatch(entry["revision"])
-                or not entry["default_branch"] or not entry["license"], "invalid upstream provenance")
+                or any(not isinstance(entry[key], str) or not entry[key].strip()
+                       for key in ("default_branch", "license")), "invalid upstream provenance")
         fail_if(entry["classification"] != "reference" or entry["redistributed"] is not False,
                 "this release policy permits reference-only upstreams")
         files = indexed(entry["files"], "path")
