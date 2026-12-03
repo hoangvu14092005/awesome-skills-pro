@@ -51,3 +51,9 @@ class FullCatalogTests(TestCase):
                             ("ecc-researchable-index", "engineering")):
             with self.subTest(name=name):
                 self.assertEqual(catalog.group_for("ecc", name), group)
+
+    def test_catalog_lists_missing_starter_skills(self):
+        sources = self.sources()
+        sources[0]["skills"] = [row for row in sources[0]["skills"] if row["name"] != "matt-domain-modeling"]
+        with self.assertRaisesRegex(ValueError, "recommended skills absent.*matt-domain-modeling"):
+            catalog.render("test-plugin", "1.2.3", sources)
