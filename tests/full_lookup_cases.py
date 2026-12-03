@@ -28,4 +28,7 @@ CASES = (
     ("pagination-source-contract", "hybrid", "evidence",
      "addy-source-driven-development",
      "Use source-driven development for a pagination contract and cite the official specification"),
+    ("import-dependency-map", "engineering", "map",
+     "graphify-graphify",
+     "Build a Graphify dependency map of importer callers before splitting the parser"),
 )
