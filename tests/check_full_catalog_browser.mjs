@@ -154,6 +154,14 @@ try {
   assert.deepEqual(await visibleCommands(), normal);
   assert.equal(normal[0], "$codex-engineering-research:superpowers-test-driven-development");
 
+  await field("group", "");
+  await field("source", "");
+  await field("search", "đọc kiến trúc codebase");
+  const accented = await visibleCommands();
+  await field("search", "doc kien truc codebase");
+  assert.deepEqual(await visibleCommands(), accented);
+  assert.deepEqual(accented, ["$codex-engineering-research:graphify-graphify"]);
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
