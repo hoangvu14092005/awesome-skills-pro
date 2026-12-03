@@ -34,4 +34,7 @@ CASES = (
     ("architecture-decision-log", "engineering", "design",
      "ecc-architecture-decision-records",
      "Write architecture decision records for the rejected queue design and retry trade-offs"),
+    ("ports-and-adapters", "engineering", "design",
+     "ecc-hexagonal-architecture",
+     "Model a hexagonal architecture with storage ports and adapters so unit tests can run without a database"),
 )
