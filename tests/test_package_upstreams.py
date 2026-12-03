@@ -92,3 +92,18 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
                 sync(self.root, entry["repository"], entry["revision"], apply=True)
 
         self.assertEqual(self.lock_path.read_bytes(), original)
+
+    def test_dry_run_reports_changed_files_but_preserves_lock(self):
+        original = self.lock_path.read_bytes()
+        entry = self.lock["sources"][0]
+        revised = "f" * 40
+        blobs = [dict(row, sha256="f" * 64) if row["path"] == "README.md" else row
+                 for row in entry["files"]]
+        with mock.patch("cer.package.remote_head", return_value=("next", revised)), \
+                mock.patch("cer.package.fetched_blobs", return_value=blobs):
+            report = sync(self.root, entry["repository"], revised)
+
+        self.assertEqual(report["changed_audited_paths"], ["README.md"])
+        self.assertEqual(report["default_branch"], "next")
+        self.assertFalse(report["applied"])
+        self.assertEqual(self.lock_path.read_bytes(), original)
