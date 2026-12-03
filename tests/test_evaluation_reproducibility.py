@@ -80,3 +80,8 @@ class PairedEvaluationTests(unittest.TestCase):
 
                 self.assertEqual(report["interval_95"], [1, 3])
                 self.assertEqual(report["assessment"], verdict)
+
+    def test_bootstrap_rejects_total_draws_beyond_budget(self):
+        cases = [{"id": str(number), "score": 0} for number in range(501)]
+        with self.assertRaisesRegex(CerError, "bootstrap budget exceeded"):
+            self.compare(cases, cases, resamples=10_000)
