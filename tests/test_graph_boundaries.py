@@ -249,6 +249,32 @@ class GraphBoundaryTests(unittest.TestCase):
                 self.assertIn("rebuild it in the selected task workspace", error)
                 self.assertNotIn("Traceback", error)
 
+    def test_query_explains_how_to_rebuild_an_index_with_missing_or_wrong_fields(self):
+        self.source("entry.py", "import runner\n")
+        self.source("runner.py", "def run(): pass\n")
+        self.build()
+        valid = json.loads(self.index_path.read_text(encoding="utf-8"))
+        for field, invalid in (
+            ("fingerprint", None),
+            ("nodes", []),
+            ("imports", [["entry.py"]]),
+            ("imports", [["entry.py", "absent.py"]]),
+            ("diagnostics", {}),
+        ):
+            with self.subTest(field=field, invalid=invalid):
+                put(self.index_path, {**valid, field: invalid})
+                error = self.query("entry.py", ok=False)
+                self.assertIn("rebuild it", error)
+                self.assertEqual(json.loads(self.index_path.read_text(encoding="utf-8"))[field], invalid)
+        for field in ("fingerprint", "nodes", "imports", "diagnostics"):
+            with self.subTest(missing=field):
+                put(self.index_path, {key: value for key, value in valid.items() if key != field})
+                self.assertIn("rebuild it", self.query("entry.py", ok=False))
+
+    def test_query_explains_how_to_rebuild_a_truncated_index(self):
+        self.source(self.index, '{"schema_version": 1,')
+        self.assertIn("rebuild it", self.query("entry.py", ok=False))
+
     def test_syntax_diagnostic_includes_line_and_other_files_stay_queryable(self):
         self.source("broken.py", "VALUE = 1\ndef malformed(\n")
         self.source("working.py", "def known(): pass\n")
