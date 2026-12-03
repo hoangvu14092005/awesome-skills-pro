@@ -166,3 +166,14 @@ class GraphBoundaryTests(unittest.TestCase):
         self.assertEqual(self.targets("backend/service.py"), ["components/shared/token.py"])
         self.assertEqual(json.loads(self.index_path.read_text(encoding="utf-8"))["source_roots"],
                          ["backend", "components"])
+
+    def test_ambiguous_modules_are_reported_without_a_guessed_target(self):
+        self.source("core/settings.py", "VALUE = 1\n")
+        self.source("extensions/settings.py", "VALUE = 2\n")
+        self.source("runner.py", "import settings\n")
+        summary = self.build("--source-root", "core", "--source-root", "extensions")
+        collision = {"path": "settings", "reason": "ambiguous module; local edges omitted"}
+        self.assertEqual(summary["diagnostics"], [collision])
+        result = self.query("runner.py")
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["diagnostics"], [collision])
