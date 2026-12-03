@@ -134,8 +134,9 @@ def query(workspace, task_id, index, target, direction, depth):
     file = relative_artifact(root, task_id, index)
     fail_if(not file.is_relative_to(root / ".cer" / "tasks" / task_id), "index belongs to its task")
     data = load(file)
-    fail_if(data["schema_version"] != 1 or data["workspace_id"] != workspace_id(root)
-            or data["task_id"] != task_id, "incompatible graph or different task workspace")
+    fail_if(not isinstance(data, dict) or data.get("schema_version") != 1
+            or data.get("workspace_id") != workspace_id(root) or data.get("task_id") != task_id,
+            "incompatible graph or different task workspace; rebuild it in the selected task workspace")
     fail_if(data["fingerprint"] != fingerprint(*snapshot(root)), "graph index is stale; rebuild it")
     if target in data["nodes"]:
         start = [target]

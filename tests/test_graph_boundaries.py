@@ -239,3 +239,12 @@ class GraphBoundaryTests(unittest.TestCase):
                      "--task", self.h.task, "--output", self.index, cwd=workspace, env=environment)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.query("start")["target"], "module.py")
+
+    def test_query_rejects_malformed_index_with_rebuild_diagnostic(self):
+        for payload in ("[]", "null", '{"unexpected": true}'):
+            with self.subTest(payload=payload):
+                self.source(self.index, payload)
+                error = self.query("entry.py", ok=False)
+                self.assertIn("incompatible graph or different task workspace", error)
+                self.assertIn("rebuild it in the selected task workspace", error)
+                self.assertNotIn("Traceback", error)
