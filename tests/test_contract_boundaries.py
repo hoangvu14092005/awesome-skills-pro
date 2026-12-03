@@ -59,3 +59,11 @@ class ContractBoundaryTests(unittest.TestCase):
         put(self.h.root / "ledger.json", {"schema_version": 1, "claims": [record]})
         error = self.register("research_handoff", self.research_handoff(record))
         self.assertIn("requires one canonical claim ledger", error)
+
+    def test_research_handoff_cannot_base_a_decision_only_on_a_hypothesis(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim(kind="hypothesis")
+        self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record]}, advance=False)
+        error = self.register("research_handoff", self.research_handoff(record))
+        self.assertIn("design decision needs primary evidence", error)
