@@ -122,3 +122,9 @@ class GraphBoundaryTests(unittest.TestCase):
                            "--output", self.index, ok=False)
         self.assertIn("graph workspace must be the Git root", error)
         self.assertFalse((folder / self.index).exists())
+
+    def test_external_libraries_do_not_create_internal_dependencies(self):
+        self.source("job.py", "import pathlib\nfrom collections import deque\n")
+        self.source("version.py", "__version__ = '1.0'\n")
+        self.assertEqual(self.build()["import_edges"], 0)
+        self.assertEqual(self.targets("job.py"), [])
