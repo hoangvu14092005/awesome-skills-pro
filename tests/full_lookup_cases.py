@@ -40,4 +40,7 @@ CASES = (
     ("fastapi-request-validation", "engineering", "implement",
      "ecc-fastapi-patterns",
      "Add FastAPI patterns for request validation and dependency injection in a new endpoint"),
+    ("postgres-query-planning", "engineering", "implement",
+     "ecc-postgres-patterns",
+     "Apply Postgres patterns to index a slow tenant-scoped query and read its execution plan"),
 )
