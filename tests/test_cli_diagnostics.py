@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+import json
 from subprocess import CompletedProcess
 import unittest
 from unittest.mock import patch
@@ -28,3 +29,12 @@ class DoctorCliTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("--probe", result.stderr)
         network.assert_not_called()
+
+    def test_requested_auth_check_reports_missing_codex_dependency(self):
+        with patch("cer.runtime.shutil.which", return_value=None), patch("cer.runtime.run_status") as probe:
+            result = invoke("doctor", "--check-auth")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["codex_model"]["status"], "dependency-missing")
+        self.assertEqual(checks["codex_model"]["model_turn"], "unverified")
+        probe.assert_not_called()

@@ -39,6 +39,8 @@ def doctor(probe_network=False, check_auth=False):
             checks["codex_model"] = {"status": status, "model_turn": "unverified"}
     else:
         checks["codex"] = {"status": "dependency-missing"}
+        if check_auth:
+            checks["codex_model"] = {"status": "dependency-missing", "model_turn": "unverified"}
     if probe_network:
         result = discover("Python packaging", "2024-01-01", "2025-01-01", ["crossref"], 1)
         available = result["provider_coverage"][0]
