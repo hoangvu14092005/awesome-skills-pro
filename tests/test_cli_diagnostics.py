@@ -64,3 +64,17 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(result.stdout, "")
         self.assertIn("--check", result.stderr)
         probe.assert_not_called()
+
+    def test_doctor_defaults_to_local_checks(self):
+        fixture = "path with spaces/codex"
+        with patch("cer.runtime.shutil.which", side_effect={"git": "git", "codex": fixture}.get), patch(
+            "cer.runtime.run_status", return_value=(0, "codex-cli 0.6.0")
+        ) as probe, patch("cer.runtime.discover") as network:
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["codex"], {"status": "ready", "version": "codex-cli 0.6.0"})
+        self.assertEqual(checks["network"]["status"], "unverified")
+        self.assertEqual(checks["codex_model"]["status"], "unverified")
+        probe.assert_called_once_with([fixture, "--version"])
+        network.assert_not_called()
