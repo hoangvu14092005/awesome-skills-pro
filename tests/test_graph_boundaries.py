@@ -107,3 +107,11 @@ class GraphBoundaryTests(unittest.TestCase):
             self.source(name, body)
         self.assertEqual(self.build(), first)
         self.assertEqual(self.index_path.read_bytes(), payload)
+
+    def test_source_file_renames_invalidate_index_even_with_same_content(self):
+        path = self.source("before.py", "def entry(): pass\n")
+        self.build()
+        path.rename(path.with_name("after.py"))
+        self.assertIn("graph index is stale", self.query("entry", ok=False))
+        self.build()
+        self.assertEqual(self.query("entry")["target"], "after.py")
