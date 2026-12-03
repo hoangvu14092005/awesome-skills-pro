@@ -81,3 +81,12 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "atlas cleanup", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "Atlas CLEAN!", allowed=granted),
                          ["service-atlas-clean", IMPLEMENT_FALLBACK])
+
+    def test_selection_excludes_a_matching_method_from_another_stage(self):
+        candidate = route("service-atlas-read", intent="evidence", domain=["atlas", "read"],
+                          requires=["private-read"])
+        granted = ["private-read"]
+        self.assertEqual(self.find_ids([candidate], "atlas read", allowed=granted), [IMPLEMENT_FALLBACK])
+        evidence = [route("matt-research", intent="evidence"), candidate]
+        picks = selector.find(evidence, "research", "evidence", "atlas read", granted)
+        self.assertEqual([choice["id"] for choice in picks], ["service-atlas-read", "matt-research"])
