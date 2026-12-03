@@ -75,3 +75,11 @@ class GraphBoundaryTests(unittest.TestCase):
         self.build()
         self.source("scratch.py", "def cleanup(): pass\n")
         self.assertEqual(self.query("run")["target"], "runner.py")
+
+    def test_untracked_python_addition_invalidates_existing_graph(self):
+        self.source("original.py", "def original(): pass\n")
+        self.build()
+        self.source("added.py", "def added(): pass\n")
+        self.assertIn("graph index is stale", self.query("original", ok=False))
+        self.build()
+        self.assertEqual(self.query("added")["target"], "added.py")
