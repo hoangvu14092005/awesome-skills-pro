@@ -65,7 +65,7 @@ def validate_root(root, source=False, manifest_schema=None):
         fail_if(schema.get("$id") != SCHEMA_URL, "requested schema is not Agent Plugins 1.0.0")
         validate(manifest, schema)
     version = manifest.get("version", "")
-    match = SEMVER.fullmatch(version)
+    match = SEMVER.fullmatch(version) if isinstance(version, str) else None
     fail_if(manifest.get("$schema") != SCHEMA_URL or manifest.get("name") != IDENTITY or not match,
             "invalid portable manifest identity, schema or SemVer")
     fail_if(match[4] and any(s.isdigit() and len(s) > 1 and s.startswith("0") for s in match[4].split(".")),
