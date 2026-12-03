@@ -54,3 +54,24 @@ class ScreeningReconciliationTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(CerError, "canonical study primary"):
             screen(corpus, [review("mirror", "r1")], reviews=1)
+
+    def test_full_text_pending_and_exclusion_counts_reconcile(self):
+        ids = ["eligible", "pending", "included"]
+        corpus = [study(identifier, f"https://journal.example/{identifier}") for identifier in ids]
+        decisions = [review(identifier, reviewer) for identifier in ids for reviewer in ("r1", "r2")]
+        decisions.extend([
+            review("eligible", "r1", "exclude", "full-text", reason="No comparator"),
+            review("eligible", "r2", "exclude", "full-text", reason="No baseline"),
+            review("pending", "r1", stage="full-text"),
+            review("included", "r1", stage="full-text"),
+            review("included", "r2", stage="full-text"),
+        ])
+        report = screen(corpus, decisions, reviews=2)
+
+        counts = report["counts"]
+        self.assertEqual(counts["full_text_eligible"], 3)
+        self.assertEqual((counts["full_text_pending"], counts["full_text_excluded"], counts["included"]),
+                         (1, 1, 1))
+        self.assertEqual(report["exclusion_reasons"]["full-text"],
+                         {"No baseline | No comparator": 1})
+        self.assertEqual([row["id"] for row in report["included"]], ["included"])
