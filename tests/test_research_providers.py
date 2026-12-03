@@ -135,3 +135,17 @@ class ProviderDiscoveryTests(unittest.TestCase):
 
         self.assertEqual(report["inclusive_window"], ["2025-01-01", "2025-01-31"])
         self.assertEqual(report["provider_coverage"][0]["leads"], 0)
+
+    def test_date_window_keeps_both_inclusive_endpoints(self):
+        dates = ["2024-12-31", "2025-01-01", "2025-01-31", "2025-02-01"]
+        payload = {"items": [
+            {"html_url": f"https://github.com/example/retrieval/issues/{number}",
+             "title": f"Issue {number}", "created_at": f"{day}T00:00:00Z", "comments": 0}
+            for number, day in enumerate(dates, start=1)
+        ]}
+        with mock.patch("cer.research.fetch", return_value=json.dumps(payload).encode()):
+            report = self.discover(["github"])
+
+        self.assertEqual([row["published_on"] for row in report["leads"]],
+                         ["2025-01-01", "2025-01-31"])
+        self.assertEqual(report["provider_coverage"][0]["leads"], 2)
