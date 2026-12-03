@@ -86,3 +86,13 @@ class ScreeningReconciliationTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(CerError, "one adjudicator"):
             screen(corpus, decisions, reviews=2)
+
+    def test_adjudication_requires_conflicting_ordinary_reviews(self):
+        corpus = [study("paper", "https://journal.example/paper")]
+        decisions = [
+            review("paper", "r1"),
+            review("paper", "r2"),
+            review("paper", "r3", "exclude", adjudication=True, reason="Outside outcome"),
+        ]
+        with self.assertRaisesRegex(CerError, "conflicting reviews"):
+            screen(corpus, decisions, reviews=2)
