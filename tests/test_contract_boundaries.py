@@ -51,3 +51,11 @@ class ContractBoundaryTests(unittest.TestCase):
     def test_publication_cannot_follow_source_access(self):
         error = self.check_claims([claim(published_on="2026-12-03", accessed_on="2026-12-02")])
         self.assertIn("C1: publication date follows access date", error)
+
+    def test_research_handoff_requires_a_registered_canonical_ledger(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        put(self.h.root / "ledger.json", {"schema_version": 1, "claims": [record]})
+        error = self.register("research_handoff", self.research_handoff(record))
+        self.assertIn("requires one canonical claim ledger", error)
