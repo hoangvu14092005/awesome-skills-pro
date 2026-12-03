@@ -154,3 +154,15 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.update("--criteria", criteria, ok=False)
         self.assertIn("duplicate id: R2", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_implementation_cannot_rewrite_agreed_criteria(self):
+        self.h.init()
+        revised = [{"id": "R2", "text": "Use the narrower acceptance check."}]
+        criteria = put(self.h.base / "criteria-revised.json", revised)
+        self.assertEqual(self.update("--criteria", criteria)["acceptance_criteria"], revised)
+        self.h.attach("requirements", "R2 requirements")
+        self.h.attach("design", "R2 design")
+        put(criteria, [{"id": "R3", "text": "Replace the agreed check."}])
+        error = self.update("--criteria", criteria, ok=False)
+        self.assertIn("acceptance criteria can change only while scoping or deciding", error)
+        self.assertEqual(self.show()["acceptance_criteria"], revised)
