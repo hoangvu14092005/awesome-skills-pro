@@ -76,4 +76,7 @@ CASES = (
     ("sentence-embeddings", "engineering", "implement",
      "orchestra-sentence-transformers",
      "Batch sentence transformers embeddings for semantic search with normalized vectors"),
+    ("transformer-residual-stream", "engineering", "implement",
+     "orchestra-transformer-lens",
+     "Use Transformer Lens to inspect the residual stream and cache layer activations"),
 )
