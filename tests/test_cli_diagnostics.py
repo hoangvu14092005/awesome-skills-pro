@@ -98,3 +98,11 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["codex"], {"status": "ready", "version": None})
         self.assertNotIn("unrecognized diagnostic text", result.stdout + result.stderr)
+
+    def test_version_failure_marks_codex_unverified(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", return_value=(1, "codex-cli 0.6.0")
+        ):
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex"], {"status": "unverified", "version": None})
