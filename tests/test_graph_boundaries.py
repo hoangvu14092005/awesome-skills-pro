@@ -83,3 +83,10 @@ class GraphBoundaryTests(unittest.TestCase):
         self.assertIn("graph index is stale", self.query("original", ok=False))
         self.build()
         self.assertEqual(self.query("added")["target"], "added.py")
+
+    def test_non_python_changes_do_not_invalidate_index(self):
+        self.source("pipeline.py", "def pipeline(): pass\n")
+        self.source("README.md", "First version")
+        self.build()
+        self.source("README.md", "Second version")
+        self.assertEqual(self.query("pipeline")["target"], "pipeline.py")
