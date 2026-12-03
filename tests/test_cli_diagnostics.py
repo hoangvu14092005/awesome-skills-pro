@@ -1,6 +1,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+import os
 from pathlib import Path
 from subprocess import CompletedProcess, TimeoutExpired
 import sys
@@ -51,9 +52,8 @@ from cer.runtime import run_status
 child = "import sys; sys.stdout.buffer.write(bytes([255, 10]))"
 print(json.dumps(run_status([sys.executable, "-c", child])))
 """
-        env = {"PYTHONPATH": str(ROOT / "src")}
-        with patch.dict("os.environ", env):
-            result = run(sys.executable, "-B", "-X", "utf8", "-c", runner)
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+        result = run(sys.executable, "-B", "-X", "utf8", "-c", runner, env=env)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), [0, "\ufffd"])
 
