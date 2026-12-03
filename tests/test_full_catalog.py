@@ -33,3 +33,6 @@ class FullCatalogTests(TestCase):
 
     def test_starter_mapping_takes_precedence_over_generic_source(self):
         self.assertEqual(catalog.group_for("orchestra", "orchestra-ml-paper-writing"), "research")
+
+    def test_generic_orchestra_skill_is_categorized_as_ml(self):
+        self.assertEqual(catalog.group_for("orchestra", "orchestra-training-logs"), "ml")
