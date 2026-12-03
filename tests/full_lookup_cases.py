@@ -82,4 +82,7 @@ CASES = (
     ("lm-harness-task", "research", "evaluate",
      "orchestra-lm-evaluation-harness",
      "Use lm evaluation harness to compare checkpoints on the same few-shot benchmark task"),
+    ("bigcode-reference-tests", "research", "evaluate",
+     "orchestra-bigcode-evaluation-harness",
+     "Use BigCode evaluation harness to measure pass rates with fixed generation settings"),
 )
