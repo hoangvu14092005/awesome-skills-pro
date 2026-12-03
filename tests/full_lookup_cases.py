@@ -19,4 +19,7 @@ CASES = (
     ("dashboard-keyboard-access", "engineering", "review",
      "addy-accessibility-engineering",
      "Review accessibility engineering for a keyboard-only dashboard including focus order"),
+    ("disabled-cache-regression", "engineering", "diagnose",
+     "addy-performance-optimization",
+     "Reproduce a performance optimization regression with a disabled cache and compare p95 latency"),
 )
