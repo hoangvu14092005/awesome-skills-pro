@@ -1,8 +1,27 @@
 # Installation and isolation
 
-1. Verify the archive checksum using `Get-FileHash -Algorithm SHA256 FILE.zip` in PowerShell or `sha256sum FILE.zip` on Linux. Compare the value with the adjacent checksum.
-2. Extract into an empty local directory. Keep that directory as the source root.
-3. To test without changing personal configuration, launch a dedicated shell and set `$env:CODEX_HOME = "C:/path/to/empty-test-home"` in PowerShell or `export CODEX_HOME=/path/to/empty-test-home` on POSIX. Choose a different workspace for the task. No upstream plugin is needed. Use an independently authorized login in that home if a live model turn is required.
-4. Run the marketplace and install commands in [README](../README.md). Inspect `codex plugin list --json`, then start a new session in the task workspace.
+Check the ZIP against the adjacent SHA-256 receipt from a trusted source. In PowerShell, run `Get-FileHash -Algorithm SHA256 FILE.zip` and compare the hash with `FILE.zip.sha256`. On Linux, run `sha256sum --check FILE.zip.sha256` from the directory containing both files.
 
-The installed skill can find the package using its own file path. Running helpers from the standalone extraction is also supported. Package resources are read-only. Task files should be isolated from other tasks and protected according to the workspace's policies.
+Extract the ZIP into an empty directory. Keep that directory because Codex uses it as the local marketplace source. Run the command for the edition you extracted and replace the example path with its actual directory.
+
+## Full
+
+```sh
+codex plugin marketplace add "./extracted-full" --json
+codex plugin add codex-engineering-research@codex-engineering-research-full --json
+```
+
+If you built Full from source, the [Full archive checker](../README.md#install) can extract and test it for you. With `--keep-base`, the marketplace root is the `pkg` subdirectory of the selected directory.
+
+## Portable
+
+```sh
+codex plugin marketplace add "./extracted-portable" --json
+codex plugin add codex-engineering-research@codex-engineering-research-local --json
+```
+
+Inspect `codex plugin list --json` and open a new Codex session in the task workspace. The installed skill finds its package using its own file path. You can also run helpers from the standalone extraction.
+
+## Test in a separate Codex home
+
+Before running the installation commands, open a dedicated shell and set `$env:CODEX_HOME = "C:/path/to/empty-test-home"` in PowerShell or `export CODEX_HOME=/path/to/empty-test-home` on POSIX. Choose a separate task workspace. Use an independently authorized login if the test requires a live model turn. Close the dedicated shell to return to your normal environment.
