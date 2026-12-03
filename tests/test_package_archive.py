@@ -154,3 +154,18 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "archive checksum mismatch"):
             verify_archive(self.archive, self.extracted)
         self.assertFalse(self.extracted.exists())
+
+    def test_changed_member_timestamp_is_rejected(self):
+        changed = self.archive.with_name("altered-time.zip")
+        with zipfile.ZipFile(self.archive) as original, zipfile.ZipFile(changed, "w") as rebuilt:
+            for entry in original.infolist():
+                contents = original.read(entry)
+                if entry.filename == "README.md":
+                    entry.date_time = (2025, 1, 1, 0, 0, 0)
+                rebuilt.writestr(entry, contents)
+        checksum = hashlib.sha256(changed.read_bytes()).hexdigest()
+        changed.with_suffix(".zip.sha256").write_text(f"{checksum}  {changed.name}\n", encoding="utf-8")
+
+        with self.assertRaisesRegex(CerError, "invalid ZIP entry: README.md"):
+            verify_archive(changed, self.extracted)
+        self.assertFalse(self.extracted.exists())
