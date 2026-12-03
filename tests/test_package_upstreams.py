@@ -37,3 +37,10 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
 
         with self.assertRaisesRegex(CerError, "duplicate repository"):
             check_upstreams(self.root)
+
+    def test_locked_references_cannot_be_marked_as_redistributed(self):
+        self.lock["sources"][0]["redistributed"] = True
+        self.write_lock()
+
+        with self.assertRaisesRegex(CerError, "reference-only upstreams"):
+            check_upstreams(self.root)
