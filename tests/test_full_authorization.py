@@ -210,3 +210,13 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 2, denied.stderr)
         self.assertIn("unknown", denied.stderr)
         self.assertEqual(denied.stdout, "")
+
+    def test_authorized_read_rejects_a_modified_method_body(self):
+        method = self.method("service-atlas-lookup", requires=["public-query"])
+        self.configure(method)
+        (self.package / method["upstream"]).write_text("Modified body.", encoding="utf-8")
+
+        denied = self.run_selector("read", method["id"], "--allow", "public-query")
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertIn("checksum", denied.stderr)
+        self.assertEqual(denied.stdout, "")
