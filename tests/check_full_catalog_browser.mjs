@@ -105,6 +105,9 @@ try {
     return link.hash === '#finder-title' && document.querySelector(link.hash).tagName === 'H2';
   })()`));
 
+  assert.deepEqual(await evaluate(`Array.from(document.querySelector('#group').options, option => option.value)`),
+    ["", "engineering", "research", "ml", "tools"]);
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
