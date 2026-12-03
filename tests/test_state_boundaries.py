@@ -96,3 +96,12 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(len(context["task_documents"]), 3)
         for name in context["task_documents"]:
             self.assertTrue((self.h.root / name).is_file(), name)
+
+    def test_removed_input_is_reported_as_checkpoint_drift(self):
+        self.h.init()
+        source = put(self.h.root / "input.txt", "Recorded configuration")
+        checkpoint = self.update("--input", "configuration", source.name)
+        source.unlink()
+        error = self.h.cli("state", "resume", *self.h.selector, ok=False)
+        self.assertIn("artifact_changes': ['input.txt']", error)
+        self.assertEqual(self.show(), checkpoint)
