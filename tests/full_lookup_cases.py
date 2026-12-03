@@ -16,4 +16,7 @@ CASES = (
     ("signup-browser-traces", "engineering", "review",
      "addy-browser-testing-with-devtools",
      "Review signup browser testing with Chrome DevTools traces and console output"),
+    ("dashboard-keyboard-access", "engineering", "review",
+     "addy-accessibility-engineering",
+     "Review accessibility engineering for a keyboard-only dashboard including focus order"),
 )
