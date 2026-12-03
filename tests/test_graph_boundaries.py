@@ -68,3 +68,10 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("current.py", "def current(): pass\n")
         self.assertEqual(self.build()["files"], 1)
         self.assertEqual(self.query("current")["target"], "current.py")
+
+    def test_ignored_files_do_not_invalidate_existing_graph(self):
+        self.source(".gitignore", "scratch.py\n")
+        self.source("runner.py", "def run(): pass\n")
+        self.build()
+        self.source("scratch.py", "def cleanup(): pass\n")
+        self.assertEqual(self.query("run")["target"], "runner.py")
