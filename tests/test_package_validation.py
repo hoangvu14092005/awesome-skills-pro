@@ -28,3 +28,12 @@ class PackageSourceValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("invalid portable manifest identity, schema or SemVer", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+
+    def test_case_insensitive_duplicate_filenames_are_rejected(self):
+        path = self.root / "package-files.json"
+        allowlist = load(path)
+        allowlist["files"].append("readme.md")
+        path.write_text(dump(allowlist), encoding="utf-8")
+
+        with self.assertRaisesRegex(CerError, "case collision in allowlist"):
+            validate_root(self.root)
