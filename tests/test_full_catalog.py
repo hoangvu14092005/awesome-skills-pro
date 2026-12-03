@@ -63,3 +63,7 @@ class FullCatalogTests(TestCase):
         sources[1]["skills"].append(sources[0]["skills"][0])
         with self.assertRaisesRegex(ValueError, "duplicate skills in catalog"):
             catalog.render("test-plugin", "1.2.3", sources)
+
+    def test_catalog_uses_the_supplied_plugin_and_version(self):
+        _, payload = self.render()
+        self.assertEqual((payload["plugin"], payload["version"]), ("test-plugin", "1.2.3"))
