@@ -57,6 +57,9 @@ jobs:
             tests/test_expanded_routes.py
             tests/test_research.py
             tests/test_screening.py
+            tests/test_research_providers.py
+            tests/test_screening_reconciliation.py
+            tests/test_evaluation_reproducibility.py
   artifact:
     needs: build
     runs-on: ubuntu-latest
