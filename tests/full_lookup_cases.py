@@ -100,4 +100,7 @@ CASES = (
     ("frontend-network-mocks", "engineering", "diagnose",
      "openai-build-web-apps-frontend-testing-debugging",
      "Debug frontend testing and flaky browser assertions with deterministic network mocks"),
+    ("prisma-transaction-query", "engineering", "implement",
+     "ecc-prisma-patterns",
+     "Use Prisma patterns to batch queries inside a transaction with scoped retries"),
 )
