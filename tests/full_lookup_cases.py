@@ -52,4 +52,7 @@ CASES = (
     ("kubernetes-probe-rollout", "engineering", "implement",
      "ecc-kubernetes-patterns",
      "Apply Kubernetes patterns for readiness probes and a safe service rollout"),
+    ("terraform-module-state", "engineering", "implement",
+     "ecc-terraform-patterns",
+     "Use Terraform patterns to organize a reusable module and protect state during migration"),
 )
