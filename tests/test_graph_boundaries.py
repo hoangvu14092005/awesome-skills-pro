@@ -1,0 +1,48 @@
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from support import Harness, put, run
+
+
+class GraphBoundaryTests(unittest.TestCase):
+    index = ".cer/tasks/scenario/graph.json"
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.h = Harness(Path(temporary.name))
+        self.git("init", "-q")
+
+    def git(self, *args):
+        result = run("git", "-C", self.h.root, *args)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result.stdout
+
+    def source(self, name, body):
+        return put(self.h.root / name, body)
+
+    def build(self, *options, ok=True):
+        return self.h.cli("graph", "build", "--workspace", self.h.root,
+                          "--task", self.h.task, "--output", self.index, *options, ok=ok)
+
+    def query(self, target, *, direction="dependencies", depth=1, ok=True):
+        return self.h.cli("graph", "query", "--workspace", self.h.root, "--task", self.h.task,
+                          "--index", self.index, "--target", target, "--direction", direction,
+                          "--depth", depth, ok=ok)
+
+    def targets(self, target):
+        return [row["file"] for row in self.query(target)["matches"]]
+
+    @property
+    def index_path(self):
+        return self.h.root / self.index
+
+    def test_ignored_untracked_python_files_do_not_appear_in_the_graph(self):
+        self.source(".gitignore", "scratch/\n")
+        self.source("scratch/generated.py", "def generated(): pass\n")
+        self.source("worker.py", "def work(): pass\n")
+        self.assertEqual(self.build()["files"], 1)
+        self.assertIn("target not found: generated", self.query("generated", ok=False))
