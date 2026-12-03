@@ -117,3 +117,12 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(checks["codex"]["status"], "unverified")
         self.assertEqual(checks["core"]["status"], "ready")
         self.assertEqual(process.call_args.kwargs["timeout"], 15)
+
+    def test_missing_executable_after_discovery_degrades_cleanly(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.subprocess.run", side_effect=FileNotFoundError("fixture disappeared")
+        ):
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex"], {"status": "unverified", "version": None})
+        self.assertEqual(result.stderr, "")
