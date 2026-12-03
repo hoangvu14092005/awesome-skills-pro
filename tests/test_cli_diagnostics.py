@@ -78,3 +78,14 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(checks["codex_model"]["status"], "unverified")
         probe.assert_called_once_with([fixture, "--version"])
         network.assert_not_called()
+
+    def test_missing_git_does_not_hide_codex_or_python(self):
+        with patch("cer.runtime.shutil.which", side_effect={"git": None, "codex": "stub"}.get), patch(
+            "cer.runtime.run_status", return_value=(0, "codex-cli 0.6.0")
+        ):
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        checks = json.loads(result.stdout)
+        self.assertEqual(checks["git"]["status"], "dependency-missing")
+        self.assertEqual(checks["codex"]["status"], "ready")
+        self.assertEqual(checks["core"], {"status": "ready", "python": ".".join(map(str, sys.version_info[:3]))})
