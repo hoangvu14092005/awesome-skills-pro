@@ -232,3 +232,13 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(found.returncode, 0, found.stderr)
         self.assertEqual(json.loads(found.stdout)[0],
                          {"id": "service-atlas-lookup", "purpose": "Synthetic method for selector tests."})
+
+    def test_cli_rejects_unknown_scope_names(self):
+        self.configure()
+        calls = [("read", IMPLEMENT_FALLBACK), ("find", "engineering", "implement")]
+        for args in calls:
+            with self.subTest(command=args[0]):
+                denied = self.run_selector(*args, "--allow", "all")
+                self.assertEqual(denied.returncode, 2, denied.stderr)
+                self.assertIn("invalid choice", denied.stderr)
+                self.assertEqual(denied.stdout, "")
