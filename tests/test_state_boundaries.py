@@ -135,3 +135,12 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.update("--transfer", "session-2", ok=False)
         self.assertIn("checkpoint drift", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_duplicate_evidence_leaves_the_checkpoint_intact(self):
+        self.h.init()
+        receipt = put(self.h.base / "evidence.json", self.evidence("E1"))
+        checkpoint = self.update("--evidence", receipt)
+        put(receipt, self.evidence("E1", status="fail"))
+        error = self.update("--evidence", receipt, ok=False)
+        self.assertIn("duplicate id: E1", error)
+        self.assertEqual(self.show(), checkpoint)
