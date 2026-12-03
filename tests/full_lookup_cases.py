@@ -31,4 +31,7 @@ CASES = (
     ("import-dependency-map", "engineering", "map",
      "graphify-graphify",
      "Build a Graphify dependency map of importer callers before splitting the parser"),
+    ("architecture-decision-log", "engineering", "design",
+     "ecc-architecture-decision-records",
+     "Write architecture decision records for the rejected queue design and retry trade-offs"),
 )
