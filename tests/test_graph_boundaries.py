@@ -146,3 +146,9 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("runner.py", "from namespace import module\n")
         self.build()
         self.assertEqual(self.targets("runner.py"), ["src/namespace/module.py"])
+
+    def test_package_initializer_relative_import_resolves_sibling(self):
+        self.source("src/pkg/__init__.py", "from . import tool\n")
+        self.source("src/pkg/tool.py", "def inspect(): pass\n")
+        self.build()
+        self.assertEqual(self.targets("src/pkg/__init__.py"), ["src/pkg/tool.py"])
