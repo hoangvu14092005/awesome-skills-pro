@@ -126,3 +126,12 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(self.show(), previous)
         updated = self.update("--input", "notes", source.name, "--refresh-revision")
         self.assertEqual(self.h.cli("state", "resume", *self.h.selector), updated)
+
+    def test_session_transfer_is_atomic_when_artifacts_drift(self):
+        self.h.init()
+        source = put(self.h.root / "input.md", "Approved input")
+        checkpoint = self.update("--input", "notes", source.name)
+        put(source, "Unreviewed update")
+        error = self.update("--transfer", "session-2", ok=False)
+        self.assertIn("checkpoint drift", error)
+        self.assertEqual(self.show(), checkpoint)
