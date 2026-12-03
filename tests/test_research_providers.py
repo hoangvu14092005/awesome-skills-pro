@@ -46,3 +46,17 @@ class ProviderDiscoveryTests(unittest.TestCase):
         self.assertEqual(report["provider_coverage"][0]["status"], "degraded")
         self.assertEqual(report["provider_coverage"][0]["leads"], 1)
         self.assertEqual(report["leads"][0]["detail"]["comments"], 7)
+
+    def test_github_distinguishes_issues_from_pull_requests(self):
+        response = {"incomplete_results": False, "items": [
+            {"html_url": "https://github.com/example/retrieval/issues/14", "title": "Issue",
+             "created_at": "2025-01-13T04:00:00Z", "comments": 7},
+            {"html_url": "https://github.com/example/retrieval/pull/15", "title": "Proposed fix",
+             "created_at": "2025-01-14T07:00:00Z", "comments": 1, "pull_request": {}},
+        ]}
+        with mock.patch("cer.research.fetch", return_value=json.dumps(response).encode()):
+            report = self.discover(["github"])
+
+        self.assertEqual([lead["detail"]["is_pull_request"] for lead in report["leads"]],
+                         [False, True])
+        self.assertEqual({lead["role"] for lead in report["leads"]}, {"community-signal"})
