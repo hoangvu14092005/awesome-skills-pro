@@ -141,3 +141,8 @@ class ArchiveVerificationTests(unittest.TestCase):
 
         self.assertEqual(Path(rebuilt["archive"]).read_bytes(), self.archive.read_bytes())
         self.assertEqual(Path(rebuilt["provenance"]).read_bytes(), self.receipt.read_bytes())
+
+    def test_zip_members_use_sorted_allowlist_order(self):
+        listed = load(ROOT / "package-files.json")["files"]
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertEqual(archive.namelist(), sorted(listed))
