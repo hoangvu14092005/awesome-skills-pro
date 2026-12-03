@@ -1,12 +1,13 @@
 import hashlib
 import os
 import stat
+import sys
 import unittest
 import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from support import ROOT
+from support import ROOT, run
 from cer.core import CerError, dump, load
 from cer.package import build, verify_archive
 
@@ -169,3 +170,14 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "invalid ZIP entry: README.md"):
             verify_archive(changed, self.extracted)
         self.assertFalse(self.extracted.exists())
+
+    def test_extract_to_empty_current_directory_preserves_directory_identity(self):
+        self.extracted.mkdir()
+        original_inode = self.extracted.stat().st_ino
+        result = run(sys.executable, ROOT / "scripts/cer.py", "verify-archive", self.archive,
+                     "--extract-to", ".", cwd=self.extracted)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.extracted.stat().st_ino, original_inode)
+        self.assertTrue((self.extracted / "plugin.json").is_file())
+        self.assertFalse(list(self.extracted.glob(".cer-verify-*")))

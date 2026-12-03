@@ -216,22 +216,32 @@ def verify_archive(archive, root):
     expected_checksum = archive.with_suffix(".zip.sha256").read_text(encoding="utf-8").split()
     checksum = digest(archive.read_bytes())
     fail_if(expected_checksum != [checksum, archive.name], "archive checksum mismatch")
-    fail_if(is_link(root) or (root.exists() and any(root.iterdir())), "extract only to an empty directory")
+    existed = root.exists()
+    fail_if(is_link(root) or (existed and any(root.iterdir())), "extract only to an empty directory")
     root.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=root.parent, prefix=".cer-verify-") as temporary:
-        staged = Path(temporary) / "plugin"
+    with tempfile.TemporaryDirectory(dir=root if existed else root.parent, prefix=".cer-verify-") as temporary:
+        working = Path(temporary)
+        staged = working / "plugin"
         staged.mkdir()
         version, count = verify_contents(archive, staged, checksum)
-        existed = root.exists()
         if existed:
-            root.rmdir()
-        try:
+            fail_if(any(path.name != working.name for path in root.iterdir()), "extract only to an empty directory")
+            move_verified_files(staged, root)
+        else:
+            fail_if(root.exists() or is_link(root), "extract only to an empty directory")
             staged.rename(root)
-        except OSError:
-            if existed:
-                root.mkdir(exist_ok=True)
-            raise
     return {"version": version, "sha256": checksum, "files": count, "root": str(root)}
+
+
+def move_verified_files(staged, root):
+    published = []
+    try:
+        for member in list(staged.iterdir()):
+            published.append(member.rename(root / member.name))
+    except OSError:
+        for member in reversed(published):
+            member.rename(staged / member.name)
+        raise
 
 
 def verify_contents(archive, root, checksum):
