@@ -56,3 +56,28 @@ class UpstreamPackageVerificationTests(unittest.TestCase):
                     with self.assertRaisesRegex(CerError, "invalid upstream provenance"):
                         check_upstreams(self.root)
                     entry[field] = original
+
+    def test_local_blob_audit_uses_commit_bytes(self):
+        repo = self.root / "example-reference"
+        hooks = self.root / "empty-hooks"
+        repo.mkdir()
+        hooks.mkdir()
+
+        def git(*args):
+            result = run("git", "-C", repo, "-c", f"core.hooksPath={hooks}",
+                         "-c", "user.name=Archive test", "-c", "user.email=archive@example.test", *args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout.strip()
+
+        git("init", "-q", "--object-format=sha1")
+        expected = b"Committed audit content\n"
+        (repo / "README.md").write_bytes(expected)
+        git("-c", "core.autocrlf=false", "add", "README.md")
+        git("commit", "-q", "--no-gpg-sign", "-m", "Pin reference content")
+        revision = git("rev-parse", "HEAD")
+        (repo / "README.md").write_bytes(b"Changed worktree content\n")
+        entry = {"repository": "https://github.com/example/reference", "files": [{"path": "README.md"}]}
+
+        self.assertEqual(fetched_blobs(entry, revision, checkout=self.root), [
+            {"path": "README.md", "sha256": hashlib.sha256(expected).hexdigest()},
+        ])
