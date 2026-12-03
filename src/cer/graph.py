@@ -21,7 +21,7 @@ MAX_TOTAL_BYTES = 64 * 1024 * 1024
 def snapshot(root):
     fail_if(not shutil.which("git"), "git is required for codebase indexing")
     git = ["git", "-C", str(root)]
-    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, encoding="utf-8",
                          timeout=10, check=False)
     fail_if(top.returncode or Path(top.stdout.strip()).resolve() != root,
             "graph workspace must be the Git root")
