@@ -1,5 +1,13 @@
 # Acceptance procedure
 
+## Packaging, diagnostics and catalog acceptance · 4 December 2026
+
+Lock and package validation passed on the combined changes. The source suite ran 199 cases, with 198 passing and the opt-in Codex CLI lifecycle test skipped. The copied Portable harness then passed all 122 tests with that lifecycle test enabled against a verified ZIP extracted into a separate directory. The new graph and CLI checks run from that extraction in CI. Network and authentication probe results are supplied by test fixtures.
+
+The Full ZIP rebuilt from the pinned sources retained the previously verified SHA-256 `3ff512e852f77a2da9ae672583c9f4019ef15e6f117c461a0338fb004869dff4`. Isolated installation found 1,054 enabled skills and passed all 34 lookup cases. The catalog from that extraction passed the browser suite in Chrome and Edge, including Vietnamese search, pagination focus and the manual copy dialog.
+
+To replay the catalog checks, run `node tests/check_full_catalog_browser.mjs BROWSER PATH_TO_EXTRACTED_PKG/skill-catalog.html` with a Node.js runtime that provides WebSocket and a local Chrome or Edge executable path. This round used Node.js 24. The live model acceptance turns were not part of this verification round.
+
 ## Regression acceptance · 3 December 2026
 
 Lock and package validation passed for the combined change. The default source suite ran 111 cases, with 110 passing and the opt-in Codex CLI lifecycle check skipped. In a separate run, the copied Portable harness passed all 71 tests against the verified, extracted ZIP, including the Codex CLI lifecycle check. Research provider responses used offline fixtures. This acceptance round did not execute the three live model turns required for activation of a new Full candidate.
