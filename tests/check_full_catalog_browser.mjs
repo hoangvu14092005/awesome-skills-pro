@@ -100,6 +100,11 @@ try {
       fields.every(id => document.getElementById(id).labels.length === 1);
   })()`));
 
+  assert(await evaluate(`(() => {
+    const link = document.querySelector('header a');
+    return link.hash === '#finder-title' && document.querySelector(link.hash).tagName === 'H2';
+  })()`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
