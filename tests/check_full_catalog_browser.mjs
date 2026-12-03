@@ -108,6 +108,12 @@ try {
   assert.deepEqual(await evaluate(`Array.from(document.querySelector('#group').options, option => option.value)`),
     ["", "engineering", "research", "ml", "tools"]);
 
+  assert(await evaluate(`(() => {
+    const select = document.querySelector('#source');
+    return Array.from(select.options).some(option => option.value === 'openai' && option.text === 'openai/plugins') &&
+      Array.from(select.options).some(option => option.value === 'ponytail' && option.text === 'DietrichGebert/ponytail');
+  })()`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
