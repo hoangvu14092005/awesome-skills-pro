@@ -129,3 +129,15 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "archive exceeds validation bounds"):
             build(root=self.extracted, output=output, source=False)
         self.assertFalse(list(output.glob("*.zip*")))
+
+    def test_rebuild_is_independent_of_source_line_endings_and_mtime(self):
+        verify_archive(self.archive, self.extracted)
+        readme = self.extracted / "README.md"
+        original = readme.read_bytes()
+        readme.write_bytes(original.replace(b"\n", b"\r\n"))
+        os.utime(readme, (1_000_000_000, 1_000_000_000))
+
+        rebuilt = build(root=self.extracted, output=self.directory / "second", source=False)
+
+        self.assertEqual(Path(rebuilt["archive"]).read_bytes(), self.archive.read_bytes())
+        self.assertEqual(Path(rebuilt["provenance"]).read_bytes(), self.receipt.read_bytes())
