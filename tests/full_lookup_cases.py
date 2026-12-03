@@ -58,4 +58,7 @@ CASES = (
     ("rust-vietnamese-request", "engineering", "diagnose",
      "ecc-rust-testing",
      "Dùng Rust testing để tái hiện lỗi khi task nền bị hủy"),
+    ("csharp-background-worker", "engineering", "diagnose",
+     "ecc-csharp-testing",
+     "Add C# testing for a background worker with a fake clock and shutdown token"),
 )
