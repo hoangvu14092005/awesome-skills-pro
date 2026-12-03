@@ -241,3 +241,11 @@ class RouteCliTests(unittest.TestCase):
         route = json.loads(result.stdout)
         self.assertEqual([module["id"] for module in route["modules"]],
                          ["verification", "literature", "diagnosis"])
+
+    def test_short_route_rejects_either_durable_argument_on_its_own(self):
+        for flag, value in (("--mode", "ENGINEERING"), ("--stage", "requirements")):
+            with self.subTest(flag=flag):
+                result = invoke("route", "--short", flag, value)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("short route cannot carry a durable stage", result.stderr)
+                self.assertEqual(result.stdout, "")
