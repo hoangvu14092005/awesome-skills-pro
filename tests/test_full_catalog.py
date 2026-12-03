@@ -1,0 +1,35 @@
+"""Checks for the Full catalog generator with local provenance fixtures."""
+
+import importlib.util
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+MODULE = Path(__file__).resolve().parents[1] / "scripts/full_catalog.py"
+SPEC = importlib.util.spec_from_file_location("full_catalog", MODULE)
+catalog = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(catalog)
+
+
+class FullCatalogTests(TestCase):
+    def sources(self):
+        sources = [
+            {"id": "matt", "repository": "https://github.com/example/matt", "skills": []},
+            {"id": "other", "repository": "https://github.com/example/other", "skills": []},
+        ]
+        for name, (group, _, _) in catalog.TASKS.items():
+            source = sources[0 if name.startswith("matt-") else 1]
+            source["skills"].append({"name": name, "group": group, "description": "Fixture skill"})
+        return sources
+
+    def render(self, sources=None):
+        html = catalog.render("test-plugin", "1.2.3", self.sources() if sources is None else sources).decode("utf-8")
+        payload = re.search(r'id="catalog-data">(.*?)</script>', html, flags=re.DOTALL)
+        self.assertIsNotNone(payload)
+        return html, json.loads(payload[1])
+
+    def test_starter_mapping_takes_precedence_over_generic_source(self):
+        self.assertEqual(catalog.group_for("orchestra", "orchestra-ml-paper-writing"), "research")
