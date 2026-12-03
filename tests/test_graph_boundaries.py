@@ -152,3 +152,9 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("src/pkg/tool.py", "def inspect(): pass\n")
         self.build()
         self.assertEqual(self.targets("src/pkg/__init__.py"), ["src/pkg/tool.py"])
+
+    def test_relative_import_beyond_package_does_not_match_local_files(self):
+        self.source("src/pkg/client.py", "from ... import service\n")
+        self.source("src/service.py", "def run(): pass\n")
+        self.build()
+        self.assertEqual(self.targets("src/pkg/client.py"), [])
