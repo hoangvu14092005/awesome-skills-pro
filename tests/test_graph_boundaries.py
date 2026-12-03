@@ -90,3 +90,20 @@ class GraphBoundaryTests(unittest.TestCase):
         self.build()
         self.source("README.md", "Second version")
         self.assertEqual(self.query("pipeline")["target"], "pipeline.py")
+
+    def test_repeated_builds_produce_identical_index_bytes(self):
+        fixtures = {
+            "src/pkg/use.py": "from . import inner\nimport pkg.inner\n",
+            "src/pkg/inner.py": "async def run(): pass\n",
+            "bad.py": "def bad syntax\n",
+            "src/pkg/__init__.py": "",
+        }
+        for name, body in fixtures.items():
+            self.source(name, body)
+        first = self.build()
+        payload = self.index_path.read_bytes()
+        for name, body in reversed(list(fixtures.items())):
+            (self.h.root / name).unlink()
+            self.source(name, body)
+        self.assertEqual(self.build(), first)
+        self.assertEqual(self.index_path.read_bytes(), payload)
