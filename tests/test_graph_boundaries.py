@@ -53,3 +53,10 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source(".gitignore", "*.py\n")
         self.assertEqual(self.build()["files"], 1)
         self.assertEqual(self.query("tracked")["target"], "cached.py")
+
+    def test_task_local_python_is_excluded_even_when_tracked(self):
+        self.source(".cer/tasks/scenario/worker.py", "def checkpoint(): pass\n")
+        self.git("add", "--force", ".cer/tasks/scenario/worker.py")
+        self.source("worker.py", "def work(): pass\n")
+        self.assertEqual(self.build()["files"], 1)
+        self.assertIn("target not found: checkpoint", self.query("checkpoint", ok=False))
