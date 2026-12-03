@@ -103,3 +103,17 @@ class ProviderDiscoveryTests(unittest.TestCase):
 
         self.assertEqual([row["status"] for row in report["provider_coverage"]], ["blocked", "pass"])
         self.assertEqual([row["title"] for row in report["leads"]], ["Independent lead"])
+
+    def test_oversize_response_is_bounded_and_other_providers_continue(self):
+        body_limit = 2 * 1024 * 1024
+
+        def open_provider(request, *, timeout):
+            if urlsplit(request.full_url).hostname == "api.github.com":
+                return BytesIO(b" " * (body_limit + 1) + b'{"items":[]}')
+            return BytesIO(b'{"message":{"items":[{"DOI":"10.1234/a","title":["Still available"]}]}}')
+
+        with mock.patch("cer.research.urllib.request.OpenerDirector.open", side_effect=open_provider):
+            report = self.discover(["github", "crossref"])
+
+        self.assertEqual([row["status"] for row in report["provider_coverage"]], ["blocked", "pass"])
+        self.assertEqual([row["title"] for row in report["leads"]], ["Still available"])
