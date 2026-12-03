@@ -9,7 +9,7 @@ from .research import discover
 
 def run_status(args):
     try:
-        result = subprocess.run(args, capture_output=True, text=True, check=False, timeout=15)
+        result = subprocess.run(args, capture_output=True, text=True, errors="replace", check=False, timeout=15)
         return result.returncode, (result.stdout + result.stderr).strip()
     except (OSError, subprocess.TimeoutExpired):
         return None, ""

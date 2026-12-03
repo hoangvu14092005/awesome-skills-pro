@@ -2,10 +2,11 @@ from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from subprocess import CompletedProcess
+import sys
 import unittest
 from unittest.mock import patch
 
-from support import ROOT
+from support import ROOT, run
 from cer.cli import main
 
 
@@ -38,3 +39,18 @@ class DoctorCliTests(unittest.TestCase):
         self.assertEqual(checks["codex_model"]["status"], "dependency-missing")
         self.assertEqual(checks["codex_model"]["model_turn"], "unverified")
         probe.assert_not_called()
+
+    def test_child_diagnostics_tolerate_non_utf8_output(self):
+        runner = """
+import json
+import sys
+from cer.runtime import run_status
+
+child = "import sys; sys.stdout.buffer.write(bytes([255, 10]))"
+print(json.dumps(run_status([sys.executable, "-c", child])))
+"""
+        env = {"PYTHONPATH": str(ROOT / "src")}
+        with patch.dict("os.environ", env):
+            result = run(sys.executable, "-B", "-X", "utf8", "-c", runner)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [0, "\ufffd"])
