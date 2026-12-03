@@ -88,4 +88,7 @@ CASES = (
     ("academic-confidence-plot", "research", "evaluate",
      "orchestra-academic-plotting",
      "Use academic plotting for a publication figure with bootstrap confidence intervals"),
+    ("review-evidence-grading", "research", "literature",
+     "ars-academic-research-suite",
+     "Use academic research suite to record screening decisions and grade evidence for a literature review"),
 )
