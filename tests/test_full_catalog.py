@@ -95,3 +95,7 @@ class FullCatalogTests(TestCase):
                     with patch.object(catalog, "TEMPLATE", template):
                         with self.assertRaisesRegex(ValueError, "marker missing or repeated"):
                             catalog.render("test-plugin", "1.2.3", self.sources())
+
+    def test_source_names_come_from_bundle_provenance(self):
+        _, payload = self.render()
+        self.assertEqual(payload["sources"], {"matt": "example/matt", "other": "example/other"})
