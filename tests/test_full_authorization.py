@@ -58,3 +58,10 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "atlas", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "atlas publish", allowed=granted),
                          ["service-atlas-publish", IMPLEMENT_FALLBACK])
+
+    def test_selection_requires_the_correct_service(self):
+        candidate = route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"])
+        granted = ["external-share"]
+        self.assertEqual(self.find_ids([candidate], "box share", allowed=granted), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "atlas share", allowed=granted),
+                         ["service-atlas-share", IMPLEMENT_FALLBACK])
