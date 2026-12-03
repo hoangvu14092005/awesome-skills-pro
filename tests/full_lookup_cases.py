@@ -67,4 +67,7 @@ CASES = (
     ("django-model-validation", "engineering", "implement",
      "ecc-django-patterns",
      "Apply Django patterns to transactional model validation and error handling"),
+    ("spring-transaction-retry", "engineering", "implement",
+     "ecc-springboot-patterns",
+     "Use Spring Boot Springboot patterns for retry boundaries around a service transaction"),
 )
