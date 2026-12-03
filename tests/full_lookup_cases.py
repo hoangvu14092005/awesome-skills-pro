@@ -10,4 +10,7 @@ CASES = (
     ("vercel-request-traces", "engineering", "diagnose",
      "openai-vercel-observability",
      "Use Vercel observability to trace slow serverless requests and errors"),
+    ("android-startup-jank", "engineering", "diagnose",
+     "openai-test-android-apps-android-performance",
+     "Test Android apps for performance regressions with cold-start timing and frame jank"),
 )
