@@ -73,4 +73,7 @@ CASES = (
     ("mlflow-run-artifacts", "engineering", "implement",
      "orchestra-mlflow",
      "Log model artifacts and hyperparameters with MLflow for reproducible training runs"),
+    ("sentence-embeddings", "engineering", "implement",
+     "orchestra-sentence-transformers",
+     "Batch sentence transformers embeddings for semantic search with normalized vectors"),
 )
