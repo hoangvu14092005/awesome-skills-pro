@@ -144,3 +144,13 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.update("--evidence", receipt, ok=False)
         self.assertIn("duplicate id: E1", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_duplicate_criteria_leave_the_original_plan_intact(self):
+        checkpoint = self.h.init()
+        criteria = put(self.h.base / "duplicate-criteria.json", [
+            {"id": "R2", "text": "Keep the original behavior."},
+            {"id": "R2", "text": "Replace the original behavior."},
+        ])
+        error = self.update("--criteria", criteria, ok=False)
+        self.assertIn("duplicate id: R2", error)
+        self.assertEqual(self.show(), checkpoint)
