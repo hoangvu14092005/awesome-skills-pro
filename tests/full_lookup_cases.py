@@ -46,4 +46,7 @@ CASES = (
     ("redis-session-expiry", "engineering", "implement",
      "ecc-redis-patterns",
      "Use Redis patterns for session expiry and duplicate event suppression"),
+    ("docker-slim-runtime", "engineering", "implement",
+     "ecc-docker-patterns",
+     "Use Docker patterns to move build dependencies out of a multi-stage runtime image"),
 )
