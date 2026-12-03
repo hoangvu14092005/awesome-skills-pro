@@ -135,6 +135,13 @@ try {
   await evaluate(`document.querySelector('#more').click()`);
   assert(await evaluate(`document.activeElement === document.querySelectorAll('#results > li')[24].querySelector('button')`));
 
+  await field("search", "");
+  await field("source", "");
+  await field("group", "");
+  await evaluate(`document.querySelector('#more').click()`);
+  await field("group", "engineering");
+  assert.equal(await evaluate(`document.querySelector('#results').childElementCount`), 24);
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
