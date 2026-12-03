@@ -82,3 +82,14 @@ class ContractBoundaryTests(unittest.TestCase):
         handoff["changes"][0]["artifact"] = untracked.name
         error = self.register("engineering_handoff", handoff)
         self.assertIn("change needs a recorded diff or experiment report", error)
+
+    def test_engineering_handoff_accepts_an_explicit_gap_for_a_failed_check(self):
+        handoff = self.engineering_handoff(status="fail")
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("missing passing test or explicit gap", error)
+        self.assertIn("R1", error)
+        handoff["unverified"] = ["R1"]
+        handoff["baseline_failures"] = ["The parser fixture fails before the change."]
+        saved = self.register("engineering_handoff", handoff, ok=True)
+        self.assertIn("engineering_handoff", [output["kind"] for output in saved["outputs"]])
+        self.assertEqual(saved["evidence"][0]["status"], "fail")
