@@ -43,4 +43,7 @@ CASES = (
     ("postgres-query-planning", "engineering", "implement",
      "ecc-postgres-patterns",
      "Apply Postgres patterns to index a slow tenant-scoped query and read its execution plan"),
+    ("redis-session-expiry", "engineering", "implement",
+     "ecc-redis-patterns",
+     "Use Redis patterns for session expiry and duplicate event suppression"),
 )
