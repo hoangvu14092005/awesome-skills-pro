@@ -49,6 +49,9 @@ jobs:
           path: |
             tests/support.py
             tests/test_state.py
+            tests/test_graph.py
+            tests/test_graph_boundaries.py
+            tests/test_cli_diagnostics.py
             tests/test_state_boundaries.py
             tests/test_contract_boundaries.py
             tests/test_scenarios.py
