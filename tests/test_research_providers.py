@@ -117,3 +117,21 @@ class ProviderDiscoveryTests(unittest.TestCase):
 
         self.assertEqual([row["status"] for row in report["provider_coverage"]], ["blocked", "pass"])
         self.assertEqual([row["title"] for row in report["leads"]], ["Still available"])
+
+    def test_github_request_encodes_query_parameters(self):
+        def open_provider(request, *, timeout):
+            url = urlsplit(request.full_url)
+            self.assertEqual((url.scheme, url.hostname, url.path),
+                             ("https", "api.github.com", "/search/issues"))
+            self.assertEqual(parse_qs(url.query), {
+                "q": ["citation retrieval + evaluation created:2025-01-01..2025-01-31"],
+                "per_page": ["3"], "sort": ["created"], "order": ["desc"],
+            })
+            self.assertGreater(timeout, 0)
+            return BytesIO(b'{"items":[]}')
+
+        with mock.patch("cer.research.urllib.request.OpenerDirector.open", side_effect=open_provider):
+            report = self.discover(["github"], limit=3)
+
+        self.assertEqual(report["inclusive_window"], ["2025-01-01", "2025-01-31"])
+        self.assertEqual(report["provider_coverage"][0]["leads"], 0)
