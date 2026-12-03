@@ -142,6 +142,18 @@ try {
   await field("group", "engineering");
   assert.equal(await evaluate(`document.querySelector('#results').childElementCount`), 24);
 
+  function visibleCommands() {
+    return evaluate(`Array.from(document.querySelectorAll('#results code'), code => code.textContent)`);
+  }
+
+  await field("group", "");
+  await field("source", "");
+  await field("search", "sửa lỗi có kiểm thử");
+  const normal = await visibleCommands();
+  await field("search", "  kiểm    thử   lỗi  sửa có  ");
+  assert.deepEqual(await visibleCommands(), normal);
+  assert.equal(normal[0], "$codex-engineering-research:superpowers-test-driven-development");
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
