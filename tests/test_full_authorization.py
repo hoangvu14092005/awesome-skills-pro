@@ -1,6 +1,13 @@
 import importlib.util
+import hashlib
+import json
 from pathlib import Path
+import shutil
+import sys
+from tempfile import TemporaryDirectory
 import unittest
+
+from support import isolated_environment, run
 
 
 SELECTOR_PATH = Path(__file__).resolve().parents[1] / "full/skills/engineering-research/select_skill.py"
@@ -116,3 +123,47 @@ class FullAuthorizationTests(unittest.TestCase):
         ]
         self.assertEqual(self.find_ids(methods, "atlas share"),
                          ["guide-atlas-draft", "guide-atlas-review", IMPLEMENT_FALLBACK])
+
+
+class FullAuthorizationCliTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory(prefix="cer-auth-")
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.package = self.base / "package"
+        self.entry = self.package / "skills/engineering-research"
+        self.entry.mkdir(parents=True)
+        self.cli = self.entry / "select_skill.py"
+        shutil.copyfile(SELECTOR_PATH, self.cli)
+        self.workspace = self.base / "task"
+        self.workspace.mkdir()
+        self.home = self.base / "home"
+        self.home.mkdir()
+        self.rows = [self.method(IMPLEMENT_FALLBACK)]
+
+    def method(self, identifier, *, content="Synthetic method body.\n", **conditions):
+        relative = Path("upstreams") / identifier / "SKILL.md"
+        path = self.package / relative
+        path.parent.mkdir(parents=True)
+        data = content.encode("utf-8")
+        path.write_bytes(data)
+        return route(identifier, upstream=relative.as_posix(), sha256=hashlib.sha256(data).hexdigest(),
+                     **conditions)
+
+    def configure(self, *methods):
+        self.rows.extend(methods)
+        (self.entry / "index.json").write_text(json.dumps(self.rows), encoding="utf-8")
+
+    def run_selector(self, *args):
+        return run(sys.executable, "-B", self.cli, *args, cwd=self.workspace,
+                   env=isolated_environment(self.home))
+
+    def test_denied_read_checks_authorization_before_opening_method_file(self):
+        method = self.method("service-atlas-share", requires=["external-share"])
+        self.configure(method)
+        (self.package / method["upstream"]).unlink()
+
+        denied = self.run_selector("read", method["id"])
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertIn("authorization", denied.stderr)
+        self.assertEqual(denied.stdout, "")
