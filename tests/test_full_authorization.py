@@ -194,3 +194,11 @@ class FullAuthorizationCliTests(unittest.TestCase):
                                     "--allow", "billing-operation")
         self.assertEqual(allowed.returncode, 0, allowed.stderr)
         self.assertIn("Synthetic method body.", allowed.stdout)
+
+    def test_explicit_read_cannot_bypass_automatic_eligibility(self):
+        method = self.method("service-atlas-billing", intents=[], requires=["billing-operation"])
+        self.configure(method)
+        denied = self.run_selector("read", method["id"], "--allow", "billing-operation")
+        self.assertEqual(denied.returncode, 2, denied.stderr)
+        self.assertIn("ineligible", denied.stderr)
+        self.assertEqual(denied.stdout, "")
