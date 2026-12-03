@@ -32,3 +32,15 @@ class FullAuthorizationTests(unittest.TestCase):
         fallback = route(IMPLEMENT_FALLBACK)
         choices = selector.find([fallback, *rows], "engineering", "implement", query, allowed)
         return [choice["id"] for choice in choices]
+
+    def test_selection_requires_both_private_read_and_billing_scope(self):
+        candidate = route("service-customer-billing", domain=["customer", "billing"],
+                          requires=["private-read", "billing-operation"])
+        for granted in ([], ["private-read"], ["billing-operation"]):
+            with self.subTest(granted=granted):
+                self.assertEqual(self.find_ids([candidate], "customer billing", allowed=granted),
+                                 [IMPLEMENT_FALLBACK])
+
+        granted = ["billing-operation", "private-read"]
+        self.assertEqual(self.find_ids([candidate], "customer billing", allowed=granted),
+                         ["service-customer-billing", IMPLEMENT_FALLBACK])
