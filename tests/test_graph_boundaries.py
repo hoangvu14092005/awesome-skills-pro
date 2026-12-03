@@ -158,3 +158,11 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("src/service.py", "def run(): pass\n")
         self.build()
         self.assertEqual(self.targets("src/pkg/client.py"), [])
+
+    def test_explicit_roots_resolve_multiple_source_directories(self):
+        self.source("backend/service.py", "from shared import token\n")
+        self.source("components/shared/token.py", "VALUE = 2\n")
+        self.build("--source-root", "backend", "--source-root", "components")
+        self.assertEqual(self.targets("backend/service.py"), ["components/shared/token.py"])
+        self.assertEqual(json.loads(self.index_path.read_text(encoding="utf-8"))["source_roots"],
+                         ["backend", "components"])
