@@ -85,3 +85,9 @@ class PairedEvaluationTests(unittest.TestCase):
         cases = [{"id": str(number), "score": 0} for number in range(501)]
         with self.assertRaisesRegex(CerError, "bootstrap budget exceeded"):
             self.compare(cases, cases, resamples=10_000)
+
+    def test_duplicate_case_ids_cannot_overwrite_scores(self):
+        baseline = [{"id": "a", "score": 1}, {"id": "b", "score": 2}]
+        candidate = [{"id": "a", "score": 1}, {"id": "b", "score": 2}, {"id": "b", "score": 9}]
+        with self.assertRaisesRegex(CerError, "duplicate case ID: b"):
+            self.compare(baseline, candidate)
