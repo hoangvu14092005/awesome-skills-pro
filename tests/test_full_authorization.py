@@ -168,6 +168,26 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertIn("authorization", denied.stderr)
         self.assertEqual(denied.stdout, "")
 
+    def test_cli_apply_does_not_change_local_files_or_create_task_state(self):
+        method = self.method("service-atlas-publish", domain=["atlas", "publish"],
+                             requires=["external-write"])
+        self.configure(method)
+        (self.workspace / "existing.txt").write_text("task input", encoding="utf-8")
+        (self.home / "config.toml").write_text("[analytics]\nenabled = false\n", encoding="utf-8")
+
+        def snapshot():
+            return {
+                path.relative_to(self.base): None if path.is_dir() else (path.read_bytes(), path.stat().st_mtime_ns)
+                for path in self.base.rglob("*")
+            }
+
+        before = snapshot()
+        applied = self.run_selector("find", "engineering", "implement", "atlas publish",
+                                    "--allow", "external-write", "--apply")
+        self.assertEqual(applied.returncode, 0, applied.stderr)
+        self.assertIn("Specialist: service-atlas-publish", applied.stdout)
+        self.assertEqual(snapshot(), before)
+
     def test_explicit_read_returns_verified_utf8_method_when_authorized(self):
         method = self.method("service-atlas-report", content="Báo cáo thử nghiệm.\n",
                              requires=["private-read"])
