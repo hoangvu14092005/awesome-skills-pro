@@ -11,8 +11,8 @@ from .core import ROOT, CerError, contract, dump, fail_if, load
 from .registry import route
 
 
-def command(sub, name, execute):
-    parser = sub.add_parser(name)
+def command(sub, name, execute, **parser_options):
+    parser = sub.add_parser(name, **parser_options)
     parser.set_defaults(execute=execute)
     return parser
 
@@ -87,7 +87,8 @@ def parser_for_cli():
     parser = argparse.ArgumentParser(prog="cer", description="Codex Engineering Research utilities")
     sub = parser.add_subparsers(required=True)
     command(sub, "setup", lambda _: runtime.setup())
-    doctor = command(sub, "doctor", lambda a: runtime.doctor(a.probe_network, a.check_auth))
+    doctor = command(sub, "doctor", lambda a: runtime.doctor(a.probe_network, a.check_auth),
+                     allow_abbrev=False)
     doctor.add_argument("--probe-network", action="store_true")
     doctor.add_argument("--check-auth", action="store_true")
     routing = command(sub, "route", lambda a: route(a.mode, a.stage, a.use, a.short))

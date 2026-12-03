@@ -9,7 +9,7 @@ from .research import discover
 
 def run_status(args):
     try:
-        result = subprocess.run(args, capture_output=True, text=True, check=False, timeout=15)
+        result = subprocess.run(args, capture_output=True, text=True, errors="replace", check=False, timeout=15)
         return result.returncode, (result.stdout + result.stderr).strip()
     except (OSError, subprocess.TimeoutExpired):
         return None, ""
@@ -39,6 +39,8 @@ def doctor(probe_network=False, check_auth=False):
             checks["codex_model"] = {"status": status, "model_turn": "unverified"}
     else:
         checks["codex"] = {"status": "dependency-missing"}
+        if check_auth:
+            checks["codex_model"] = {"status": "dependency-missing", "model_turn": "unverified"}
     if probe_network:
         result = discover("Python packaging", "2024-01-01", "2025-01-01", ["crossref"], 1)
         available = result["provider_coverage"][0]
