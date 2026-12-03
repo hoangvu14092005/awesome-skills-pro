@@ -89,3 +89,12 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(checks["git"]["status"], "dependency-missing")
         self.assertEqual(checks["codex"]["status"], "ready")
         self.assertEqual(checks["core"], {"status": "ready", "python": ".".join(map(str, sys.version_info[:3]))})
+
+    def test_unrecognized_version_output_is_not_published(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", return_value=(0, "unrecognized diagnostic text")
+        ):
+            result = invoke("doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex"], {"status": "ready", "version": None})
+        self.assertNotIn("unrecognized diagnostic text", result.stdout + result.stderr)
