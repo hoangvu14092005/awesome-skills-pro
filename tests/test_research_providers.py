@@ -33,3 +33,16 @@ class ProviderDiscoveryTests(unittest.TestCase):
                          ["https://arxiv.org/abs/2501.00001v2"])
         self.assertEqual(report["leads"][0]["title"], "A study about citation retrieval")
         self.assertEqual(report["provider_coverage"][0]["leads"], 1)
+
+    def test_github_reports_incomplete_coverage(self):
+        response = {"total_count": 28, "incomplete_results": True, "items": [
+            {"html_url": "https://github.com/example/retrieval/issues/14",
+             "title": "Benchmark results differ", "created_at": "2025-01-13T04:00:00Z",
+             "comments": 7},
+        ]}
+        with mock.patch("cer.research.fetch", return_value=json.dumps(response).encode()):
+            report = self.discover(["github"], limit=1)
+
+        self.assertEqual(report["provider_coverage"][0]["status"], "degraded")
+        self.assertEqual(report["provider_coverage"][0]["leads"], 1)
+        self.assertEqual(report["leads"][0]["detail"]["comments"], 7)
