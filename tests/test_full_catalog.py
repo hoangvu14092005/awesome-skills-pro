@@ -41,3 +41,6 @@ class FullCatalogTests(TestCase):
         for source in ("ars", "last30days"):
             with self.subTest(source=source):
                 self.assertEqual(catalog.group_for(source, source + "-field-notes"), "research")
+
+    def test_generic_openai_skill_is_categorized_as_tools(self):
+        self.assertEqual(catalog.group_for("openai", "openai-project-setup"), "tools")
