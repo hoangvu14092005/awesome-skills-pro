@@ -264,3 +264,11 @@ class RouteCliTests(unittest.TestCase):
         self.assertIn("select at least one", result.stderr)
         self.assertIn("literature", result.stderr)
         self.assertEqual(result.stdout, "")
+
+    def test_verification_route_requires_both_declared_output_kinds(self):
+        result = invoke("route", "--mode", "ENGINEERING", "--stage", "verification")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        route = json.loads(result.stdout)
+        self.assertEqual(route["exit_outputs_all"], ["verification", "engineering_handoff"])
+        self.assertNotIn("exit_outputs_any_of", route)
+        self.assertEqual([module["id"] for module in route["modules"]], ["verification", "handoff"])
