@@ -179,3 +179,11 @@ class StateBoundaryTests(unittest.TestCase):
         next_plan = self.update(*options, "--clear-blockers")
         self.assertEqual(next_plan["stage"], "design")
         self.assertEqual(next_plan["blockers"], [])
+
+    def test_a_past_passing_receipt_cannot_authorize_advancement(self):
+        self.h.init()
+        self.h.attach("requirements", "R1 scope", advance=False)
+        checkpoint = self.show()
+        error = self.update("--advance", ok=False)
+        self.assertIn("new passing evidence", error)
+        self.assertEqual(self.show(), checkpoint)
