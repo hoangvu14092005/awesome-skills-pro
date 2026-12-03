@@ -13,4 +13,7 @@ CASES = (
     ("android-startup-jank", "engineering", "diagnose",
      "openai-test-android-apps-android-performance",
      "Test Android apps for performance regressions with cold-start timing and frame jank"),
+    ("signup-browser-traces", "engineering", "review",
+     "addy-browser-testing-with-devtools",
+     "Review signup browser testing with Chrome DevTools traces and console output"),
 )
