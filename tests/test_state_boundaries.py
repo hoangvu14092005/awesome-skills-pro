@@ -36,3 +36,15 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(note.read_text(encoding="utf-8"), "A note from the first attempt")
         self.assertTrue(self.plan_path.with_name("progress.md").is_file())
         self.assertEqual(self.h.cli("state", "resume", *self.h.selector), plan)
+
+    def test_repeated_initialization_preserves_existing_checkpoint(self):
+        self.h.init()
+        previous = self.update("--next-action", "Continue from the checkpoint")
+        original = self.plan_path.read_bytes()
+        criteria = put(self.h.base / "new-criteria.json", [{"id": "R2", "text": "Do other work"}])
+        error = self.h.cli("state", "init", *self.h.selector, "--mode", self.h.mode,
+                           "--goal", "Replace the task", "--criteria", criteria,
+                           "--next-action", "Start over", ok=False)
+        self.assertIn("task already exists", error)
+        self.assertEqual(self.plan_path.read_bytes(), original)
+        self.assertEqual(self.show(), previous)
