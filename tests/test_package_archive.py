@@ -64,3 +64,10 @@ class ArchiveVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(CerError, "provenance file hash mismatch: README.md"):
             verify_archive(self.archive, self.extracted)
         self.assertFalse(self.extracted.exists())
+
+    def test_provenance_tracks_the_exact_reference_lock(self):
+        self.edit_receipt(lambda receipt: receipt["reference_provenance"].reverse())
+
+        with self.assertRaisesRegex(CerError, "provenance receipt"):
+            verify_archive(self.archive, self.extracted)
+        self.assertFalse(self.extracted.exists())
