@@ -61,3 +61,12 @@ class PairedEvaluationTests(unittest.TestCase):
         self.assertEqual(ordered["interval_95"], shuffled["interval_95"])
         self.assertEqual(ordered["counts"], shuffled["counts"])
         self.assertNotEqual(ordered["input_sha256"], shuffled["input_sha256"])
+
+    def test_large_integer_scores_retain_unit_differences(self):
+        baseline = [{"id": "a", "score": 10**20}, {"id": "b", "score": 10**20 + 2}]
+        candidate = [{"id": "a", "score": 10**20 + 1}, {"id": "b", "score": 10**20 + 3}]
+        report = self.compare(baseline, candidate)
+
+        self.assertEqual(report["effect"], 1)
+        self.assertEqual(report["interval_95"], [1, 1])
+        self.assertEqual(report["counts"], {"better": 2, "worse": 0, "equal": 0})
