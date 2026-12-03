@@ -233,3 +233,11 @@ class RouteCliTests(unittest.TestCase):
         route = json.loads(result.stdout)
         self.assertEqual(route["stage"], "requirements")
         self.assertEqual([module["id"] for module in route["modules"]], ["requirements"])
+
+    def test_repeated_use_preserves_required_then_first_requested_module_order(self):
+        result = invoke("route", "--short", "--use", "literature", "--use", "verification",
+                        "--use", "diagnosis", "--use", "literature")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        route = json.loads(result.stdout)
+        self.assertEqual([module["id"] for module in route["modules"]],
+                         ["verification", "literature", "diagnosis"])
