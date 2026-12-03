@@ -90,3 +90,11 @@ class ArchiveVerificationTests(unittest.TestCase):
                     "classification": "original implementation",
                 })
         self.assertEqual(receipt["third_party_files"], [])
+
+    def test_archive_uses_canonical_timestamp_and_member_modes(self):
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertEqual({row.date_time for row in archive.infolist()}, {(1980, 1, 1, 0, 0, 0)})
+            self.assertEqual({row.create_system for row in archive.infolist()}, {3})
+            self.assertEqual({row.external_attr >> 16 for row in archive.infolist()},
+                             {stat.S_IFREG | 0o644})
+            self.assertEqual({row.compress_type for row in archive.infolist()}, {zipfile.ZIP_STORED})
