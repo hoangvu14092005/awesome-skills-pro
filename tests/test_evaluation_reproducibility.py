@@ -70,3 +70,13 @@ class PairedEvaluationTests(unittest.TestCase):
         self.assertEqual(report["effect"], 1)
         self.assertEqual(report["interval_95"], [1, 1])
         self.assertEqual(report["counts"], {"better": 2, "worse": 0, "equal": 0})
+
+    def test_threshold_interpretation_uses_bootstrap_interval(self):
+        baseline = [{"id": "a", "score": 2}, {"id": "b", "score": 4}]
+        candidate = [{"id": "a", "score": 3}, {"id": "b", "score": 7}]
+        for minimum, verdict in [(1, "threshold_supported"), (2, "inconclusive"), (4, "below_threshold")]:
+            with self.subTest(minimum=minimum):
+                report = self.compare(baseline, candidate, min_effect=minimum)
+
+                self.assertEqual(report["interval_95"], [1, 3])
+                self.assertEqual(report["assessment"], verdict)
