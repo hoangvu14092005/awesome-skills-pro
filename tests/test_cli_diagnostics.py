@@ -205,3 +205,10 @@ class SetupCliTests(unittest.TestCase):
             self.assertEqual(marker.read_text(encoding="utf-8"), "example input")
             self.assertEqual(config.read_text(encoding="utf-8"), "example configuration")
             self.assertEqual({path.relative_to(base): path.stat().st_mtime_ns for path in base.rglob("*")}, before)
+
+    def test_setup_requires_the_package_capability_registry(self):
+        with TemporaryDirectory(prefix="cer-setup-") as temporary, patch("cer.runtime.ROOT", Path(temporary)):
+            result = invoke("setup")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("missing its capability registry", result.stderr)
+        self.assertEqual(result.stdout, "")
