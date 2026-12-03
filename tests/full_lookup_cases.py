@@ -7,4 +7,7 @@ CASES = (
     ("swiftui-view-invalidation", "engineering", "implement",
      "openai-build-ios-apps-swiftui-performance-audit",
      "Audit SwiftUI performance and shrink repeated view invalidation during scrolling"),
+    ("vercel-request-traces", "engineering", "diagnose",
+     "openai-vercel-observability",
+     "Use Vercel observability to trace slow serverless requests and errors"),
 )
