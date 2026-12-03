@@ -49,4 +49,7 @@ CASES = (
     ("docker-slim-runtime", "engineering", "implement",
      "ecc-docker-patterns",
      "Use Docker patterns to move build dependencies out of a multi-stage runtime image"),
+    ("kubernetes-probe-rollout", "engineering", "implement",
+     "ecc-kubernetes-patterns",
+     "Apply Kubernetes patterns for readiness probes and a safe service rollout"),
 )
