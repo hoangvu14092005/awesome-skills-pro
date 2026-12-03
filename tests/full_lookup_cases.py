@@ -91,4 +91,7 @@ CASES = (
     ("review-evidence-grading", "research", "literature",
      "ars-academic-research-suite",
      "Use academic research suite to record screening decisions and grade evidence for a literature review"),
+    ("cited-breakdown-criteria", "engineering", "plan",
+     "addy-planning-and-task-breakdown",
+     "Use planning and task breakdown to write acceptance criteria for a staged parser migration"),
 )
