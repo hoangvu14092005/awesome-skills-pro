@@ -36,3 +36,8 @@ class FullCatalogTests(TestCase):
 
     def test_generic_orchestra_skill_is_categorized_as_ml(self):
         self.assertEqual(catalog.group_for("orchestra", "orchestra-training-logs"), "ml")
+
+    def test_academic_and_recent_sources_default_to_research(self):
+        for source in ("ars", "last30days"):
+            with self.subTest(source=source):
+                self.assertEqual(catalog.group_for(source, source + "-field-notes"), "research")
