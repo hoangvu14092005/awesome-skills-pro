@@ -35,3 +35,14 @@ class ScreeningReconciliationTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(CerError, "conflicting DOIs"):
             screen(corpus, [], reviews=2)
+
+    def test_legacy_arxiv_versions_resolve_to_canonical_study(self):
+        corpus = [
+            study("abstract", "https://arxiv.org/abs/hep-ex/0307015v1"),
+            study("pdf", "https://export.arxiv.org/pdf/hep-ex/0307015v2.pdf"),
+            study("other", "https://arxiv.org/abs/hep-ex/0307016"),
+        ]
+        report = screen(corpus, [], reviews=2)
+
+        self.assertEqual(report["duplicates"], {"pdf": "abstract"})
+        self.assertEqual(report["counts"]["screened_unique"], 2)
