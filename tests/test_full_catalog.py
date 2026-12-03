@@ -85,3 +85,13 @@ class FullCatalogTests(TestCase):
         entry = next(row for row in payload["skills"] if row["id"] == source["name"])
         self.assertEqual(entry["description"], source["description"])
         self.assertIn(r"\u003c 2 giây", html)
+
+    def test_catalog_requires_exactly_one_payload_marker(self):
+        with TemporaryDirectory() as temporary:
+            template = Path(temporary) / "catalog.html"
+            for content in ("no marker", "__CER_CATALOG_DATA__ __CER_CATALOG_DATA__"):
+                with self.subTest(content=content):
+                    template.write_text(content, encoding="utf-8")
+                    with patch.object(catalog, "TEMPLATE", template):
+                        with self.assertRaisesRegex(ValueError, "marker missing or repeated"):
+                            catalog.render("test-plugin", "1.2.3", self.sources())
