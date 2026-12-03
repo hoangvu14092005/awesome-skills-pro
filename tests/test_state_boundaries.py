@@ -166,3 +166,16 @@ class StateBoundaryTests(unittest.TestCase):
         error = self.update("--criteria", criteria, ok=False)
         self.assertIn("acceptance criteria can change only while scoping or deciding", error)
         self.assertEqual(self.show()["acceptance_criteria"], revised)
+
+    def test_blocked_stage_advances_only_when_the_blocker_is_cleared(self):
+        self.h.init()
+        blocked = self.update("--blocker", "Waiting for the acceptance fixture")
+        artifact = put(self.h.root / "requirements.md", "R1 scope")
+        receipt = put(self.h.base / "receipt.json", self.evidence("scope-check"))
+        options = ("--output", "requirements", artifact.name, "--evidence", receipt, "--advance")
+        error = self.update(*options, ok=False)
+        self.assertIn("resolve recorded blockers", error)
+        self.assertEqual(self.show(), blocked)
+        next_plan = self.update(*options, "--clear-blockers")
+        self.assertEqual(next_plan["stage"], "design")
+        self.assertEqual(next_plan["blockers"], [])
