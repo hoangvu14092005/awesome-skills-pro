@@ -172,6 +172,13 @@ try {
   assert.equal((await visibleCommands()).length, 24);
   assert(await evaluate(`!document.querySelector('#more').hidden`));
 
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => {}}});
+    document.querySelector('#results button').click()`);
+  assert(await evaluate(`document.querySelector('#feedback').getAttribute('role') === 'status' &&
+    document.querySelector('#feedback').textContent.includes('ars-academic-research-suite')`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
