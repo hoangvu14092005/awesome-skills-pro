@@ -94,4 +94,7 @@ CASES = (
     ("cited-breakdown-criteria", "engineering", "plan",
      "addy-planning-and-task-breakdown",
      "Use planning and task breakdown to write acceptance criteria for a staged parser migration"),
+    ("vega-chart-accessibility", "engineering", "review",
+     "openai-build-web-data-visualization-accessibility-and-7115beb44",
+     "Review build web data visualization for accessibility and color contrast in a chart"),
 )
