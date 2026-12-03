@@ -1,5 +1,9 @@
 # Acceptance procedure
 
+## Regression acceptance · 3 December 2026
+
+Lock and package validation passed for the combined change. The default source suite ran 111 cases, with 110 passing and the opt-in Codex CLI lifecycle check skipped. In a separate run, the copied Portable harness passed all 71 tests against the verified, extracted ZIP, including the Codex CLI lifecycle check. Research provider responses used offline fixtures. This acceptance round did not execute the three live model turns required for activation of a new Full candidate.
+
 ## Current Full release
 
 See the [Full.8 integration report](full8-integration.md) for the historical release checksum, observed model turns and usage results. The dated sections below describe earlier versions.
