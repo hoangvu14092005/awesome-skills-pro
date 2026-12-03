@@ -75,3 +75,10 @@ class ContractBoundaryTests(unittest.TestCase):
         self.assertIn("test receipt does not match recorded execution evidence", error)
         plan = self.h.cli("state", "resume", *self.h.selector)
         self.assertEqual([output["kind"] for output in plan["outputs"]], ["diff"])
+
+    def test_engineering_handoff_rejects_an_unregistered_change_file(self):
+        handoff = self.engineering_handoff()
+        untracked = put(self.h.root / "other.patch", "Separate unrecorded work")
+        handoff["changes"][0]["artifact"] = untracked.name
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("change needs a recorded diff or experiment report", error)
