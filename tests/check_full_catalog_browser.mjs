@@ -179,6 +179,17 @@ try {
   assert(await evaluate(`document.querySelector('#feedback').getAttribute('role') === 'status' &&
     document.querySelector('#feedback').textContent.includes('ars-academic-research-suite')`));
 
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => { throw Error('denied'); }}});
+    document.querySelector('#results button').click()`);
+  assert(await evaluate(`(() => {
+    const input = document.querySelector('#manual-copy');
+    return input.readOnly && document.activeElement === input && input.selectionStart === 0 &&
+      input.selectionEnd === input.value.length && input.getAttribute('aria-describedby') === 'fallback-help';
+  })()`));
+  await evaluate(`document.querySelector('#fallback').close()`);
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
