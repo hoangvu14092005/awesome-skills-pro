@@ -1,12 +1,14 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+from pathlib import Path
 from subprocess import CompletedProcess, TimeoutExpired
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import call, patch
 
-from support import ROOT, run
+from support import CER, ROOT, isolated_environment, put, run
 from cer.cli import main
 
 
@@ -181,3 +183,25 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(checks["network"], {"status": "resource-unavailable", "provider": "crossref",
                                              "detail": "fixture timeout"})
         self.assertEqual(checks["codex_model"], {"status": "ready", "model_turn": "unverified"})
+
+
+class SetupCliTests(unittest.TestCase):
+    def test_setup_preserves_the_task_and_home(self):
+        with TemporaryDirectory(prefix="cer-setup-") as temporary:
+            base = Path(temporary)
+            workspace = base / "task"
+            workspace.mkdir()
+            home = base / "home"
+            home.mkdir()
+            marker = put(workspace / "input.txt", "example input")
+            config = put(home / "config.toml", "example configuration")
+            before = {path.relative_to(base): path.stat().st_mtime_ns for path in base.rglob("*")}
+
+            result = run(sys.executable, "-B", CER, "setup", cwd=workspace,
+                         env=isolated_environment(home))
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["dependency_changes"], [])
+            self.assertEqual(marker.read_text(encoding="utf-8"), "example input")
+            self.assertEqual(config.read_text(encoding="utf-8"), "example configuration")
+            self.assertEqual({path.relative_to(base): path.stat().st_mtime_ns for path in base.rglob("*")}, before)
