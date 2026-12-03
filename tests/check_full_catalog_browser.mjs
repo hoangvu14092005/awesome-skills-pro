@@ -92,6 +92,115 @@ try {
   assert.equal(await evaluate('document.getElementById("fallback").open'), true);
   assert.equal(await evaluate('document.getElementById("manual-copy").value'),
     "$codex-engineering-research:ars-academic-research-suite");
+  await evaluate(`document.querySelector('#fallback').close()`);
+
+  assert(await evaluate(`(() => {
+    const fields = ['search', 'group', 'source'];
+    return document.documentElement.lang === 'vi' &&
+      fields.every(id => document.getElementById(id).labels.length === 1);
+  })()`));
+
+  assert(await evaluate(`(() => {
+    const link = document.querySelector('header a');
+    return link.hash === '#finder-title' && document.querySelector(link.hash).tagName === 'H2';
+  })()`));
+
+  assert.deepEqual(await evaluate(`Array.from(document.querySelector('#group').options, option => option.value)`),
+    ["", "engineering", "research", "ml", "tools"]);
+
+  assert(await evaluate(`(() => {
+    const select = document.querySelector('#source');
+    return Array.from(select.options).some(option => option.value === 'openai' && option.text === 'openai/plugins') &&
+      Array.from(select.options).some(option => option.value === 'ponytail' && option.text === 'DietrichGebert/ponytail');
+  })()`));
+
+  assert(await evaluate(`(() => {
+    const card = Array.from(document.querySelectorAll('#tasks > li')).find(
+      row => row.querySelector('code').textContent.endsWith(':matt-domain-modeling'));
+    const button = card.querySelector('button');
+    return button.type === 'button' && button.getAttribute('aria-label').includes(card.querySelector('h3').textContent);
+  })()`));
+
+  async function field(id, value) {
+    await evaluate(`(() => {
+      const control = document.getElementById(${JSON.stringify(id)});
+      control.value = ${JSON.stringify(value)};
+      control.dispatchEvent(new Event(control.tagName === "INPUT" ? "input" : "change"));
+    })()`);
+  }
+
+  await field("search", "");
+  await field("source", "");
+  await field("group", "");
+  await evaluate(`document.querySelector('#more').click()`);
+  assert(await evaluate(`document.activeElement === document.querySelectorAll('#results > li')[24].querySelector('button')`));
+
+  await field("search", "");
+  await field("source", "");
+  await field("group", "");
+  await evaluate(`document.querySelector('#more').click()`);
+  await field("group", "engineering");
+  assert.equal(await evaluate(`document.querySelector('#results').childElementCount`), 24);
+
+  function visibleCommands() {
+    return evaluate(`Array.from(document.querySelectorAll('#results code'), code => code.textContent)`);
+  }
+
+  await field("group", "");
+  await field("source", "");
+  await field("search", "sửa lỗi có kiểm thử");
+  const normal = await visibleCommands();
+  await field("search", "  kiểm    thử   lỗi  sửa có  ");
+  assert.deepEqual(await visibleCommands(), normal);
+  assert.equal(normal[0], "$codex-engineering-research:superpowers-test-driven-development");
+
+  await field("group", "");
+  await field("source", "");
+  await field("search", "đọc kiến trúc codebase");
+  const accented = await visibleCommands();
+  await field("search", "doc kien truc codebase");
+  assert.deepEqual(await visibleCommands(), accented);
+  assert.deepEqual(accented, ["$codex-engineering-research:graphify-graphify"]);
+
+  await field("search", "");
+  await field("group", "engineering");
+  await field("source", "ars");
+  assert.deepEqual(await visibleCommands(), []);
+  assert(await evaluate(`document.querySelector('#more').hidden`));
+  await field("group", "");
+  await field("source", "");
+  assert.equal((await visibleCommands()).length, 24);
+  assert(await evaluate(`!document.querySelector('#more').hidden`));
+
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => {}}});
+    document.querySelector('#results button').click()`);
+  assert(await evaluate(`document.querySelector('#feedback').getAttribute('role') === 'status' &&
+    document.querySelector('#feedback').textContent.includes('ars-academic-research-suite')`));
+
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => { throw Error('denied'); }}});
+    document.querySelector('#results button').click()`);
+  assert(await evaluate(`(() => {
+    const input = document.querySelector('#manual-copy');
+    return input.readOnly && document.activeElement === input && input.selectionStart === 0 &&
+      input.selectionEnd === input.value.length && input.getAttribute('aria-describedby') === 'fallback-help';
+  })()`));
+  await evaluate(`document.querySelector('#fallback').close()`);
+
+  await field("source", "ars");
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: {writeText: async () => { throw Error('denied'); }}});
+    const trigger = document.querySelector('#results button');
+    trigger.focus();
+    trigger.click()`);
+  await request("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await request("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await until(() => evaluate(`!document.querySelector('#fallback').open`), "Escape closes manual copy");
+  assert(await evaluate(`document.activeElement === document.querySelector('#results button')`));
+
   await request("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.getElementById("fallback").close()');
   assert(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
