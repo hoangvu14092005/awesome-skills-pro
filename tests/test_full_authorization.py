@@ -65,3 +65,12 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "box share", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "atlas share", allowed=granted),
                          ["service-atlas-share", IMPLEMENT_FALLBACK])
+
+    def test_share_request_does_not_select_a_delete_method_with_delete_permission(self):
+        methods = [
+            route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"]),
+            route("service-atlas-delete", domain=["atlas", "delete"], requires=["external-delete"]),
+        ]
+        granted = ["external-share", "external-delete"]
+        self.assertEqual(self.find_ids(methods, "atlas share", allowed=granted),
+                         ["service-atlas-share", IMPLEMENT_FALLBACK])
