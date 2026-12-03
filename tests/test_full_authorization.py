@@ -21,3 +21,14 @@ class FullAuthorizationTests(unittest.TestCase):
         restricted = route(IMPLEMENT_FALLBACK, requires=["external-write"])
         with self.assertRaisesRegex(ValueError, "fallback"):
             selector.find([restricted], "engineering", "implement", "dropbox organize", ["external-write"])
+
+    def test_fallback_cannot_require_domain_terms_even_when_they_match(self):
+        restricted = route(IMPLEMENT_FALLBACK, domain=["dropbox", "share"])
+        specialist = route("guide-dropbox-share")
+        with self.assertRaisesRegex(ValueError, "fallback"):
+            selector.find([restricted, specialist], "engineering", "implement", "dropbox share")
+
+    def find_ids(self, rows, query, *, allowed=()):
+        fallback = route(IMPLEMENT_FALLBACK)
+        choices = selector.find([fallback, *rows], "engineering", "implement", query, allowed)
+        return [choice["id"] for choice in choices]
