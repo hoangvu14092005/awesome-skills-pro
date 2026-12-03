@@ -60,3 +60,11 @@ class GraphBoundaryTests(unittest.TestCase):
         self.source("worker.py", "def work(): pass\n")
         self.assertEqual(self.build()["files"], 1)
         self.assertIn("target not found: checkpoint", self.query("checkpoint", ok=False))
+
+    def test_deleted_tracked_python_is_excluded_from_new_snapshots(self):
+        removed = self.source("legacy.py", "def obsolete(): pass\n")
+        self.git("add", "legacy.py")
+        removed.unlink()
+        self.source("current.py", "def current(): pass\n")
+        self.assertEqual(self.build()["files"], 1)
+        self.assertEqual(self.query("current")["target"], "current.py")
