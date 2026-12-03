@@ -146,3 +146,11 @@ class ArchiveVerificationTests(unittest.TestCase):
         listed = load(ROOT / "package-files.json")["files"]
         with zipfile.ZipFile(self.archive) as archive:
             self.assertEqual(archive.namelist(), sorted(listed))
+
+    def test_byte_change_is_rejected_before_extraction(self):
+        with self.archive.open("ab") as saved:
+            saved.write(b"accidental transfer suffix")
+
+        with self.assertRaisesRegex(CerError, "archive checksum mismatch"):
+            verify_archive(self.archive, self.extracted)
+        self.assertFalse(self.extracted.exists())
