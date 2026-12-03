@@ -200,3 +200,16 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertIn("requires all exit artifacts", error)
         self.assertIn("engineering_handoff", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_malformed_update_rows_return_contract_errors_without_writing(self):
+        checkpoint = self.h.init()
+        examples = [
+            ("--criteria", ["invalid criterion"], "$.acceptance_criteria[0]: expected"),
+            ("--evidence", ["invalid receipt"], "$.evidence[0]: expected"),
+        ]
+        for flag, payload, diagnostic in examples:
+            with self.subTest(flag=flag):
+                path = put(self.h.base / "malformed.json", payload)
+                error = self.update(flag, path, ok=False)
+                self.assertIn(diagnostic, error)
+                self.assertEqual(self.show(), checkpoint)
