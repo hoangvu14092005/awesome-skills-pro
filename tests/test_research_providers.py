@@ -78,3 +78,15 @@ class ProviderDiscoveryTests(unittest.TestCase):
         self.assertEqual([(row["provider"], row["leads"]) for row in report["provider_coverage"]],
                          [("github", 1), ("crossref", 0)])
         self.assertEqual([row["title"] for row in report["leads"]], ["First reported lead"])
+
+    def test_crossref_prefers_publication_date_and_keeps_year_precision(self):
+        body = b"""{"message":{"items":[
+          {"DOI":"10.1234/retrieval","title":["A study"],"type":"journal-article",
+           "issued":{"date-parts":[[2024,12,31]]},"published":{"date-parts":[[2025]]}}
+        ]}}"""
+        with mock.patch("cer.research.fetch", return_value=body):
+            report = self.discover(["crossref"])
+
+        self.assertEqual(report["leads"][0]["published_on"], "2025")
+        self.assertEqual(report["leads"][0]["detail"],
+                         {"doi": "10.1234/retrieval", "type": "journal-article", "date_precision": 1})
