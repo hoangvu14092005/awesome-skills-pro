@@ -90,3 +90,16 @@ class ProviderDiscoveryTests(unittest.TestCase):
         self.assertEqual(report["leads"][0]["published_on"], "2025")
         self.assertEqual(report["leads"][0]["detail"],
                          {"doi": "10.1234/retrieval", "type": "journal-article", "date_precision": 1})
+
+    def test_arxiv_atom_api_error_does_not_stop_crossref(self):
+        error_feed = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <id>http://arxiv.org/api/errors#incorrect_id_format</id>
+          <title>Error</title><summary>Incorrect identifier format</summary>
+        </entry></feed>"""
+        crossref = b'{"message":{"items":[{"DOI":"10.1234/a","title":["Independent lead"]}]}}'
+        responses = {"arxiv": error_feed, "crossref": crossref}
+        with mock.patch("cer.research.fetch", side_effect=lambda provider, params: responses[provider]):
+            report = self.discover(["arxiv", "crossref"])
+
+        self.assertEqual([row["status"] for row in report["provider_coverage"]], ["blocked", "pass"])
+        self.assertEqual([row["title"] for row in report["leads"]], ["Independent lead"])
