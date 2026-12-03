@@ -47,3 +47,7 @@ class ContractBoundaryTests(unittest.TestCase):
     def test_duplicate_claim_ids_are_rejected_by_standalone_validation(self):
         error = self.check_claims([claim(), claim(statement="A conflicting claim using the same ID.")])
         self.assertIn("duplicate id: C1", error)
+
+    def test_publication_cannot_follow_source_access(self):
+        error = self.check_claims([claim(published_on="2026-12-03", accessed_on="2026-12-02")])
+        self.assertIn("C1: publication date follows access date", error)
