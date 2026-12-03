@@ -79,4 +79,7 @@ CASES = (
     ("transformer-residual-stream", "engineering", "implement",
      "orchestra-transformer-lens",
      "Use Transformer Lens to inspect the residual stream and cache layer activations"),
+    ("lm-harness-task", "research", "evaluate",
+     "orchestra-lm-evaluation-harness",
+     "Use lm evaluation harness to compare checkpoints on the same few-shot benchmark task"),
 )
