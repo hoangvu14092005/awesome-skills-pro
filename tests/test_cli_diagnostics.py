@@ -126,3 +126,13 @@ print(json.dumps(run_status([sys.executable, "-c", child])))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["codex"], {"status": "unverified", "version": None})
         self.assertEqual(result.stderr, "")
+
+    def test_successful_auth_status_does_not_verify_a_model_turn(self):
+        with patch("cer.runtime.shutil.which", return_value="stub"), patch(
+            "cer.runtime.run_status", side_effect=[(0, "codex-cli 0.6.0"), (0, "logged in")]
+        ) as local, patch("cer.runtime.discover") as network:
+            result = invoke("doctor", "--check-auth")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["codex_model"], {"status": "ready", "model_turn": "unverified"})
+        self.assertEqual(local.call_args_list, [call(["stub", "--version"]), call(["stub", "login", "status"])])
+        network.assert_not_called()
