@@ -64,4 +64,7 @@ CASES = (
     ("react-render-regression", "engineering", "diagnose",
      "ecc-react-testing",
      "Use React testing to reproduce a stale validation message after a field is edited"),
+    ("django-model-validation", "engineering", "implement",
+     "ecc-django-patterns",
+     "Apply Django patterns to transactional model validation and error handling"),
 )
