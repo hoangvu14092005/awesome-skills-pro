@@ -96,3 +96,9 @@ class ScreeningReconciliationTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(CerError, "conflicting reviews"):
             screen(corpus, decisions, reviews=2)
+
+    def test_study_url_rejects_empty_user_information(self):
+        for url in ("https://@journal.example/paper", "https://:@journal.example/paper"):
+            with self.subTest(url=url):
+                with self.assertRaisesRegex(CerError, "public HTTP or HTTPS locator"):
+                    screen([study("paper", url)], [], reviews=1)
