@@ -212,3 +212,11 @@ class SetupCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("missing its capability registry", result.stderr)
         self.assertEqual(result.stdout, "")
+
+    def test_setup_does_not_spawn_installers_or_probe_providers(self):
+        with patch("cer.runtime.subprocess.run") as launcher, patch("cer.runtime.discover") as network:
+            result = invoke("setup")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["status"], "ready")
+        launcher.assert_not_called()
+        network.assert_not_called()
