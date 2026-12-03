@@ -136,20 +136,38 @@ def query(workspace, task_id, index, target, direction, depth):
     root = workspace_path(workspace)
     file = relative_artifact(root, task_id, index)
     fail_if(not file.is_relative_to(root / ".cer" / "tasks" / task_id), "index belongs to its task")
-    data = load(file)
+    invalid = "invalid graph index; rebuild it in the selected task workspace"
+    try:
+        data = load(file)
+    except ValueError as exc:
+        raise CerError(invalid) from exc
     fail_if(not isinstance(data, dict) or data.get("schema_version") != 1
             or data.get("workspace_id") != workspace_id(root) or data.get("task_id") != task_id,
             "incompatible graph or different task workspace; rebuild it in the selected task workspace")
+    nodes = data.get("nodes")
+    imports = data.get("imports")
+    diagnostics = data.get("diagnostics")
+    fail_if(not isinstance(data.get("fingerprint"), str) or not isinstance(nodes, dict)
+            or not isinstance(imports, list) or not isinstance(diagnostics, list), invalid)
+    for symbols in nodes.values():
+        fail_if(not isinstance(symbols, list) or any(
+            not isinstance(symbol, dict) or not isinstance(symbol.get("name"), str)
+            for symbol in symbols
+        ), invalid)
+    for edge in imports:
+        fail_if(not isinstance(edge, list) or len(edge) != 2 or any(
+            not isinstance(endpoint, str) or endpoint not in nodes for endpoint in edge
+        ), invalid)
     fail_if(data["fingerprint"] != fingerprint(*snapshot(root)), "graph index is stale; rebuild it")
-    if target in data["nodes"]:
+    if target in nodes:
         start = [target]
     else:
-        start = [name for name, symbols in data["nodes"].items()
+        start = [name for name, symbols in nodes.items()
                  if any(symbol["name"] == target for symbol in symbols)]
     fail_if(not start, f"target not found: {target}")
     fail_if(len(start) != 1, f"ambiguous symbol; use an exact path: {start}")
     adjacent = {}
-    for src, dst in data["imports"]:
+    for src, dst in imports:
         anchor, neighbor = (dst, src) if direction == "impact" else (src, dst)
         adjacent.setdefault(anchor, set()).add(neighbor)
     visited = set(start)
@@ -167,5 +185,5 @@ def query(workspace, task_id, index, target, direction, depth):
             result.append({"file": neighbor, "distance": len(path) - 1, "path": path})
             queue.append((neighbor, path))
     return {"target": start[0], "direction": direction, "matches": result,
-            "symbols": data["nodes"][start[0]], "diagnostics": data["diagnostics"],
+            "symbols": nodes[start[0]], "diagnostics": diagnostics,
             "coverage": "Python static imports only; verify consequential results in source"}
