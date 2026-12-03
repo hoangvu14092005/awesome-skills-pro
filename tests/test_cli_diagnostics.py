@@ -272,3 +272,9 @@ class RouteCliTests(unittest.TestCase):
         self.assertEqual(route["exit_outputs_all"], ["verification", "engineering_handoff"])
         self.assertNotIn("exit_outputs_any_of", route)
         self.assertEqual([module["id"] for module in route["modules"]], ["verification", "handoff"])
+
+    def test_unknown_mode_does_not_return_an_available_stage(self):
+        result = invoke("route", "--mode", "PLANNING")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("unknown mode: PLANNING", result.stderr)
+        self.assertEqual(result.stdout, "")
