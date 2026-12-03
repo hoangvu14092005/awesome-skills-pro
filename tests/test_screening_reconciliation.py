@@ -27,3 +27,11 @@ class ScreeningReconciliationTests(unittest.TestCase):
         self.assertEqual(report["duplicates"], {"archive": "publisher", "link": "publisher"})
         self.assertEqual(report["counts"]["screened_unique"], 1)
         self.assertEqual(report["dispositions"], {"publisher": {"status": "title_pending", "reasons": []}})
+
+    def test_duplicate_url_cannot_merge_distinct_dois(self):
+        corpus = [
+            study("published", "https://journal.example/article#abstract", doi="10.1234/first"),
+            study("other", "https://JOURNAL.example/article#methods", doi="10.1234/second"),
+        ]
+        with self.assertRaisesRegex(CerError, "conflicting DOIs"):
+            screen(corpus, [], reviews=2)
