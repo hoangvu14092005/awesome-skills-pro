@@ -67,3 +67,12 @@ class FullCatalogTests(TestCase):
     def test_catalog_uses_the_supplied_plugin_and_version(self):
         _, payload = self.render()
         self.assertEqual((payload["plugin"], payload["version"]), ("test-plugin", "1.2.3"))
+
+    def test_catalog_orders_skill_ids_independently_of_source_order(self):
+        sources = self.sources()
+        for source in sources:
+            source["skills"].reverse()
+        sources.reverse()
+        _, payload = self.render(sources)
+        ids = [row["id"] for row in payload["skills"]]
+        self.assertEqual(ids, sorted(catalog.TASKS))
