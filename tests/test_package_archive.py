@@ -98,3 +98,19 @@ class ArchiveVerificationTests(unittest.TestCase):
             self.assertEqual({row.external_attr >> 16 for row in archive.infolist()},
                              {stat.S_IFREG | 0o644})
             self.assertEqual({row.compress_type for row in archive.infolist()}, {zipfile.ZIP_STORED})
+
+    def test_build_from_source_ignores_unlisted_local_files(self):
+        verify_archive(self.archive, self.extracted)
+        (self.extracted / ".env.test").write_text("DEMO_MODE=true", encoding="utf-8")
+        (self.extracted / "local-notes.md").write_text("Local draft", encoding="utf-8")
+        for capability in load(ROOT / "capabilities.json")["capabilities"]:
+            for name in capability["tests"]:
+                target = self.extracted / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / name).read_bytes())
+        rebuilt = build(root=self.extracted, output=self.directory / "second")
+
+        self.assertEqual(rebuilt["sha256"], self.result["sha256"])
+        with zipfile.ZipFile(rebuilt["archive"]) as archive:
+            self.assertNotIn(".env.test", archive.namelist())
+            self.assertNotIn("local-notes.md", archive.namelist())
