@@ -254,3 +254,13 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Specialist: service-atlas-billing", result.stdout)
         self.assertIn("Billing method for the fixture.", result.stdout)
+
+    def test_cli_apply_without_scope_returns_only_the_fallback(self):
+        method = self.method("service-atlas-share", domain=["atlas", "share"],
+                             content="Restricted method body.\n", requires=["external-share"])
+        self.configure(method)
+
+        result = self.run_selector("find", "engineering", "implement", "atlas share", "--apply")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines()[0], f"Specialist: {IMPLEMENT_FALLBACK}")
+        self.assertNotIn("Restricted method body.", result.stdout)
