@@ -177,3 +177,13 @@ class GraphBoundaryTests(unittest.TestCase):
         result = self.query("runner.py")
         self.assertEqual(result["matches"], [])
         self.assertEqual(result["diagnostics"], [collision])
+
+    def test_ambiguous_symbol_can_be_disambiguated_by_exact_path(self):
+        self.source("alpha.py", "def configure(): pass\n")
+        self.source("beta.py", "def configure(): pass\n")
+        self.build()
+        error = self.query("configure", ok=False)
+        self.assertIn("ambiguous symbol; use an exact path", error)
+        self.assertIn("alpha.py", error)
+        self.assertIn("beta.py", error)
+        self.assertEqual(self.query("beta.py")["target"], "beta.py")
