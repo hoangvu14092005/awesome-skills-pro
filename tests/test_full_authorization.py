@@ -242,3 +242,15 @@ class FullAuthorizationCliTests(unittest.TestCase):
                 self.assertEqual(denied.returncode, 2, denied.stderr)
                 self.assertIn("invalid choice", denied.stderr)
                 self.assertEqual(denied.stdout, "")
+
+    def test_cli_apply_passes_all_granted_scopes_to_the_ranked_method(self):
+        method = self.method("service-atlas-billing", domain=["atlas", "billing"],
+                             content="Billing method for the fixture.\n",
+                             requires=["private-read", "billing-operation"])
+        self.configure(method)
+
+        result = self.run_selector("find", "engineering", "implement", "atlas billing",
+                                   "--allow", "billing-operation", "--allow", "private-read", "--apply")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Specialist: service-atlas-billing", result.stdout)
+        self.assertIn("Billing method for the fixture.", result.stdout)
