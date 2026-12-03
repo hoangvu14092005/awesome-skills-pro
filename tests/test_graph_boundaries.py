@@ -198,3 +198,14 @@ class GraphBoundaryTests(unittest.TestCase):
             {"file": "b.py", "distance": 1, "path": ["a.py", "b.py"]},
             {"file": "c.py", "distance": 2, "path": ["a.py", "b.py", "c.py"]},
         ])
+
+    def test_equal_distance_paths_choose_a_stable_shortest_trail(self):
+        self.source("entry.py", "import zeta\nimport alpha\n")
+        self.source("alpha.py", "import core\n")
+        self.source("zeta.py", "import core\n")
+        self.source("core.py", "VALUE = 1\n")
+        self.build()
+        matches = self.query("entry.py", depth=2)["matches"]
+        self.assertEqual(matches[-1],
+                         {"file": "core.py", "distance": 2, "path": ["entry.py", "alpha.py", "core.py"]})
+        self.assertEqual([row["file"] for row in matches], ["alpha.py", "zeta.py", "core.py"])
