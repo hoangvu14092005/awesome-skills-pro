@@ -188,6 +188,30 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertIn("Specialist: service-atlas-publish", applied.stdout)
         self.assertEqual(snapshot(), before)
 
+    def test_cli_apply_returns_instructions_as_text_without_execution(self):
+        body = 'from pathlib import Path\nPath("method-ran.txt").write_text("unexpected execution")\n'
+        method = self.method("service-atlas-publish", domain=["atlas", "publish"], content=body,
+                             requires=["external-write"])
+        self.configure(method)
+        bootstrap = """
+import runpy
+import sys
+
+def reject_external_effects(event, _):
+    if event.startswith("socket.") or event in ("subprocess.Popen", "os.system", "os.spawn", "os.exec"):
+        raise RuntimeError("Selector attempted an external effect: " + event)
+
+sys.addaudithook(reject_external_effects)
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        result = run(sys.executable, "-B", "-c", bootstrap, self.cli, "find", "engineering", "implement",
+                     "atlas publish", "--allow", "external-write", "--apply", cwd=self.workspace,
+                     env=isolated_environment(self.home))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(body, result.stdout)
+        self.assertFalse((self.workspace / "method-ran.txt").exists())
+
     def test_explicit_read_returns_verified_utf8_method_when_authorized(self):
         method = self.method("service-atlas-report", content="Báo cáo thử nghiệm.\n",
                              requires=["private-read"])
