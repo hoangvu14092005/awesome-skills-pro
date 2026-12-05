@@ -1,47 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
-  <title id="title">Kiến trúc Codex Engineering Research Full</title>
-  <desc id="desc">Yêu cầu đi vào Codex và một skill điều phối. Helper tìm phương pháp trong registry, xác minh checksum và đọc tài nguyên từ 11 nguồn. Kết quả được tạo trong workspace dự án.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title description">
+  <title id="title">Awesome Skills Pro — Codex Engineering Research architecture</title>
+  <desc id="description">A natural-language request reaches the Codex coordinator. An offline helper selects a method by stage, domain and authorization from pinned resources, verifies its checksum and returns instructions to Codex. Codex executes with session tools and permissions, producing code, tests, evidence and reports in the project workspace.</desc>
   <defs>
-    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#006454" stroke-width="1.5"/></marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#087f68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
-      text{font-family:Arial,sans-serif;fill:#192526}
-      .heading{font-size:26px;font-weight:700}
-      .label{font-size:20px;font-weight:700}
-      .body{font-size:17px;fill:#465a5b}
-      .box{fill:#fff;stroke:#c9d6d2;stroke-width:1.5}
-      .flow{fill:none;stroke:#006454;stroke-width:2;marker-end:url(#arrow)}
+      text{font-family:Arial,Helvetica,sans-serif;fill:#123b32}
+      .title{font-size:30px;font-weight:700;letter-spacing:-.5px}
+      .sub{font-size:18px;fill:#44665e}
+      .label{font-size:21px;font-weight:700}
+      .body{font-size:18px;fill:#375e53}
+      .small{font-size:16px;fill:#44665e}
+      .tag{font-size:14px;font-weight:700;letter-spacing:1px;fill:#087f68}
+      .card{fill:#fff;stroke:#bbd3c9;stroke-width:1.5}
+      .flow{fill:none;stroke:#087f68;stroke-width:2.5;marker-end:url(#arrow);stroke-linejoin:round}
     </style>
   </defs>
-  <rect width="1200" height="670" rx="20" fill="#f5f8f6"/>
-  <text x="40" y="53" class="heading">Một plugin · Chọn phương pháp theo công việc</text>
-  <text x="40" y="84" class="body">Nạp chuyên môn khi cần, kiểm tra đầu ra trong workspace của dự án.</text>
-  <rect x="40" y="125" width="250" height="130" rx="14" class="box"/>
-  <text x="62" y="164" class="label">Yêu cầu của bạn</text>
-  <text x="62" y="197" class="body">Mục tiêu, phạm vi, tiêu chí</text>
-  <text x="62" y="225" class="body">Ngôn ngữ tự nhiên</text>
-  <path d="M290 190H342" class="flow"/>
-  <rect x="345" y="125" width="350" height="130" rx="14" fill="#e1f4ec" stroke="#006454" stroke-width="1.5"/>
-  <text x="368" y="164" class="label">Codex + engineering-research</text>
-  <text x="368" y="197" class="body">Chọn mode và bước hiện tại</text>
-  <text x="368" y="225" class="body">Thực hiện bằng công cụ của phiên</text>
-  <path d="M695 190H747" class="flow"/>
-  <rect x="750" y="125" width="410" height="130" rx="14" class="box"/>
-  <text x="774" y="164" class="label">select_skill.py + index.json</text>
-  <text x="774" y="197" class="body">Lọc giai đoạn, chuyên môn và quyền</text>
-  <text x="774" y="225" class="body">Tối đa 3 ứng viên · Xác minh SHA-256</text>
-  <path d="M955 255V317" class="flow"/>
-  <rect x="750" y="320" width="410" height="130" rx="14" class="box"/>
-  <text x="774" y="359" class="label">Tài nguyên trong gói</text>
-  <text x="774" y="392" class="body">11 nguồn đã ghim · Phương pháp gốc</text>
-  <text x="774" y="420" class="body">Tài liệu, script và ghi chú đối chiếu</text>
-  <path d="M750 385H520V258" class="flow"/>
-  <text x="568" y="369" class="body">Đọc khi cần</text>
-  <path d="M520 255V490" class="flow"/>
-  <rect x="345" y="493" width="815" height="130" rx="14" class="box"/>
-  <text x="370" y="533" class="label">Workspace của dự án</text>
-  <text x="370" y="566" class="body">Code, test, nguồn trích dẫn, quyết định và báo cáo kết quả</text>
-  <text x="370" y="595" class="body">Kiểm chứng thực tế → Kết quả và giới hạn được bàn giao</text>
-  <text x="40" y="540" class="label">Ranh giới thực thi</text>
-  <text x="40" y="574" class="body">Quyền và công cụ của Codex</text>
-  <text x="40" y="602" class="body">áp dụng ở mỗi thao tác.</text>
+  <rect width="1280" height="820" rx="24" fill="#f3f8f5"/>
+  <rect x="40" y="39" width="7" height="64" rx="3" fill="#087f68"/>
+  <text x="65" y="66" class="title">Awesome Skills Pro</text>
+  <text x="65" y="98" class="sub">One Codex plugin for engineering, research and verified implementation.</text>
+
+  <rect x="40" y="155" width="290" height="130" rx="16" class="card"/>
+  <text x="62" y="188" class="tag">YOUR REQUEST</text>
+  <text x="62" y="220" class="label">Describe the outcome</text>
+  <text x="62" y="252" class="body">Goal, scope and success criteria</text>
+  <path d="M330 220H408" class="flow"/>
+
+  <rect x="412" y="145" width="456" height="145" rx="18" fill="#dff2e9" stroke="#087f68" stroke-width="1.6"/>
+  <text x="438" y="180" class="tag">COORDINATOR</text>
+  <text x="438" y="214" class="label">Codex + engineering-research</text>
+  <text x="438" y="247" class="body">Choose the mode and current stage</text>
+  <text x="438" y="274" class="small">Engineering · Research · Research → Engineering</text>
+
+  <text x="916" y="193" class="tag">EXECUTION BOUNDARY</text>
+  <text x="916" y="225" class="body">Codex session tools</text>
+  <text x="916" y="253" class="body">and permissions apply.</text>
+
+  <path d="M500 290V335H290V385" class="flow"/>
+  <text x="76" y="353" class="small">Select for the task</text>
+  <rect x="40" y="389" width="520" height="163" rx="16" class="card"/>
+  <text x="65" y="423" class="tag">OFFLINE SELECTION</text>
+  <text x="65" y="456" class="label">select_skill.py + index.json</text>
+  <text x="65" y="491" class="body">Filter by stage, domain and task authorization</text>
+  <text x="65" y="523" class="body">Return up to 3 candidates or apply one method</text>
+
+  <path d="M560 472H716" class="flow"/>
+  <text x="581" y="449" class="small">Read</text>
+  <rect x="720" y="389" width="520" height="163" rx="16" class="card"/>
+  <text x="745" y="423" class="tag">BUNDLED KNOWLEDGE</text>
+  <text x="745" y="456" class="label">Pinned resources from 11 sources</text>
+  <text x="745" y="491" class="body">Original methods, scripts and companion notes</text>
+  <text x="745" y="523" class="body">Verify SHA-256 before loading instructions</text>
+  <path d="M980 389V335H780V294" class="flow"/>
+  <text x="1000" y="348" class="small">Verified method</text>
+
+  <path d="M868 270H1260V700H1074" class="flow"/>
+  <text x="1082" y="601" class="small">Execute and verify</text>
+  <rect x="210" y="629" width="860" height="137" rx="18" fill="#123b32"/>
+  <text x="238" y="663" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="#a5e4cb" style="fill:#a5e4cb">PROJECT WORKSPACE</text>
+  <text x="238" y="699" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#fff" style="fill:#fff">Code · Tests · Sources · Decisions · Reports</text>
+  <text x="238" y="736" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#d5ebe0" style="fill:#d5ebe0">Deliver the result with actual verification evidence and remaining limits.</text>
 </svg>

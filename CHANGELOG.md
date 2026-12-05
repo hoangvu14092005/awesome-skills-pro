@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Make English the default README, move Vietnamese to README.vi.md and redraw the architecture diagram with English labels.
+
 - Add an English README with reciprocal language links and include it in the portable documentation package.
 
 - Refocus the README on product identity, task examples and first use after reviewing uv, Ollama, Superpowers and MarkItDown documentation patterns.

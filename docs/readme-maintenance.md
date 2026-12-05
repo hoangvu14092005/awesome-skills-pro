@@ -1,6 +1,6 @@
 # Bảo trì README và hình minh họa
 
-README ưu tiên đường cài Full và người dùng lần đầu. Hướng dẫn portable có mục riêng. Khi sửa số liệu, lấy mốc release đã nghiệm thu và dẫn báo cáo tương ứng. Phân biệt số skill trong gói, số đủ điều kiện tự chọn, số được Codex khám phá và số ca chạy thật.
+README tiếng Anh mặc định ưu tiên đường cài Full và người dùng lần đầu. Hướng dẫn portable có mục riêng. Khi sửa số liệu, lấy mốc release đã nghiệm thu và dẫn báo cáo tương ứng. Phân biệt số skill trong gói, số đủ điều kiện tự chọn, số được Codex khám phá và số ca chạy thật.
 
 ## Ảnh bìa
 
@@ -49,4 +49,4 @@ Nguồn đã đọc:
 
 ## Hai ngôn ngữ
 
-`README.md` là bản tiếng Việt mặc định; `README.en.md` phục vụ người đọc quốc tế. Giữ link chuyển đổi đầu file, anchor, lệnh cài, version, số liệu và giới hạn kiểm chứng đồng bộ. Khi đổi hướng dẫn, sửa cả hai bản. Hình bìa dùng chung; sơ đồ kiến trúc hiện có nhãn tiếng Việt và bản tiếng Anh nêu rõ điều đó trong alt text. Các tài liệu dẫn tới có thể dùng tiếng Việt.
+`README.md` là bản tiếng Anh mặc định; `README.vi.md` là bản tiếng Việt. Giữ link chuyển đổi đầu file, anchor, lệnh cài, version, số liệu và giới hạn kiểm chứng đồng bộ. Khi đổi hướng dẫn, sửa cả hai bản. Hình bìa và sơ đồ kiến trúc nhãn tiếng Anh dùng chung cho hai bản. Các tài liệu dẫn tới có thể dùng tiếng Việt.
