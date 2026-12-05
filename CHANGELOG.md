@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refocus the README on product identity, task examples and first use after reviewing uv, Ollama, Superpowers and MarkItDown documentation patterns.
+
 - Replace the catalog screenshot with an AI-generated cover identifying Awesome Skills Pro, its Codex plugin and its Engineering/Research purpose.
 
 - Rewrite the Vietnamese README around Full installation, natural-language usage, evidence-based Engineering/Research, contribution and source maintenance.

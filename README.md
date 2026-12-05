@@ -1,39 +1,55 @@
-# Codex Engineering Research
+# Awesome Skills Pro
 
-![Awesome Skills Pro — Engineering và Research cho Codex, tổng hợp 11 nguồn vào một plugin với các năng lực phân tích code, nghiên cứu và kiểm chứng](docs/images/engineering-research-hero.png)
+![Awesome Skills Pro — Engineering và Research cho Codex, kết nối các phương pháp chuyên môn trong một plugin](docs/images/engineering-research-hero.png)
 
-**Mô tả việc cần làm. Codex chọn phương pháp, thực hiện và kiểm chứng kết quả.**
+**Một plugin Codex để phát triển phần mềm và nghiên cứu kỹ thuật, từ yêu cầu đến kết quả có kiểm chứng.**
 
-Một plugin dành cho kỹ thuật phần mềm và nghiên cứu kỹ thuật, tập hợp phương pháp từ **11 nguồn**. Bạn có thể sửa lỗi có test, tổng hợp tài liệu có trích dẫn, hoặc dùng bằng chứng để quyết định thiết kế rồi triển khai.
+Awesome Skills Pro tập hợp các phương pháp từ **11 nguồn Engineering và Research** vào sản phẩm **Codex Engineering Research**. Bạn mô tả công việc; Codex chọn chuyên môn phù hợp cho từng bước, đọc tài nguyên cần thiết, thực hiện và kiểm tra đầu ra.
 
-Bản Full đã nghiệm thu là **1.1.0-full.8**. Có **1.053 skill chuyên môn**, trong đó **914 skill đủ điều kiện tự chọn**, và **một skill điều phối được kích hoạt ngầm**. Điều kiện gồm giai đoạn công việc, chuyên môn và quyền cho thao tác tương ứng. Số liệu và giới hạn kiểm thử được ghi trong [báo cáo Full.8](docs/full8-integration.md).
+[Tính năng](#features) · [Dùng thử](#usage) · [Cài đặt](#installation) · [Cách hoạt động](#how-it-works) · [Nguồn](#sources) · [Đóng góp](#contributing)
 
-[Giới thiệu](#overview) · [Cài đặt](#install) · [Sử dụng](#usage) · [Kiến trúc](#architecture) · [Quy trình](#workflow) · [Nguồn](#sources) · [Đóng góp](#contributing)
+<a id="features"></a>
+## Từ sửa lỗi đến quyết định thiết kế
 
-<a id="overview"></a>
-## Bạn có thể làm gì?
+- **Engineering có kiểm chứng.** Làm rõ yêu cầu, tìm nguyên nhân lỗi, triển khai thay đổi, chạy test và review theo tác động.
+- **Research có nguồn đối chiếu.** Khảo sát tài liệu, đánh giá bằng chứng, phân biệt kết luận với giả thuyết và ghi giới hạn.
+- **Kết nối nghiên cứu với triển khai.** Giữ bằng chứng qua quyết định thiết kế, tiêu chí chấp nhận và kiểm thử.
+- **Chọn phương pháp theo công việc.** Dùng chuyên môn phù hợp ở bước hiện tại. Việc nhỏ đi theo đường ngắn; việc nhiều bước giữ một kế hoạch chung.
+- **Ưu tiên tái sử dụng.** Các phương pháp Ponytail giúp tìm phần đã có, chọn thay đổi vừa đủ và nhận diện nợ kỹ thuật.
 
-| Nhu cầu | Cách plugin hỗ trợ |
-|---|---|
-| Sửa lỗi và phát triển tính năng | Làm rõ hợp đồng đầu vào/đầu ra, tìm nguyên nhân, triển khai và kiểm thử phù hợp. |
-| Nghiên cứu kỹ thuật | Tìm hoặc đọc nguồn sơ cấp, đánh giá bằng chứng, viết kết luận có trích dẫn và giới hạn. |
-| Nghiên cứu để chọn thiết kế | Giữ chuỗi nguồn → quyết định → tiêu chí chấp nhận → mã → test. |
-| Đọc và review dự án | Chọn phương pháp đọc code, truy vấn cấu trúc, review diff hoặc audit theo phạm vi. |
-| Giảm phần việc thừa | Phương pháp Ponytail ưu tiên khả năng dùng lại, thay đổi vừa đủ và sổ nợ từ chú thích trong code. |
-| Tra cứu chuyên môn | Catalog offline giúp tìm skill theo việc cần làm, nhóm và nguồn. |
+<a id="usage"></a>
+## Bạn mô tả yêu cầu. Codex phối hợp các bước.
 
-<a id="install"></a>
-## Cài đặt bản Full
+Sau khi cài, mở một chat Codex mới trong dự án và gửi yêu cầu bình thường.
 
-### Chuẩn bị
+### Sửa lỗi trong dự án
 
-- **Codex CLI** đã đăng nhập để chạy các lượt với mô hình. Phiên bản đã nghiệm thu là `0.171.0-alpha.13.2`; kiểm tra bằng `codex --version` và `codex plugin --help`.
-- **Python 3.10+**, **Git** và **uv** để build từ mã nguồn. Helper trong bản cài dùng thư viện chuẩn Python; bước build sử dụng PyYAML được ghim trong `full/requirements-build.txt`.
-- Kết nối mạng cho lần tải nguồn đầu tiên. Một số phương pháp cần dịch vụ, tài khoản, dataset hoặc GPU tương ứng với công việc.
+> Sửa hàm tính trung bình để trả về None khi danh sách rỗng. Thêm và chạy test hồi quy, rồi báo kết quả thực tế.
 
-### Build, kiểm tra và cài một plugin
+**Đầu ra cần nhận:** bản sửa, test tái hiện và kết quả chạy. Codex chọn phương pháp chẩn đoán hoặc triển khai phù hợp với lỗi.
 
-Chạy từ terminal. Bộ kiểm tra giải nén vào thư mục mới và cài thử bằng một Codex home riêng, sau đó bạn đăng ký chính thư mục `pkg` cho Codex đang dùng.
+### Tìm hiểu một vấn đề kỹ thuật
+
+> Viết brief về tính ổn định của phép sắp xếp trong Python. Dùng tài liệu gốc, dẫn URL, ghi ngày truy cập và giới hạn của kết luận.
+
+**Đầu ra cần nhận:** bản tổng hợp ngắn, nguồn cho các kết luận và phạm vi áp dụng. Bạn có thể cung cấp tài liệu hoặc yêu cầu tìm nguồn theo chủ đề, phiên bản và khoảng thời gian.
+
+### Dùng bằng chứng để chọn và xây giải pháp
+
+> Đọc tài liệu Python để thiết kế parser chỉ nhận YYYY-MM-DD. Ghi nguồn và quyết định, triển khai parser, rồi test ngày nhuận, ngày sai và dạng viết liền.
+
+**Đầu ra cần nhận:** nguồn → quyết định → tiêu chí chấp nhận → mã → test.
+
+Cũng có thể yêu cầu review một diff, đọc kiến trúc codebase hoặc “Rà shortcut trong mã và viết sổ nợ kỹ thuật”. Nếu muốn xem chuyên môn cụ thể, mở catalog HTML offline đi kèm gói.
+
+<a id="installation"></a>
+## Bắt đầu với Codex
+
+**Yêu cầu:** Python 3.10+, Git, uv và Codex CLI có lệnh `codex plugin`. Phiên bản CLI đã nghiệm thu cho Full.8 là `0.171.0-alpha.13.2`. Các lượt làm việc với mô hình cần đăng nhập Codex; tác vụ dùng dịch vụ ngoài cần tài khoản và tài nguyên tương ứng.
+
+### Build và cài bản Full
+
+Chạy từ terminal:
 
 ```sh
 git clone https://github.com/hoangvu14092005/awesome-skills-pro.git
@@ -47,112 +63,62 @@ codex plugin marketplace add ./dist/full8-check/pkg --json
 codex plugin add codex-engineering-research@codex-engineering-research-full --json
 ```
 
-Giữ thư mục `dist/full8-check/pkg` sau khi cài vì nó là nguồn marketplace. Nếu `dist/full8-check` đã tồn tại, chọn một thư mục mới cho bước kiểm tra và dùng đường dẫn `pkg` tương ứng ở lệnh tiếp theo.
+Bước kiểm tra đối chiếu checksum và cài thử gói trong Codex home riêng. Sau đó hai lệnh cuối đăng ký bản giải nén cho Codex của bạn. Giữ thư mục `dist/full8-check/pkg` sau khi cài. Nếu thư mục kiểm tra đã tồn tại, chọn một tên mới và sửa đường dẫn ở lệnh đăng ký.
 
-Builder tạo ZIP, checksum SHA-256, báo cáo provenance và catalog HTML trong `dist/`. Bộ kiểm tra đối chiếu checksum, nội dung skill, tham chiếu và discovery của Codex. Khi nhận ZIP từ người khác, đối chiếu checksum qua kênh bạn tin cậy trước khi dùng.
+Mở **chat mới trong workspace dự án** và thử một yêu cầu ở trên. Gói đã giải nén có `skill-catalog.html` để tra cứu.
 
-Mở **chat Codex mới trong workspace dự án** để nạp skill. Bạn có thể mở `dist/codex-engineering-research-1.1.0-full.8.skill-catalog.html` bằng trình duyệt để xem danh mục.
+Builder tải các revision đã ghim và tạo ZIP, checksum, báo cáo nguồn cùng catalog trong `dist/`. Bản Full được build cục bộ theo giấy phép của các thành phần. Xem [hướng dẫn Full](docs/full-plugin.md) để cài từ ZIP đã có và [cài đặt cô lập](docs/installation.md) để thử với cấu hình riêng.
 
-Xem [hướng dẫn Full](docs/full-plugin.md) và [cài thử cô lập](docs/installation.md) nếu muốn dùng ZIP đã có hoặc một Codex home riêng. Giấy phép từng nguồn được giải thích ở [phần giấy phép](#license).
+### Cập nhật và quay lại bản trước
 
-<a id="usage"></a>
-## Sử dụng bằng yêu cầu tự nhiên
+Giữ thư mục bản cũ, build và kiểm tra bản mới, rồi đăng ký lại marketplace với thư mục đích. Mở chat mới và kiểm tra version sau khi đổi. Cách thay bản, phục hồi và kiểm tra dữ liệu tác vụ được ghi trong [hướng dẫn bảo trì](docs/maintenance.md).
 
-### Engineering — sửa hoặc xây phần mềm
+<a id="how-it-works"></a>
+## Cách các chuyên môn làm việc cùng nhau
 
-> Sửa hàm tính trung bình để trả về None khi danh sách rỗng. Thêm và chạy test hồi quy, rồi báo kết quả thực tế.
+![Kiến trúc từ yêu cầu qua Codex, bộ chọn chuyên môn và nguồn đã ghim đến kết quả trong workspace](docs/images/architecture.svg)
 
-Codex chọn phương pháp sửa lỗi hoặc triển khai phù hợp. Tác vụ nhỏ đi qua hiểu yêu cầu → thực hiện → kiểm tra liên quan.
+Skill `engineering-research` là điểm vào tự động. Codex xác định mục tiêu và bước hiện tại, helper tra danh mục offline theo giai đoạn, chuyên môn và quyền của nhiệm vụ. Mỗi lần tra trả tối đa ba ứng viên; phương pháp được đọc sau khi kiểm tra checksum.
 
-### Research — trả lời bằng bằng chứng
+Các bước chạy bằng công cụ và quyền của phiên Codex. Code, test, tài liệu và kết quả thuộc workspace dự án. Những thay đổi tác động ra dịch vụ ngoài phải phù hợp phạm vi đã được cho phép.
 
-> Viết brief về tính ổn định của phép sắp xếp trong Python. Dùng tài liệu gốc, dẫn URL, ghi ngày truy cập và giới hạn của kết luận.
+| Engineering | Research | Research → Engineering |
+|---|---|---|
+| Hiểu yêu cầu → thiết kế vừa đủ → triển khai → test/review | Câu hỏi → tìm nguồn → đánh giá → tổng hợp và kiểm tra trích dẫn | Bằng chứng → quyết định → tiêu chí chấp nhận → triển khai → đánh giá |
 
-Codex chọn phương pháp nghiên cứu, đọc phần nguồn cần thiết và ghi kết luận có thể đối chiếu.
+## Trạng thái và phạm vi đã kiểm tra
 
-### Research → Engineering — biến bằng chứng thành mã
+Bản Full hiện tại là **1.1.0-full.8**, gồm **1.053 skill chuyên môn**. Trong đó **914 skill đủ điều kiện tự chọn**; các skill còn lại có thể được gọi trực tiếp. Một skill điều phối được kích hoạt ngầm. Có mặt trong gói, đủ điều kiện tự chọn và đã chạy thành công là những mốc cần kiểm tra riêng.
 
-> Đọc tài liệu Python để thiết kế parser chỉ nhận YYYY-MM-DD. Ghi nguồn và quyết định, triển khai parser, rồi test ngày nhuận, ngày sai và dạng viết liền.
-
-Codex giữ bằng chứng qua bước chọn thiết kế và tiêu chí chấp nhận, rồi dùng phương pháp triển khai và kiểm thử.
-
-Bạn cũng có thể yêu cầu “Rà các shortcut trong mã và viết sổ nợ kỹ thuật” để dùng phương pháp Ponytail. Với tác vụ cần dịch vụ ngoài, nêu rõ tài nguyên, phạm vi, người nhận và ngân sách nếu có. Quyền truy cập và quyền thực hiện được kiểm tra theo nhiệm vụ.
-
-<a id="architecture"></a>
-## Kiến trúc và cách chọn skill
-
-![Luồng từ yêu cầu tự nhiên qua Codex, bộ chọn skill và tài nguyên đã ghim đến kết quả trong workspace](docs/images/architecture.svg)
-
-Codex đọc điểm vào `engineering-research`, xác định mode và giai đoạn rồi gọi helper tra cứu offline. Helper lọc chuyên môn, điều kiện quyền và trả tối đa ba ứng viên. Lệnh `--apply` chọn một phương pháp và trả hướng dẫn sau khi xác minh checksum. Các phương pháp thông dụng có tóm tắt ngắn; bản gốc đầy đủ vẫn có thể được đọc khi cần.
-
-Các thao tác dùng công cụ và quyền của phiên Codex. Code, test và báo cáo được tạo trong workspace dự án. Chi tiết các file nội bộ và cách bảo trì nằm trong [hướng dẫn Full](docs/full-plugin.md) và [bảo trì](docs/maintenance.md).
-
-```mermaid
-flowchart LR
-    E["Yêu cầu phần mềm"] --> I["Triển khai"] --> V["Test và review"]
-    R["Câu hỏi nghiên cứu"] --> S["Đánh giá nguồn"] --> B["Kết luận có trích dẫn"]
-    S --> D["Quyết định + tiêu chí chấp nhận"] --> I
-    V --> H["Bàn giao kết quả và giới hạn"]
-    B --> H
-```
-
-<a id="workflow"></a>
-## Làm việc cùng AI theo bằng chứng
-
-1. **Chốt kết quả mong muốn.** Nêu hành vi cần đạt, phạm vi và cách kiểm tra. Với việc nhiều bước, duy trì một kế hoạch chung.
-2. **Đọc trước khi thay đổi.** Kiểm tra caller, quy ước dự án, phần có thể dùng lại và rủi ro của dữ liệu bị tác động.
-3. **Nghiên cứu vừa đủ để quyết định.** Ưu tiên tài liệu phiên bản đang dùng, mã nguồn hoặc paper gốc. Dùng tín hiệu cộng đồng để tìm hướng và ghi rõ độ bao phủ tìm kiếm.
-4. **Triển khai và kiểm chứng.** Tái hiện lỗi khi cần, chạy test phù hợp và lưu kết quả thực tế. Giữ claim, quyết định và acceptance criteria xuyên suốt tác vụ.
-5. **Bàn giao có giới hạn rõ.** Ghi phần đã kiểm tra, rủi ro còn lại và điều kiện tiếp tục. Đo usage và thời gian từ sự kiện chạy khi có dữ liệu.
-
-### Nghiên cứu và cập nhật nguồn
-
-Tách ngày công bố, ngày truy cập và cửa sổ tìm kiếm. Phân biệt dữ kiện, suy luận và giả thuyết. Với thí nghiệm, ghi phiên bản code/model/dataset, cấu hình, seed, baseline, metric và điều kiện dừng.
-
-Khi cập nhật nguồn, maintainer đọc thay đổi và giấy phép, chọn revision, cập nhật lock và mapping, rồi build và thử trong môi trường cô lập. Việc cập nhật instruction upstream thuộc quy trình bảo trì có kiểm soát. Xem [audit nguồn](docs/source-audit.md), [coverage](docs/capability-coverage.md) và [maintenance](docs/maintenance.md).
-
-## Chất lượng đã kiểm chứng
-
-Ở mốc Full.8, bộ kiểm tra mã nguồn có **35 bài đạt**. Artifact được cài riêng trong Codex và đã chạy thật **ba luồng chính cùng một ca Ponytail lập sổ nợ**. Catalog cũng được kiểm tra trên Chrome. Các số này mô tả phạm vi nghiệm thu; mỗi chuyên gia, dịch vụ và dataset vẫn cần kiểm tra theo trường hợp sử dụng.
-
-Trong cặp đối chứng mới với Full.7, tổng input giảm **0,9%**, còn input chưa cache tăng **8,2%** và thời gian tăng **7,6%**. Chưa có bằng chứng về tiết kiệm chi phí hoặc độ trễ tổng thể. Xem [phương pháp đo và kết quả đầy đủ](docs/full8-integration.md).
+Ba luồng minh họa ở trên cùng một ca Ponytail lập sổ nợ đã chạy thật trong Codex. Báo cáo cũng ghi phạm vi chưa nghiệm thu và kết quả đo token; mức tiết kiệm chi phí hoặc độ trễ tổng thể chưa được chứng minh. [Báo cáo Full.8](docs/full8-integration.md) · [Các đợt nghiệm thu tiếp theo](docs/acceptance.md)
 
 <a id="sources"></a>
-## Các nguồn được tổng hợp
+## Kế thừa phương pháp từ 11 nguồn
 
-| Nguồn | Vai trò trong bộ phương pháp |
+| Nguồn | Chuyên môn được đưa vào bộ này |
 |---|---|
-| [OpenAI Plugins](https://github.com/openai/plugins) | Đóng gói, discovery và các chuyên môn theo công cụ/dịch vụ. |
+| [OpenAI Plugins](https://github.com/openai/plugins) | Chuẩn đóng gói, discovery và các chuyên môn theo dịch vụ. |
 | [Matt Pocock](https://github.com/mattpocock/skills) | Requirements, domain, thiết kế và nghiên cứu kỹ thuật. |
 | [Superpowers](https://github.com/obra/superpowers) | Planning, debugging, TDD và verification. |
-| [Addy Osmani](https://github.com/addyosmani/agent-skills) | Review và chất lượng production theo phạm vi thay đổi. |
+| [Addy Osmani](https://github.com/addyosmani/agent-skills) | Review và chất lượng production. |
 | [Last30Days](https://github.com/mvanhorn/last30days-skill) | Discovery thông tin mới và tín hiệu cộng đồng. |
-| [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills-codex) | Literature review, phương pháp và trích dẫn học thuật. |
-| [AI Research Skills](https://github.com/Orchestra-Research/AI-Research-SKILLs) | AI/ML, huấn luyện, inference, đánh giá và tái lập. |
-| [Graphify](https://github.com/Graphify-Labs/graphify) | Cấu trúc codebase, đồ thị phụ thuộc và impact analysis. |
+| [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills-codex) | Literature review và trích dẫn học thuật. |
+| [AI Research Skills](https://github.com/Orchestra-Research/AI-Research-SKILLs) | AI/ML, thí nghiệm, đánh giá và tái lập. |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Cấu trúc codebase và phân tích phụ thuộc. |
 | [Planning with Files](https://github.com/OthmanAdi/planning-with-files) | Kế hoạch và tiến độ bền vững trong file. |
 | [ECC](https://github.com/affaan-m/ECC) | Phương pháp chuyên ngành, context và đánh giá. |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Thay đổi vừa đủ, review, audit và sổ nợ kỹ thuật. |
 
-Revision của mười nguồn đầu nằm trong `upstream.lock.json`; Ponytail nằm trong `full/ponytail.lock.json`. Bản Full chọn thành phần có consumer và ghi provenance, checksum, giấy phép trong artifact. Phạm vi nhập Ponytail và 19 ghi chú CER được mô tả ở [báo cáo tích hợp](docs/full8-integration.md).
+Mười nguồn đầu được khóa trong `upstream.lock.json`; Ponytail trong `full/ponytail.lock.json`. Artifact ghi revision, checksum và giấy phép của thành phần nhập. Maintainer rà nội dung, quyền phân phối và khả năng tương thích trước khi cập nhật nguồn. [Nguồn và attribution](THIRD_PARTY_NOTICES.md)
 
 <a id="contributing"></a>
-## Phát triển và đóng góp
+## Dành cho người đóng góp
 
-### Định vị mã nguồn
+Bắt đầu từ `full/skills/engineering-research/` nếu sửa điều phối, `full/*.json` nếu sửa quy tắc chọn, hoặc `scripts/build_full_plugin.py` nếu sửa đóng gói. Bộ kiểm tra nằm trong `tests/`.
 
-| Đường dẫn | Vai trò |
-|---|---|
-| `full/skills/engineering-research/` | Điểm vào và bộ chọn của Full. |
-| `full/*.json` | Quy tắc lựa chọn, điều kiện, nguồn Ponytail và ghi chú tham chiếu. |
-| `scripts/build_full_plugin.py` | Đóng gói Full và provenance từ các revision đã khóa. |
-| `tests/` | Unit test, kiểm tra artifact, catalog và các ca model thật. |
-| `skills/`, `src/cer/`, `contracts/`, `workflows/` | Implementation và contract của bản portable. |
-| `docs/`, `examples/` | Tài liệu, hình minh họa, ví dụ và báo cáo nghiệm thu. |
+Một đóng góp nên mô tả được vấn đề, thay đổi hành vi và bằng chứng kiểm chứng. Với skill mới hoặc nội dung upstream, kèm nguồn, revision, giấy phép và điều kiện dùng. Hướng dẫn phát triển nằm trong `AGENTS.md`.
 
-Mở issue với mục tiêu, bước tái hiện, phiên bản và kết quả mong muốn. Với pull request, mô tả thay đổi quan sát được, nguồn/giấy phép nếu có, lệnh kiểm tra và giới hạn. Tôn trọng dữ liệu riêng của dự án.
-
-Chạy các kiểm tra bắt buộc trước khi build:
+Chạy trước khi build:
 
 ```sh
 uv lock --check
@@ -160,30 +126,27 @@ python scripts/cer.py validate
 python -B -m unittest discover -s tests -v
 ```
 
-Khi sửa routing, runtime path hoặc dependency, kiểm tra lại artifact đã giải nén và các ca bị tác động. Chỉ đổi bản cài đang dùng sau khi ba luồng Codex tự chọn đạt trên đúng ứng viên. Quy ước ở `AGENTS.md`; cách tái tạo hình README nằm trong [hướng dẫn tài liệu](docs/readme-maintenance.md).
+Thay đổi routing và runtime cần kiểm tra trên artifact đã giải nén. Thay bản cài đang dùng cần ba luồng Codex tự chọn đạt trên đúng ứng viên. Cách nghiệm thu, ghi lịch sử và cập nhật hình ảnh nằm trong [maintenance](docs/maintenance.md) và [bảo trì README](docs/readme-maintenance.md).
 
-## Cập nhật và rollback
+<details>
+<summary>Bản portable và cấu trúc phát triển</summary>
 
-Giữ hai thư mục giải nén theo phiên bản. Khi nâng cấp, gỡ plugin và marketplace Full đang đăng ký, thêm thư mục phiên bản đích rồi cài lại:
+Ngoài Full, repo giữ bản portable `1.1.0` với workflow, state có schema và helper nguyên bản của CER. Build bằng `python scripts/cer.py build`, dùng marketplace `codex-engineering-research-local`. Chi tiết ở [kiến trúc portable](docs/architecture.md) và [hướng dẫn sử dụng](docs/usage.md).
 
-```sh
-codex plugin remove codex-engineering-research@codex-engineering-research-full
-codex plugin marketplace remove codex-engineering-research-full
-codex plugin marketplace add <extracted-root> --json
-codex plugin add codex-engineering-research@codex-engineering-research-full --json
+```text
+full/          Điểm vào Full, bộ chọn và metadata nguồn
+scripts/       Build, so usage và CLI nội bộ
+tests/         Kiểm tra logic, artifact và luồng sử dụng
+src/cer/       Helper của bản portable
+workflows/     Workflow và reference của portable
+docs/          Tài liệu, hình ảnh và báo cáo nghiệm thu
+examples/      Ví dụ theo mode
 ```
 
-Để rollback, dùng thư mục của bản trước trong cùng chuỗi lệnh. Mở chat mới sau khi đổi. Chi tiết kiểm tra state và phục hồi ở [maintenance](docs/maintenance.md).
+</details>
 
-## Bản portable
+## Giấy phép
 
-Bản portable `1.1.0` cung cấp workflow và helper nguyên bản của CER, state có schema, research adapters, graph Python và thí nghiệm CPU. Nó được build bằng `python scripts/cer.py build` và dùng marketplace `codex-engineering-research-local`. Xem [kiến trúc portable](docs/architecture.md), [luồng sử dụng](docs/usage.md) và [các ví dụ](examples/engineering.md) để chọn đúng gói cho nhu cầu.
+Mã nguyên bản của CER dùng [MIT](LICENSE). Các thành phần trong Full giữ giấy phép riêng, bao gồm giới hạn phi thương mại của Academic Research Suite. Đọc [third-party notices](THIRD_PARTY_NOTICES.md) trước khi sử dụng hoặc phân phối lại.
 
-<a id="license"></a>
-## Giấy phép và tài liệu tham khảo
-
-Phần mã nguyên bản của CER dùng [MIT](LICENSE). Bản Full chịu điều kiện của từng thành phần, bao gồm giới hạn phi thương mại của Academic Research Suite; dùng gói cục bộ theo các điều kiện đó. Đọc [third-party notices](THIRD_PARTY_NOTICES.md) trước khi phân phối lại.
-
-Tài liệu nền tảng được đối chiếu ngày **02-12-2026**. Chuẩn Codex có thể phát triển theo phiên bản; lệnh cài ở trên bám phiên bản đã nghiệm thu của dự án. [OpenAI — Build skills](https://learn.chatgpt.com/docs/build-skills) · [OpenAI — Plugins](https://learn.chatgpt.com/docs/plugins)
-
-[Lịch sử thay đổi](CHANGELOG.md) · [Hướng dẫn Full](docs/full-plugin.md) · [Nghiệm thu](docs/acceptance.md) · [Báo cáo Full.8](docs/full8-integration.md)
+[Lịch sử thay đổi](CHANGELOG.md) · [Hướng dẫn Full](docs/full-plugin.md) · [Nghiệm thu](docs/acceptance.md) · [Bảo trì](docs/maintenance.md)

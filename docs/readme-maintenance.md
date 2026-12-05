@@ -16,7 +16,7 @@ Prompt cuối dùng cho ảnh bìa:
 
 `images/architecture.svg` là hình vector nguyên bản, dùng màu sáng và chữ có tương phản. Cập nhật theo điểm vào, bộ chọn và đường dẫn resource thực tế trong `full/skills/engineering-research/`. Mô tả title, desc và alt text của README giúp hiểu luồng khi hình không hiển thị.
 
-Mermaid trong README mô tả ba luồng nghiệp vụ. Khi thay node hoặc cạnh, kiểm tra cú pháp, giữ nhãn ngắn và dùng dấu ngoặc kép cho nội dung tiếng Việt.
+README dùng bảng ngắn để so ba luồng nghiệp vụ và giữ một sơ đồ kiến trúc SVG. Nếu thêm sơ đồ mới, kiểm tra luồng với entry skill và tránh lặp lại phần giải thích kế bên.
 
 ## Kiểm tra tài liệu
 
@@ -26,3 +26,23 @@ Mermaid trong README mô tả ba luồng nghiệp vụ. Khi thay node hoặc c�
 - Cập nhật `CHANGELOG.md` và giữ số liệu nghiệm thu cũ gắn đúng version.
 
 Tài liệu nền tảng được đối chiếu ngày 02-12-2026. Khi nguồn thay đổi, ghi ngày truy cập, phiên bản, lý do thay và kết quả kiểm tra vào báo cáo bảo trì. Các revision chỉ thay sau khi audit nội dung và giấy phép. [OpenAI — Build skills](https://learn.chatgpt.com/docs/build-skills), [OpenAI — Plugins](https://learn.chatgpt.com/docs/plugins).
+
+
+## Cơ sở biên tập ngày 05-12-2026
+
+Đối chiếu trực tiếp README hiện hành của bốn repo. Đây là nhận xét về bố cục; chưa có đo lường tác động đến người đọc.
+
+| Repo tham khảo | Cách họ trình bày | Áp dụng vào README của CER |
+|---|---|---|
+| uv | Một câu định vị, highlights, cài đặt rồi ví dụ theo chức năng | Mở bằng mục đích sản phẩm và lợi ích có thể hiểu ngay |
+| Ollama | Lời giới thiệu ngắn, đường tải/cài theo môi trường và lệnh bắt đầu | Giữ một đường cài Full rõ ràng và một việc đầu tiên có thể thử |
+| Superpowers | Giải thích trải nghiệm làm việc trước, workflow và thư viện skill sau | Dùng yêu cầu tự nhiên cùng đầu ra kỳ vọng trước phần bộ chọn |
+| MarkItDown | Nêu công việc cụ thể, phạm vi hỗ trợ, cài và dùng, rồi dependency tùy chọn | Mô tả đầu ra và tài nguyên cần cho tác vụ ngay tại ngữ cảnh |
+
+Bản cũ đưa số lượng skill, báo cáo nghiệm thu, hai sơ đồ và quy trình nội bộ vào cùng một trang dài. Bản biên tập lấy ba ví dụ làm trục chính, giữ một sơ đồ kiến trúc, đưa số liệu sau cách dùng và thu gọn portable trong mục mở rộng. Giữ ảnh bìa nhận diện Awesome Skills Pro theo yêu cầu của chủ repo. Ngôn ngữ chính vẫn là tiếng Việt. Các lệnh cài và số liệu giữ theo phiên bản đã nghiệm thu.
+
+Nguồn đã đọc:
+- [uv README](https://github.com/astral-sh/uv/blob/main/README.md)
+- [Ollama README](https://github.com/ollama/ollama/blob/main/README.md)
+- [Superpowers README](https://github.com/obra/superpowers/blob/main/README.md)
+- [MarkItDown README](https://github.com/microsoft/markitdown/blob/main/README.md)
