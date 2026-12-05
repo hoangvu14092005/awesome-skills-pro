@@ -1,5 +1,7 @@
 # Awesome Skills Pro
 
+[Tiếng Việt](README.md) · [English](README.en.md)
+
 ![Awesome Skills Pro — Engineering và Research cho Codex, kết nối các phương pháp chuyên môn trong một plugin](docs/images/engineering-research-hero.png)
 
 **Một plugin Codex để phát triển phần mềm và nghiên cứu kỹ thuật, từ yêu cầu đến kết quả có kiểm chứng.**

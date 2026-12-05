@@ -46,3 +46,7 @@ Nguồn đã đọc:
 - [Ollama README](https://github.com/ollama/ollama/blob/main/README.md)
 - [Superpowers README](https://github.com/obra/superpowers/blob/main/README.md)
 - [MarkItDown README](https://github.com/microsoft/markitdown/blob/main/README.md)
+
+## Hai ngôn ngữ
+
+`README.md` là bản tiếng Việt mặc định; `README.en.md` phục vụ người đọc quốc tế. Giữ link chuyển đổi đầu file, anchor, lệnh cài, version, số liệu và giới hạn kiểm chứng đồng bộ. Khi đổi hướng dẫn, sửa cả hai bản. Hình bìa dùng chung; sơ đồ kiến trúc hiện có nhãn tiếng Việt và bản tiếng Anh nêu rõ điều đó trong alt text. Các tài liệu dẫn tới có thể dùng tiếng Việt.
