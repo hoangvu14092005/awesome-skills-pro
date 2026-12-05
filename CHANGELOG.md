@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace the README architecture SVG with an ImageGen illustration explaining task routing, pinned resources, checksum validation and workspace results in English.
+
 - Make English the default README, move Vietnamese to README.vi.md and redraw the architecture diagram with English labels.
 
 - Add an English README with reciprocal language links and include it in the portable documentation package.

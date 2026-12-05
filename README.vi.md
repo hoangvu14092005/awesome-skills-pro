@@ -78,7 +78,7 @@ Giữ thư mục bản cũ, build và kiểm tra bản mới, rồi đăng ký l
 <a id="how-it-works"></a>
 ## Cách các chuyên môn làm việc cùng nhau
 
-![Kiến trúc từ yêu cầu qua Codex, bộ chọn chuyên môn và nguồn đã ghim đến kết quả trong workspace](docs/images/architecture.svg)
+![Kiến trúc từ yêu cầu qua Codex, bộ chọn chuyên môn và nguồn đã ghim đến kết quả trong workspace](docs/images/architecture.png)
 
 Skill `engineering-research` là điểm vào tự động. Codex xác định mục tiêu và bước hiện tại, helper tra danh mục offline theo giai đoạn, chuyên môn và quyền của nhiệm vụ. Mỗi lần tra trả tối đa ba ứng viên; phương pháp được đọc sau khi kiểm tra checksum.
 

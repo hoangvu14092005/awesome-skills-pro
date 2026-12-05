@@ -78,7 +78,7 @@ Keep the previous extraction, build and verify the new version, then register th
 <a id="how-it-works"></a>
 ## How the methods work together
 
-![Architecture from a request through Codex, specialist selection, and pinned resources to results in the project workspace](docs/images/architecture.svg)
+![Architecture from a request through Codex, specialist selection, and pinned resources to results in the project workspace](docs/images/architecture.png)
 
 The `engineering-research` skill is the automatic entry point. Codex identifies the goal and current stage. An offline helper searches the registry by stage, domain, and task authorization. Each lookup returns up to three candidates; instructions are read after checksum verification.
 
