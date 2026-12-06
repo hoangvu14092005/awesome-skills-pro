@@ -147,6 +147,7 @@ def check_run(value, profile, task):
     except (TypeError, ValueError) as exc:
         raise CerError('invalid execution timestamp') from exc
     fail_if(timestamp.utcoffset() is None, 'execution timestamp requires timezone')
+    fail_if(type(value.get('seed')) is not int or not 0 <= value['seed'] < 2**63, 'invalid trial seed')
     # RUN_RULES
     return value
 

@@ -310,3 +310,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_boolean_is_not_a_reproducible_seed(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['seed'] = True
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
