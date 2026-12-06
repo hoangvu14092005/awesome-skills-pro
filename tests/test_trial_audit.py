@@ -474,3 +474,10 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertEqual(result['tasks']['case-a']['custom'], ['fail'])
 
+    def test_comparison_provenance_changes_when_receipt_changes(self):
+        native, custom, tasks, rows = comparison()
+        first = audit.compare(native, custom, tasks, rows)
+        rows[1]['elapsed_seconds'] = 2
+        second = audit.compare(native, custom, tasks, rows)
+        self.assertNotEqual(first['input_sha256']['runs'], second['input_sha256']['runs'])
+

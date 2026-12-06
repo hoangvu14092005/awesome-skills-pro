@@ -224,6 +224,7 @@ def compare(native, custom, cases, rows):
     result['completion_delta'] = result['arms']['custom']['completion_rate'] - result['arms']['native']['completion_rate']
     result['limits'] = 'Descriptive receipt consistency only; no semantic proof, significance test or causal superiority claim. Replicates are not independent tasks.'
     result['tasks'] = {c['id']: {p['mode']: [r['status'] for r in sorted(rows, key=lambda r: r['replicate']) if r['task_id'] == c['id'] and r['profile_id'] == p['id']] for p in (native, custom)} for c in cases}
+    result['input_sha256'] = {'native_profile': fingerprint(native), 'custom_profile': fingerprint(custom), 'cases': fingerprint(cases), 'runs': fingerprint(rows)}
     # REPORT_RULES
     return result
 
