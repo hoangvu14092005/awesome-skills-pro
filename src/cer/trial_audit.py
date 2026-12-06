@@ -50,6 +50,7 @@ def check_profile(value):
     _shape(value, PROFILE_FIELDS, 'profile')
     _id(value.get('id'), 'profile ID')
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported profile schema')
+    fail_if(value.get('mode') not in ('native', 'custom'), 'invalid routing mode')
     # PROFILE_RULES
     return value
 

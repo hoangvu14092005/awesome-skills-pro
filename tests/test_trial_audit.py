@@ -57,3 +57,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_unknown_router_mode_is_not_silently_native(self):
+        value = profile()
+        value['mode'] = 'auto'
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
