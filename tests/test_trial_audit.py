@@ -394,3 +394,8 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compatible_profiles(first, second)
 
+    def test_missing_native_task_is_not_filtered_away(self):
+        native, custom, tasks, rows = comparison()
+        with self.assertRaises(CerError):
+            audit.compare(native, custom, tasks, rows[1:])
+

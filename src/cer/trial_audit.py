@@ -199,3 +199,20 @@ def compatible_profiles(native, custom):
     fail_if(native['mode'] != 'native' or custom['mode'] != 'custom' or native['id'] == custom['id'], 'expected distinct native and custom profiles')
     # COMPATIBILITY_RULES
     return True
+
+
+def compare(native, custom, cases, rows):
+    compatible_profiles(native, custom)
+    fail_if(type(cases) is not list or not cases, 'comparison cases required')
+    for task in cases:
+        check_case(task)
+    fail_if(len(cases) != len({c['id'] for c in cases}), 'duplicate case ID')
+    check_runs(rows, [native, custom], cases)
+    expected = {c['id'] for c in cases}
+    for profile in (native, custom):
+        fail_if({r['task_id'] for r in rows if r['profile_id'] == profile['id']} != expected,
+                'both arms must cover the same tasks')
+    # COMPARISON_RULES
+    result = {'schema_version': 1}
+    # REPORT_RULES
+    return result
