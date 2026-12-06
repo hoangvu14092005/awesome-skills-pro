@@ -221,6 +221,8 @@ def compare(native, custom, cases, rows):
     result = {'schema_version': 1}
     result['arms'] = {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id']]) for p in (native, custom)}
     result['categories'] = {category: {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id'] and r['task_id'] in {c['id'] for c in cases if c['category'] == category}]) for p in (native, custom)} for category in sorted({c['category'] for c in cases})}
+    result['completion_delta'] = result['arms']['custom']['completion_rate'] - result['arms']['native']['completion_rate']
+    result['limits'] = 'Descriptive receipt consistency only; no semantic proof, significance test or causal superiority claim. Replicates are not independent tasks.'
     # REPORT_RULES
     return result
 

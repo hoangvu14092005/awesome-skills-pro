@@ -461,3 +461,10 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertEqual(result['categories']['research']['native']['passed'], 1)
 
+    def test_descriptive_delta_does_not_claim_statistical_superiority(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='fail', reason='Independent check failed')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['completion_delta'], -1)
+        self.assertIn('descriptive', result['limits'].lower())
+
