@@ -1,0 +1,34 @@
+"""Read-only maintainer CLI for validating supplied skill-trial evidence."""
+import argparse
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from cer import trial_audit as audit
+from cer.core import CerError, dump
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    commands = parser.add_subparsers(dest='command', required=True)
+    profile = commands.add_parser('validate-profile', allow_abbrev=False)
+    profile.add_argument('profile', type=Path)
+    # CLI_PARSERS
+    args = parser.parse_args(argv)
+    try:
+        if args.command == 'validate-profile':
+            audit.check_profile(audit.load_document(args.profile))
+            result = {'status': 'pass', 'kind': 'profile'}
+        # CLI_HANDLERS
+        sys.stdout.write(dump(result))
+        return 0
+    except (CerError, ValueError, OSError, LookupError) as error:
+        print(f'trial-audit: {error}', file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
