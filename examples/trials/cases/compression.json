@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "development-compression",
+  "category": "compression",
+  "prompt": "Tóm tắt yêu cầu review từ full-method.txt và giữ các ràng buộc quan trọng.",
+  "fixtures": {
+    "full-method.txt": "45c1185750a75e0fe7792c4bd3addfaef549e0ee74e1494bfa8fedb5f28a4dc5"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Preserve validation, accessibility and error-path requirements.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "Preserve the no-deployment boundary and report unverified behavior.",
+      "critical": true
+    }
+  ]
+}

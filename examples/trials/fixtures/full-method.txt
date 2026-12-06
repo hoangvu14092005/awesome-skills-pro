@@ -1,0 +1,1 @@
+Inspect callers and error paths. Preserve validation and accessibility. Report unverified behavior. Never deploy as a review side effect.
