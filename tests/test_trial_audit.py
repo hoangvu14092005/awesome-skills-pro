@@ -346,3 +346,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compatible_profiles(native, custom)
 
+    def test_model_drift_invalidates_comparison(self):
+        native, custom = profile(), profile('custom')
+        custom['model'] = 'other-model'
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(native, custom)
+

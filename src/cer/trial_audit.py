@@ -187,5 +187,6 @@ def compatible_profiles(native, custom):
     check_profile(native)
     check_profile(custom)
     fail_if(native['cli_version'] != custom['cli_version'], 'comparison CLI version differs')
+    fail_if(native['model'] != custom['model'], 'comparison model differs')
     # COMPATIBILITY_RULES
     return True
