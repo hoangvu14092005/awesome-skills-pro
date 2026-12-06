@@ -1,0 +1,1 @@
+Available tools: local read only. No service connector or installer.
