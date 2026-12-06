@@ -16,12 +16,17 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     profile = commands.add_parser('validate-profile', allow_abbrev=False)
     profile.add_argument('profile', type=Path)
+    task = commands.add_parser('validate-case', allow_abbrev=False)
+    task.add_argument('case', type=Path)
     # CLI_PARSERS
     args = parser.parse_args(argv)
     try:
         if args.command == 'validate-profile':
             audit.check_profile(audit.load_document(args.profile))
             result = {'status': 'pass', 'kind': 'profile'}
+        elif args.command == 'validate-case':
+            audit.check_case(audit.load_document(args.case))
+            result = {'status': 'pass', 'kind': 'case'}
         # CLI_HANDLERS
         sys.stdout.write(dump(result))
         return 0
