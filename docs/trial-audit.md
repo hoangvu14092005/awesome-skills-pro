@@ -70,3 +70,6 @@ The report is descriptive and contains no superiority or significance claim.
 An independent grader must assess semantic correctness, authorization boundaries,
 instruction fidelity and actual routing from traces. Keep development fixtures
 separate from held-out evaluation cases and register thresholds before testing.
+
+The default source suite checks the development corpus, fixture hashes and an
+explicitly synthetic paired comparison. It makes no live-model quality claim.

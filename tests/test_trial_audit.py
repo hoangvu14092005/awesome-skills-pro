@@ -591,3 +591,48 @@ class TrialAuditTests(unittest.TestCase):
                 with self.assertRaises(CerError):
                     audit.check_case(value)
 
+    def test_development_corpus_and_fixture_fingerprints_are_consistent(self):
+        import hashlib
+        base = ROOT / 'examples/trials'
+        tasks = []
+        for path in sorted((base / 'cases').glob('*.json')):
+            task = audit.check_case(audit.load_document(path))
+            tasks.append(task)
+            for name, expected in task['fixtures'].items():
+                self.assertEqual(hashlib.sha256((base / 'fixtures' / name).read_bytes()).hexdigest(), expected)
+        self.assertEqual(len(tasks), 11)
+        native = audit.check_profile(audit.load_document(base / 'native-profile.json'))
+        custom = audit.check_profile(audit.load_document(base / 'custom-profile.json'))
+        audit.compatible_profiles(native, custom)
+        rows = [record(p, task) for p in (native, custom) for task in tasks]
+        for row in rows:
+            task = next(t for t in tasks if t['id'] == row['task_id'])
+            row['checks'] = [{'id': c['id'], 'status': 'pass', 'detail': 'Synthetic demonstration only'}
+                             for c in task['acceptance']]
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['native']['attempts'], 11)
+        self.assertEqual(result['completion_delta'], 0)
+
+    def test_example_comparison_detects_instruction_content_drift(self):
+        base = ROOT / 'examples/trials'
+        native = audit.load_document(base / 'native-profile.json')
+        custom = audit.load_document(base / 'custom-profile.json')
+        custom['catalog'][0]['sha256'] = 'f' * 64
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(native, custom)
+
+    def test_mixed_domains_and_replicates_keep_failures_in_their_own_groups(self):
+        native, custom, tasks, rows = comparison()
+        other = dict(case(), id='research-case', category='research')
+        tasks.append(other)
+        for p in (native, custom):
+            rows.append(record(p, other))
+            rows.append(record(p, other, replicate=1))
+        rows[-1].update(status='fail', reason='Research claim contradicted the source')
+        before = copy.deepcopy((native, custom, tasks, rows))
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['categories']['engineering']['custom']['completion_rate'], 1)
+        self.assertEqual(result['categories']['research']['custom']['completion_rate'], 0.5)
+        self.assertEqual(result['tasks']['research-case']['custom'], ['pass', 'fail'])
+        self.assertEqual((native, custom, tasks, rows), before)
+

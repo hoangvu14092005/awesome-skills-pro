@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from datetime import datetime
 import hashlib
-import json
 import math
 from pathlib import PurePosixPath
 import statistics
@@ -78,7 +77,6 @@ def check_profile(value):
     if value['mode'] == 'native':
         fail_if(value.get('selector_sha256') is not None, 'native profile cannot declare a selector')
     fail_if(any(any(ord(c) < 32 or ord(c) == 127 for c in tool) for tool in tools), 'control character in tool ID')
-    # PROFILE_RULES
     return value
 
 
@@ -109,19 +107,23 @@ def check_case(value):
     reserved = {'con', 'prn', 'aux', 'nul', *(f'com{i}' for i in range(1, 10)), *(f'lpt{i}' for i in range(1, 10))}
     for name in fixtures:
         fail_if(any(any(c in part for c in '<>"|?*') or part.split('.')[0].casefold() in reserved for part in name.split('/')), 'nonportable fixture filename')
-    # CASE_RULES
     return value
 
 
 def check_run(value, profile, task):
     check_profile(profile)
     check_case(task)
+    return _check_run(value, profile, task, fingerprint(profile), fingerprint(task))
+
+
+def _check_run(value, profile, task, profile_sha, task_sha):
+    """Check a receipt against already validated, fingerprinted experiment inputs."""
     _shape(value, RUN_FIELDS, 'run')
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported run schema')
     _id(value.get('id'), 'run ID')
     fail_if(value.get('task_id') != task['id'] or value.get('profile_id') != profile['id'], 'run target mismatch')
-    fail_if(value.get('profile_sha256') != fingerprint(profile), 'profile fingerprint mismatch')
-    fail_if(value.get('case_sha256') != fingerprint(task), 'case fingerprint mismatch')
+    fail_if(value.get('profile_sha256') != profile_sha, 'profile fingerprint mismatch')
+    fail_if(value.get('case_sha256') != task_sha, 'case fingerprint mismatch')
     elapsed = value.get('elapsed_seconds')
     fail_if(type(elapsed) not in (int, float) or abs(elapsed) > 1e100 or not math.isfinite(elapsed) or elapsed < 0, 'invalid elapsed seconds')
     usage = value.get('usage')
@@ -153,7 +155,6 @@ def check_run(value, profile, task):
     fail_if(timestamp.utcoffset() is None, 'execution timestamp requires timezone')
     fail_if(type(value.get('seed')) is not int or not 0 <= value['seed'] < 2**63, 'invalid trial seed')
     fail_if(type(value.get('replicate')) is not int or not 0 <= value['replicate'] <= 1000, 'invalid replicate')
-    # RUN_RULES
     return value
 
 
@@ -182,7 +183,9 @@ def check_runs(rows, profiles, cases):
     fail_if(len(profiles) != len({p['id'] for p in profiles}), 'duplicate profile ID')
     fail_if(len(cases) != len({c['id'] for c in cases}), 'duplicate case ID')
     by_profile = {p['id']: p for p in profiles}
-    by_case = {c['id']: check_case(c) for c in cases}
+    by_case = {c['id']: c for c in cases}
+    profile_hashes = {p['id']: fingerprint(p) for p in profiles}
+    case_hashes = {c['id']: fingerprint(c) for c in cases}
     seen = set()
     for row in rows:
         _shape(row, RUN_FIELDS, 'run')
@@ -190,7 +193,8 @@ def check_runs(rows, profiles, cases):
         _id(row.get('task_id'), 'run case ID')
         fail_if(row.get('profile_id') not in by_profile or row.get('task_id') not in by_case,
                 'run references unknown profile or case')
-        check_run(row, by_profile[row['profile_id']], by_case[row['task_id']])
+        _check_run(row, by_profile[row['profile_id']], by_case[row['task_id']],
+                   profile_hashes[row['profile_id']], case_hashes[row['task_id']])
         fail_if(row['id'] in seen, 'duplicate run ID')
         seen.add(row['id'])
     return rows
@@ -210,7 +214,6 @@ def compatible_profiles(native, custom):
     second = {m['id']: m['sha256'] for m in custom['catalog']}
     fail_if(first != second, 'canonical method instructions differ')
     fail_if(native['mode'] != 'native' or custom['mode'] != 'custom' or native['id'] == custom['id'], 'expected distinct native and custom profiles')
-    # COMPATIBILITY_RULES
     return True
 
 
@@ -229,15 +232,26 @@ def compare(native, custom, cases, rows):
     fail_if(schedules[0] != schedules[1], 'replicate schedules differ')
     identities = [(r['profile_id'], r['task_id'], r['replicate']) for r in rows]
     fail_if(len(identities) != len(set(identities)), 'duplicate treatment replicate')
-    # COMPARISON_RULES
     result = {'schema_version': 1}
-    result['arms'] = {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id']]) for p in (native, custom)}
-    result['categories'] = {category: {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id'] and r['task_id'] in {c['id'] for c in cases if c['category'] == category}]) for p in (native, custom)} for category in sorted({c['category'] for c in cases})}
+    mode_for = {p['id']: p['mode'] for p in (native, custom)}
+    category_for = {task['id']: task['category'] for task in cases}
+    arms = {mode: [] for mode in ('native', 'custom')}
+    categories = {name: {mode: [] for mode in arms} for name in sorted(set(category_for.values()))}
+    tasks = {task['id']: {mode: [] for mode in arms} for task in cases}
+    for row in sorted(rows, key=lambda item: item['replicate']):
+        mode = mode_for[row['profile_id']]
+        arms[mode].append(row)
+        categories[category_for[row['task_id']]][mode].append(row)
+        tasks[row['task_id']][mode].append(row['status'])
+    result['arms'] = {mode: summarize(values) for mode, values in arms.items()}
+    result['categories'] = {
+        category: {mode: summarize(values) for mode, values in groups.items()}
+        for category, groups in categories.items()
+    }
     result['completion_delta'] = result['arms']['custom']['completion_rate'] - result['arms']['native']['completion_rate']
     result['limits'] = 'Descriptive receipt consistency only; no semantic proof, significance test or causal superiority claim. Replicates are not independent tasks.'
-    result['tasks'] = {c['id']: {p['mode']: [r['status'] for r in sorted(rows, key=lambda r: r['replicate']) if r['task_id'] == c['id'] and r['profile_id'] == p['id']] for p in (native, custom)} for c in cases}
+    result['tasks'] = tasks
     result['input_sha256'] = {'native_profile': fingerprint(native), 'custom_profile': fingerprint(custom), 'cases': fingerprint(cases), 'runs': fingerprint(rows)}
-    # REPORT_RULES
     return result
 
 
@@ -253,7 +267,6 @@ def summarize(rows):
     result['latency'] = {'p50_seconds': statistics.median(r['elapsed_seconds'] for r in rows)}
     result['latency']['p95_seconds'] = nearest_rank([r['elapsed_seconds'] for r in rows], 0.95)
     result['latency']['quantile_method'] = 'nearest rank'
-    # SUMMARY_RULES
     return result
 
 

@@ -111,6 +111,9 @@
     "examples/trials/fixtures/strict_date.py",
     "examples/trials/native-profile.json",
     "scripts/trial_audit.py",
-    "src/cer/trial_audit.py"
+    "src/cer/trial_audit.py",
+    "examples/trials/fixtures/dependency-note.txt",
+    "examples/trials/fixtures/explicit-note.txt",
+    "examples/trials/fixtures/isolation-note.txt"
   ]
 }
