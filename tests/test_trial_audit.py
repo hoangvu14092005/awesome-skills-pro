@@ -552,3 +552,13 @@ class TrialAuditTests(unittest.TestCase):
         self.assertIn('validate-profile', result.stdout)
         self.assertIn('compare', result.stdout)
 
+    def test_cli_invalid_receipt_has_no_partial_success_json(self):
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'bad.json'
+            path.write_text('{}', encoding='utf-8')
+            result = run(sys.executable, '-B', ROOT / 'scripts/trial_audit.py', 'validate-profile', path)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, '')
+            self.assertIn('trial-audit:', result.stderr)
+

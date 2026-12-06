@@ -22,3 +22,6 @@ do not smuggle an override such as `force_success` into an audit input.
 
 Run `python -B <plugin-root>/scripts/trial_audit.py --help` for the available
 read-only commands. Help never starts a model or reads an authenticated account.
+
+Successful validation writes one JSON result to stdout. Invalid evidence returns
+exit code 2 with a diagnostic on stderr and no partial success report.
