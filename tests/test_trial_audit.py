@@ -93,3 +93,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_configuration_hash_must_not_be_a_label(self):
+        value = profile()
+        value['common_config_sha256'] = 'same-as-before'
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
