@@ -296,3 +296,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_blocked_attempt_requires_an_explanation(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['status'] = 'blocked'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+

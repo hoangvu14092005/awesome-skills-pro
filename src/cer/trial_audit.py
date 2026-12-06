@@ -140,6 +140,8 @@ def check_run(value, profile, task):
     fail_if(value.get('status') not in STATUSES, 'invalid run status')
     if value['status'] == 'pass':
         fail_if({c['id'] for c in checks} != expected or any(c['status'] != 'pass' for c in checks), 'pass requires all acceptance checks')
+    if value['status'] != 'pass':
+        _text(value.get('reason'), 'nonpassing run reason', 5000)
     # RUN_RULES
     return value
 
