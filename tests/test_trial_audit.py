@@ -468,3 +468,9 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(result['completion_delta'], -1)
         self.assertIn('descriptive', result['limits'].lower())
 
+    def test_per_task_outcome_retains_failed_custom_attempt(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='fail', reason='Observed regression')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['tasks']['case-a']['custom'], ['fail'])
+
