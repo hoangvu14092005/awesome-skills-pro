@@ -168,7 +168,7 @@ def load_document(path, maximum=8 * 1024 * 1024):
 
 
 def check_runs(rows, profiles, cases):
-    fail_if(type(rows) is not list, 'runs must be an array')
+    fail_if(type(rows) is not list or not 1 <= len(rows) <= 10000, 'runs must contain 1 to 10000 records')
     by_profile = {p['id']: check_profile(p) for p in profiles}
     by_case = {c['id']: check_case(c) for c in cases}
     seen = set()

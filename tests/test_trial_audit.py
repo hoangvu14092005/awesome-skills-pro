@@ -330,3 +330,7 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_empty_run_collection_is_not_a_completed_experiment(self):
+        with self.assertRaises(CerError):
+            audit.check_runs([], [profile()], [case()])
+
