@@ -87,6 +87,13 @@ def check_case(value):
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported case schema')
     _text(value.get('prompt'), 'task prompt', 20000)
     fail_if(value.get('category') not in CATEGORIES, 'invalid case category')
+    fixtures = value.get('fixtures')
+    fail_if(type(fixtures) is not dict or len(fixtures) > 10000, 'invalid fixture map')
+    for name in fixtures:
+        fail_if(not isinstance(name, str) or not name or '\\' in name or ':' in name
+                or PurePosixPath(name).is_absolute()
+                or any(p in ('', '.', '..') or p.rstrip('. ') != p or any(ord(c) < 32 for c in p)
+                       for p in name.split('/')), 'invalid fixture path')
     # CASE_RULES
     return value
 

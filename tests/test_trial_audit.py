@@ -184,3 +184,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_fixture_cannot_escape_task_workspace(self):
+        value = case()
+        value['fixtures'] = {'../secrets.txt': 'e' * 64}
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+
