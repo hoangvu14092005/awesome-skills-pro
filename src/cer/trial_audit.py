@@ -100,5 +100,8 @@ def fingerprint(value):
     return hashlib.sha256(dump(value).encode('utf-8')).hexdigest()
 
 
-def load_document(path):
-    return parse_json(path.read_text(encoding='utf-8'))
+def load_document(path, maximum=8 * 1024 * 1024):
+    with path.open('rb') as stream:
+        raw = stream.read(maximum + 1)
+    fail_if(len(raw) > maximum, 'trial evidence exceeds input size limit')
+    return parse_json(raw.decode('utf-8'))

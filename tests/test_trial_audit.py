@@ -152,3 +152,10 @@ class TrialAuditTests(unittest.TestCase):
             with self.assertRaises(CerError):
                 audit.load_document(path)
 
+    def test_loader_refuses_oversized_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'receipt.json'
+            path.write_text(' ' * 65, encoding='utf-8')
+            with self.assertRaises(CerError):
+                audit.load_document(path, maximum=64)
+
