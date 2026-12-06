@@ -53,6 +53,7 @@ def check_profile(value):
     fail_if(value.get('mode') not in ('native', 'custom'), 'invalid routing mode')
     _text(value.get('cli_version'), 'CLI version')
     _text(value.get('model'), 'model')
+    fail_if(value.get('effort') not in ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'), 'invalid effort')
     # PROFILE_RULES
     return value
 

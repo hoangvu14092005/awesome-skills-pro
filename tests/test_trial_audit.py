@@ -75,3 +75,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_unknown_reasoning_effort_is_rejected(self):
+        value = profile()
+        value['effort'] = 'automatic'
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
