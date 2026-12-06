@@ -54,6 +54,11 @@ def check_profile(value):
     _text(value.get('cli_version'), 'CLI version')
     _text(value.get('model'), 'model')
     fail_if(value.get('effort') not in ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'), 'invalid effort')
+    tools = value.get('tools')
+    fail_if(type(tools) is not list or len(tools) > 1000, 'invalid tool inventory')
+    for tool in tools:
+        _text(tool, 'tool ID')
+    fail_if(len(tools) != len(set(tools)), 'duplicate tool ID')
     # PROFILE_RULES
     return value
 

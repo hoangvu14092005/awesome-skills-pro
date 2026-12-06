@@ -81,3 +81,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_duplicate_tool_does_not_count_as_two_capabilities(self):
+        value = profile()
+        value['tools'] = ['shell', 'shell']
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
