@@ -178,3 +178,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_unknown_case_category_is_not_hidden_in_all(self):
+        value = case()
+        value['category'] = 'misc-unmeasured'
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

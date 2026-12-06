@@ -86,6 +86,7 @@ def check_case(value):
     _id(value.get('id'), 'case ID')
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported case schema')
     _text(value.get('prompt'), 'task prompt', 20000)
+    fail_if(value.get('category') not in CATEGORIES, 'invalid case category')
     # CASE_RULES
     return value
 
