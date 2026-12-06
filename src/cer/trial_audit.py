@@ -114,6 +114,8 @@ def check_run(value, profile, task):
     check_case(task)
     _shape(value, RUN_FIELDS, 'run')
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported run schema')
+    _id(value.get('id'), 'run ID')
+    fail_if(value.get('task_id') != task['id'] or value.get('profile_id') != profile['id'], 'run target mismatch')
     # RUN_RULES
     return value
 

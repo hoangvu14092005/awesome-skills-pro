@@ -233,3 +233,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_run_for_another_profile_cannot_be_relabelled(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['profile_id'] = 'other-profile'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
