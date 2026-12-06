@@ -214,3 +214,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_critical_requirement_cannot_use_truthy_text(self):
+        value = case()
+        value['acceptance'][0]['critical'] = 'false'
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

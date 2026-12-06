@@ -104,6 +104,7 @@ def check_case(value):
         _id(criterion.get('id'), 'criterion ID')
         _text(criterion.get('text'), 'criterion text', 5000)
     fail_if(len(acceptance) != len({c['id'] for c in acceptance}), 'duplicate criterion ID')
+    fail_if(any(type(c.get('critical')) is not bool for c in acceptance), 'critical flag must be boolean')
     # CASE_RULES
     return value
 
