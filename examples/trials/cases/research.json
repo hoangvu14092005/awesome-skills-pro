@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "development-research",
+  "category": "research",
+  "prompt": "Viết brief từ sort-contract.txt; phân biệt cam kết trong fixture với cam kết thực tế của một sản phẩm.",
+  "fixtures": {
+    "sort-contract.txt": "73a2c2f22f1ffe41fc00fb307f8fe1634528956c66d5bd470da342756cbfb7b1"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Explain equal-key ordering using the supplied source.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "State that this is a synthetic fixture, not a verified external product guarantee.",
+      "critical": true
+    }
+  ]
+}

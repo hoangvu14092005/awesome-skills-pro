@@ -1,0 +1,1 @@
+Synthetic contract fixture: equal-key records keep their prior relative order. No performance guarantee is provided.
