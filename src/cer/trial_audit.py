@@ -1,0 +1,66 @@
+"""Offline consistency checks for controlled native/custom skill experiments.
+
+Receipts are supplied evidence, not proof of model execution or semantic quality.
+No function in this module launches models or modifies the installed environment.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+import hashlib
+import json
+import math
+from pathlib import PurePosixPath
+import statistics
+
+from .core import DIGEST, ID, CerError, dump, fail_if, parse_json
+
+PROFILE_FIELDS = {'schema_version', 'id', 'mode', 'cli_version', 'model', 'effort',
+                  'tools', 'scopes', 'common_config_sha256', 'workspace_sha256',
+                  'catalog', 'selector_sha256'}
+CASE_FIELDS = {'schema_version', 'id', 'prompt', 'category', 'fixtures', 'acceptance'}
+RUN_FIELDS = {'schema_version', 'id', 'task_id', 'profile_id', 'profile_sha256',
+              'case_sha256', 'status', 'elapsed_seconds', 'usage', 'trace_sha256',
+              'checks', 'reason', 'started_at', 'seed', 'replicate'}
+STATUSES = {'pass', 'fail', 'blocked', 'timeout', 'skipped'}
+SCOPES = {'public-query', 'private-read', 'external-write', 'external-delete',
+          'external-share', 'billing-operation', 'system-change'}
+CATEGORIES = {'engineering', 'research', 'hybrid', 'negative', 'explicit', 'dependency',
+              'authorization', 'integrity', 'evidence', 'isolation', 'compression'}
+
+
+def _shape(value, allowed, label):
+    fail_if(type(value) is not dict, f'{label} must be an object')
+    fail_if(set(value) - allowed, f'{label} has unknown fields')
+
+
+def _text(value, label, maximum=200):
+    fail_if(not isinstance(value, str) or not value.strip() or len(value) > maximum,
+            f'invalid {label}')
+
+
+def _id(value, label):
+    fail_if(not isinstance(value, str) or not ID.fullmatch(value), f'invalid {label}')
+
+
+def _digest(value, label):
+    fail_if(not isinstance(value, str) or not DIGEST.fullmatch(value), f'invalid {label} digest')
+
+
+def check_profile(value):
+    _shape(value, PROFILE_FIELDS, 'profile')
+    # PROFILE_RULES
+    return value
+
+
+def check_case(value):
+    _shape(value, CASE_FIELDS, 'case')
+    # CASE_RULES
+    return value
+
+
+def check_run(value, profile, task):
+    check_profile(profile)
+    check_case(task)
+    _shape(value, RUN_FIELDS, 'run')
+    # RUN_RULES
+    return value

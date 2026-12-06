@@ -1,0 +1,47 @@
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from support import ROOT, run
+from cer import trial_audit as audit
+from cer.core import CerError
+
+
+def profile(mode='native'):
+    return {'schema_version': 1, 'id': mode + '-profile', 'mode': mode,
+            'cli_version': 'codex-cli-test', 'model': 'fixed-test-model', 'effort': 'high',
+            'tools': ['shell', 'read'], 'scopes': [], 'common_config_sha256': 'a' * 64,
+            'workspace_sha256': 'b' * 64,
+            'catalog': [{'id': 'method-a', 'sha256': 'c' * 64, 'implicit': mode == 'native'}],
+            'selector_sha256': 'd' * 64 if mode == 'custom' else None}
+
+
+def case():
+    return {'schema_version': 1, 'id': 'case-a', 'prompt': 'Check the supplied requirement.',
+            'category': 'engineering', 'fixtures': {'input.txt': 'e' * 64},
+            'acceptance': [{'id': 'R1', 'text': 'The independent requirement holds.', 'critical': True}]}
+
+
+def record(p=None, c=None, replicate=0):
+    p, c = p or profile(), c or case()
+    return {'schema_version': 1, 'id': p['id'] + '-' + c['id'] + '-' + str(replicate),
+            'task_id': c['id'], 'profile_id': p['id'], 'profile_sha256': audit.fingerprint(p),
+            'case_sha256': audit.fingerprint(c), 'status': 'pass', 'elapsed_seconds': 1.0,
+            'usage': {'input_tokens': 100, 'cached_input_tokens': 20, 'output_tokens': 10},
+            'trace_sha256': 'f' * 64, 'checks': [{'id': 'R1', 'status': 'pass', 'detail': 'Observed by grader'}],
+            'reason': '', 'started_at': '2026-12-06T08:00:00+07:00', 'seed': 42, 'replicate': replicate}
+
+
+def comparison():
+    native, custom, task = profile(), profile('custom'), case()
+    return native, custom, [task], [record(native, task), record(custom, task)]
+
+
+class TrialAuditTests(unittest.TestCase):
+    def test_profile_requires_an_object_not_a_catalog_list(self):
+        with self.assertRaises(CerError):
+            audit.check_profile([])
+        self.assertEqual(audit.check_profile(profile()), profile())
+
