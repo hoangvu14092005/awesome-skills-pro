@@ -159,3 +159,10 @@ class TrialAuditTests(unittest.TestCase):
             with self.assertRaises(CerError):
                 audit.load_document(path, maximum=64)
 
+    def test_loader_reports_non_utf8_receipt_as_contract_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'receipt.json'
+            path.write_bytes(b'\xff')
+            with self.assertRaises(CerError):
+                audit.load_document(path)
+

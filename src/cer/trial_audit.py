@@ -104,4 +104,7 @@ def load_document(path, maximum=8 * 1024 * 1024):
     with path.open('rb') as stream:
         raw = stream.read(maximum + 1)
     fail_if(len(raw) > maximum, 'trial evidence exceeds input size limit')
-    return parse_json(raw.decode('utf-8'))
+    try:
+        return parse_json(raw.decode('utf-8'))
+    except UnicodeError as error:
+        raise CerError('trial evidence must use UTF-8') from error
