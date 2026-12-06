@@ -232,5 +232,6 @@ def summarize(rows):
     result['usage'] = {k: sum(u[k] for u in known) for k in ('input_tokens', 'cached_input_tokens', 'output_tokens')}
     result['usage_missing'] = len(rows) - len(known)
     result['uncached_input_tokens'] = None if result['usage_missing'] else result['usage']['input_tokens'] - result['usage']['cached_input_tokens']
+    result['input_tokens_per_success'] = result['usage']['input_tokens'] / passed if passed and not result['usage_missing'] else None
     # SUMMARY_RULES
     return result

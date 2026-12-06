@@ -437,3 +437,9 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(result['arms']['custom']['usage_missing'], 1)
         self.assertIsNone(result['arms']['custom']['uncached_input_tokens'])
 
+    def test_no_success_has_no_finite_tokens_per_success(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='fail', reason='Failed task')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertIsNone(result['arms']['custom']['input_tokens_per_success'])
+
