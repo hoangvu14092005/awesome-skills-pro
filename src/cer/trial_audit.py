@@ -120,6 +120,10 @@ def check_run(value, profile, task):
     fail_if(value.get('case_sha256') != fingerprint(task), 'case fingerprint mismatch')
     elapsed = value.get('elapsed_seconds')
     fail_if(type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < 0, 'invalid elapsed seconds')
+    usage = value.get('usage')
+    if usage is not None:
+        _shape(usage, {'input_tokens', 'cached_input_tokens', 'output_tokens'}, 'usage')
+        fail_if(any(type(usage.get(k)) is not int or usage[k] < 0 for k in ('input_tokens', 'cached_input_tokens', 'output_tokens')), 'invalid token count')
     # RUN_RULES
     return value
 

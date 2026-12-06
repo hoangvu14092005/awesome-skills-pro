@@ -254,3 +254,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_negative_token_count_cannot_reduce_total_cost(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['usage']['input_tokens'] = -100
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
