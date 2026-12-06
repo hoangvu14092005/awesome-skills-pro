@@ -215,6 +215,8 @@ def compare(native, custom, cases, rows):
                 'both arms must cover the same tasks')
     schedules = [{(r['task_id'], r['replicate'], r['seed']) for r in rows if r['profile_id'] == p['id']} for p in (native, custom)]
     fail_if(schedules[0] != schedules[1], 'replicate schedules differ')
+    identities = [(r['profile_id'], r['task_id'], r['replicate']) for r in rows]
+    fail_if(len(identities) != len(set(identities)), 'duplicate treatment replicate')
     # COMPARISON_RULES
     result = {'schema_version': 1}
     # REPORT_RULES

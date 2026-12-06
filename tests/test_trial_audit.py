@@ -405,3 +405,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compare(native, custom, tasks, rows)
 
+    def test_new_run_id_does_not_make_a_duplicate_replicate_independent(self):
+        native, custom, tasks, rows = comparison()
+        duplicate = dict(rows[0], id='duplicate-attempt')
+        with self.assertRaises(CerError):
+            audit.compare(native, custom, tasks, rows + [duplicate])
+
