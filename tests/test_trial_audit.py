@@ -453,3 +453,11 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(audit.nearest_rank(list(range(1, 21)), 0.95), 19)
         self.assertEqual(audit.nearest_rank([7], 0.95), 7)
 
+    def test_domain_results_are_visible_beside_overall_results(self):
+        native, custom, tasks, rows = comparison()
+        tasks[0]['category'] = 'research'
+        for row in rows:
+            row['case_sha256'] = audit.fingerprint(tasks[0])
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['categories']['research']['native']['passed'], 1)
+

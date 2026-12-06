@@ -220,6 +220,7 @@ def compare(native, custom, cases, rows):
     # COMPARISON_RULES
     result = {'schema_version': 1}
     result['arms'] = {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id']]) for p in (native, custom)}
+    result['categories'] = {category: {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id'] and r['task_id'] in {c['id'] for c in cases if c['category'] == category}]) for p in (native, custom)} for category in sorted({c['category'] for c in cases})}
     # REPORT_RULES
     return result
 
