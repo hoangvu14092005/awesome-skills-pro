@@ -116,6 +116,8 @@ def check_run(value, profile, task):
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported run schema')
     _id(value.get('id'), 'run ID')
     fail_if(value.get('task_id') != task['id'] or value.get('profile_id') != profile['id'], 'run target mismatch')
+    fail_if(value.get('profile_sha256') != fingerprint(profile), 'profile fingerprint mismatch')
+    fail_if(value.get('case_sha256') != fingerprint(task), 'case fingerprint mismatch')
     # RUN_RULES
     return value
 

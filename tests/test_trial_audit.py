@@ -240,3 +240,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_run_cannot_reuse_evidence_after_prompt_edit(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        c['prompt'] = 'Changed task after execution.'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
