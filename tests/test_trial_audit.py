@@ -317,3 +317,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_duplicate_run_cannot_double_the_sample_size(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        with self.assertRaises(CerError):
+            audit.check_runs([value, value], [p], [c])
+

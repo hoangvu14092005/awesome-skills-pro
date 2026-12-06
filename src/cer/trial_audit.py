@@ -165,3 +165,18 @@ def load_document(path, maximum=8 * 1024 * 1024):
         return parse_json(raw.decode('utf-8'))
     except UnicodeError as error:
         raise CerError('trial evidence must use UTF-8') from error
+
+
+def check_runs(rows, profiles, cases):
+    fail_if(type(rows) is not list, 'runs must be an array')
+    by_profile = {p['id']: check_profile(p) for p in profiles}
+    by_case = {c['id']: check_case(c) for c in cases}
+    seen = set()
+    for row in rows:
+        _shape(row, RUN_FIELDS, 'run')
+        fail_if(row.get('profile_id') not in by_profile or row.get('task_id') not in by_case,
+                'run references unknown profile or case')
+        check_run(row, by_profile[row['profile_id']], by_case[row['task_id']])
+        fail_if(row['id'] in seen, 'duplicate run ID')
+        seen.add(row['id'])
+    return rows
