@@ -261,3 +261,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_cache_cannot_make_uncached_input_negative(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['usage']['cached_input_tokens'] = 101
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
