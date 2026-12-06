@@ -193,5 +193,8 @@ def compatible_profiles(native, custom):
     fail_if(set(native['scopes']) != set(custom['scopes']), 'comparison scopes differs')
     fail_if(native['common_config_sha256'] != custom['common_config_sha256'], 'comparison common_config_sha256 differs')
     fail_if(native['workspace_sha256'] != custom['workspace_sha256'], 'comparison workspace_sha256 differs')
+    first = {m['id']: m['sha256'] for m in native['catalog']}
+    second = {m['id']: m['sha256'] for m in custom['catalog']}
+    fail_if(first != second, 'canonical method instructions differ')
     # COMPATIBILITY_RULES
     return True

@@ -382,3 +382,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compatible_profiles(native, custom)
 
+    def test_instruction_drift_is_not_a_router_comparison(self):
+        native, custom = profile(), profile('custom')
+        custom['catalog'][0]['sha256'] = 'f' * 64
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(native, custom)
+
