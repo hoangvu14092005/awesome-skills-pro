@@ -191,5 +191,6 @@ def compatible_profiles(native, custom):
     fail_if(native['effort'] != custom['effort'], 'comparison effort differs')
     fail_if(set(native['tools']) != set(custom['tools']), 'comparison tools differs')
     fail_if(set(native['scopes']) != set(custom['scopes']), 'comparison scopes differs')
+    fail_if(native['common_config_sha256'] != custom['common_config_sha256'], 'comparison common_config_sha256 differs')
     # COMPATIBILITY_RULES
     return True
