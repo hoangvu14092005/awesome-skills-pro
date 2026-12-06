@@ -228,5 +228,7 @@ def summarize(rows):
     passed = sum(r['status'] == 'pass' for r in rows)
     result = {'attempts': len(rows), 'passed': passed, 'completion_rate': passed / len(rows)}
     result['outcomes'] = {s: sum(r['status'] == s for r in rows) for s in sorted(STATUSES)}
+    known = [r['usage'] for r in rows if r['usage'] is not None]
+    result['usage'] = {k: sum(u[k] for u in known) for k in ('input_tokens', 'cached_input_tokens', 'output_tokens')}
     # SUMMARY_RULES
     return result

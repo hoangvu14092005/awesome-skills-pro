@@ -424,3 +424,9 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertEqual(result['arms']['custom']['outcomes']['blocked'], 1)
 
+    def test_failed_attempt_tokens_are_not_free(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='fail', reason='Observed output was incorrect')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['custom']['usage']['input_tokens'], 100)
+
