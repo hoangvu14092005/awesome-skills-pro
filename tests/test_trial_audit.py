@@ -226,3 +226,10 @@ class TrialAuditTests(unittest.TestCase):
         changed['acceptance'][0]['text'] = 'A different required outcome.'
         self.assertNotEqual(audit.fingerprint(original), audit.fingerprint(changed))
 
+    def test_future_run_schema_cannot_be_treated_as_current(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['schema_version'] = 2
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+

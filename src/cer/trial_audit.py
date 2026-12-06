@@ -113,6 +113,7 @@ def check_run(value, profile, task):
     check_profile(profile)
     check_case(task)
     _shape(value, RUN_FIELDS, 'run')
+    fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported run schema')
     # RUN_RULES
     return value
 
