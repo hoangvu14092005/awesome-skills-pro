@@ -13,3 +13,6 @@ Run receipts bind their profile and case through canonical JSON fingerprints.
 Failed, blocked, skipped and timed-out attempts remain in comparisons.
 
 Implementation and validation commands are documented below as they become available.
+
+Case fingerprints include prompts, fixture hashes and acceptance criteria. A
+receipt from an earlier grading contract must not be relabelled as a new run.

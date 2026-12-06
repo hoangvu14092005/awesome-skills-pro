@@ -220,3 +220,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_changed_acceptance_invalidates_a_case_fingerprint(self):
+        original = case()
+        changed = copy.deepcopy(original)
+        changed['acceptance'][0]['text'] = 'A different required outcome.'
+        self.assertNotEqual(audit.fingerprint(original), audit.fingerprint(changed))
+
