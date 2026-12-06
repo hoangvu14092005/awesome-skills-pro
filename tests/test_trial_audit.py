@@ -196,3 +196,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_fixtures_must_not_overwrite_each_other_on_windows(self):
+        value = case()
+        value['fixtures']['INPUT.txt'] = 'f' * 64
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

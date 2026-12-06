@@ -96,6 +96,7 @@ def check_case(value):
                        for p in name.split('/')), 'invalid fixture path')
     for fixture_hash in fixtures.values():
         _digest(fixture_hash, 'fixture')
+    fail_if(len(fixtures) != len({p.casefold() for p in fixtures}), 'case-insensitive fixture collision')
     # CASE_RULES
     return value
 
