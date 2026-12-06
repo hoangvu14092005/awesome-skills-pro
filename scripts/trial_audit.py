@@ -18,6 +18,9 @@ def main(argv=None):
     profile.add_argument('profile', type=Path)
     task = commands.add_parser('validate-case', allow_abbrev=False)
     task.add_argument('case', type=Path)
+    receipt = commands.add_parser('validate-run', allow_abbrev=False)
+    for name in ('profile', 'case', 'run'):
+        receipt.add_argument(name, type=Path)
     # CLI_PARSERS
     args = parser.parse_args(argv)
     try:
@@ -27,6 +30,9 @@ def main(argv=None):
         elif args.command == 'validate-case':
             audit.check_case(audit.load_document(args.case))
             result = {'status': 'pass', 'kind': 'case'}
+        elif args.command == 'validate-run':
+            audit.check_run(audit.load_document(args.run), audit.load_document(args.profile), audit.load_document(args.case))
+            result = {'status': 'pass', 'kind': 'run'}
         # CLI_HANDLERS
         sys.stdout.write(dump(result))
         return 0

@@ -516,3 +516,17 @@ class TrialAuditTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)['status'], 'pass')
 
+    def test_cli_run_validation_from_external_workspace(self):
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            p, c = profile(), case()
+            documents = {'profile': p, 'case': c, 'run': record(p, c)}
+            for key, value in documents.items():
+                (base / (key + '.json')).write_text(json.dumps(value), encoding='utf-8')
+            names = 'run'
+            result = run(sys.executable, '-B', ROOT / 'scripts/trial_audit.py',
+                         'validate-' + names, *[base / (key + '.json') for key in ['profile', 'case', 'run']], cwd=base)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['status'], 'pass')
+
