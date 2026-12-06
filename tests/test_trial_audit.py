@@ -340,3 +340,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_cli_drift_invalidates_comparison(self):
+        native, custom = profile(), profile('custom')
+        custom['cli_version'] = 'codex-other'
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(native, custom)
+

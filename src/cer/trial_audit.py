@@ -181,3 +181,11 @@ def check_runs(rows, profiles, cases):
         fail_if(row['id'] in seen, 'duplicate run ID')
         seen.add(row['id'])
     return rows
+
+
+def compatible_profiles(native, custom):
+    check_profile(native)
+    check_profile(custom)
+    fail_if(native['cli_version'] != custom['cli_version'], 'comparison CLI version differs')
+    # COMPATIBILITY_RULES
+    return True
