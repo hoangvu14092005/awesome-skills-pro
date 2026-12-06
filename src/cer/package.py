@@ -24,12 +24,12 @@ ARCHIVE_FILE_LIMIT = 300
 ARCHIVE_SIZE_LIMIT = 20 * 1024 * 1024
 REQUIRED = {"plugin.json", ".agents/plugins/marketplace.json", "capabilities.json", "README.md",
             "LICENSE", "LICENSES/README.md", "THIRD_PARTY_NOTICES.md", "upstream.lock.json",
-            "package-files.json", "scripts/cer.py", "pyproject.toml", "uv.lock",
+            "package-files.json", "scripts/cer.py", "scripts/trial_audit.py", "pyproject.toml", "uv.lock",
             "skills/cer-workflow/SKILL.md", "skills/cer-workflow/agents/openai.yaml",
             *(f"contracts/{name}.schema.json" for name in CONTRACTS),
             *(f"src/cer/{name}.py" for name in ("__init__", "core", "registry", "state", "experiment",
                                                "research", "graph", "runtime", "package", "cli",
-                                               "evaluation", "screening")),
+                                               "evaluation", "screening", "trial_audit")),
             *(f"templates/{name}.md" for name in ("task_plan", "findings", "progress",
                                                  "research-brief", "experiment-report"))}
 
