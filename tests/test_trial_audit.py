@@ -111,3 +111,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_same_method_name_cannot_hide_two_instruction_versions(self):
+        value = profile()
+        value['catalog'].append(dict(value['catalog'][0], sha256='f' * 64))
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

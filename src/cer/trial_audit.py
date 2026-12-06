@@ -69,6 +69,7 @@ def check_profile(value):
     for method in catalog:
         _shape(method, {'id', 'sha256', 'implicit'}, 'method')
         _id(method.get('id'), 'method ID')
+    fail_if(len(catalog) != len({m['id'] for m in catalog}), 'duplicate method ID')
     # PROFILE_RULES
     return value
 
