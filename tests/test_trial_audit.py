@@ -303,3 +303,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_naive_timestamp_cannot_order_cross_timezone_trials(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['started_at'] = '2026-12-06T08:00:00'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+

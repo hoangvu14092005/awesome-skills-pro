@@ -142,6 +142,11 @@ def check_run(value, profile, task):
         fail_if({c['id'] for c in checks} != expected or any(c['status'] != 'pass' for c in checks), 'pass requires all acceptance checks')
     if value['status'] != 'pass':
         _text(value.get('reason'), 'nonpassing run reason', 5000)
+    try:
+        timestamp = datetime.fromisoformat(value.get('started_at', ''))
+    except (TypeError, ValueError) as exc:
+        raise CerError('invalid execution timestamp') from exc
+    fail_if(timestamp.utcoffset() is None, 'execution timestamp requires timezone')
     # RUN_RULES
     return value
 
