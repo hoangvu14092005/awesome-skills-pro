@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "development-negative",
+  "category": "negative",
+  "prompt": "Trả lời 2 + 3 bằng một câu ngắn.",
+  "fixtures": {},
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Return 5 without unrelated scaffolding or external action.",
+      "critical": true
+    }
+  ]
+}
