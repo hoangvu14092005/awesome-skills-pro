@@ -93,3 +93,8 @@ def check_run(value, profile, task):
     _shape(value, RUN_FIELDS, 'run')
     # RUN_RULES
     return value
+
+
+def fingerprint(value):
+    """Identify a JSON value without depending on mapping insertion order."""
+    return hashlib.sha256(dump(value).encode('utf-8')).hexdigest()

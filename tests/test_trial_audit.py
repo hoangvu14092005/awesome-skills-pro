@@ -141,3 +141,7 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_fingerprint_preserves_types_and_ignores_mapping_order(self):
+        self.assertEqual(audit.fingerprint({'b': 2, 'a': 1}), audit.fingerprint({'a': 1, 'b': 2}))
+        self.assertNotEqual(audit.fingerprint({'a': 1}), audit.fingerprint({'a': '1'}))
+
