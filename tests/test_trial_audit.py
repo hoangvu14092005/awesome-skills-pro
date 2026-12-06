@@ -449,3 +449,7 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertEqual(result['arms']['custom']['latency']['p50_seconds'], 30)
 
+    def test_p95_does_not_interpolate_below_the_only_slow_tail(self):
+        self.assertEqual(audit.nearest_rank(list(range(1, 21)), 0.95), 19)
+        self.assertEqual(audit.nearest_rank([7], 0.95), 7)
+

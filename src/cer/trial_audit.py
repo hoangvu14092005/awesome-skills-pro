@@ -234,5 +234,13 @@ def summarize(rows):
     result['uncached_input_tokens'] = None if result['usage_missing'] else result['usage']['input_tokens'] - result['usage']['cached_input_tokens']
     result['input_tokens_per_success'] = result['usage']['input_tokens'] / passed if passed and not result['usage_missing'] else None
     result['latency'] = {'p50_seconds': statistics.median(r['elapsed_seconds'] for r in rows)}
+    result['latency']['p95_seconds'] = nearest_rank([r['elapsed_seconds'] for r in rows], 0.95)
+    result['latency']['quantile_method'] = 'nearest rank'
     # SUMMARY_RULES
     return result
+
+
+def nearest_rank(values, probability):
+    fail_if(not values or not 0 < probability <= 1, 'invalid quantile input')
+    ordered = sorted(values)
+    return ordered[max(0, math.ceil(len(ordered) * probability) - 1)]
