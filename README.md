@@ -152,3 +152,5 @@ examples/      Examples by mode
 Original CER code is licensed under [MIT](LICENSE). Full components retain their own licenses, including the Academic Research Suite's noncommercial restriction. Read the [third-party notices](THIRD_PARTY_NOTICES.md) before use or redistribution.
 
 [Changelog](CHANGELOG.md) · [Full guide](docs/full-plugin.md) · [Acceptance](docs/acceptance.md) · [Maintenance](docs/maintenance.md)
+
+[Offline native/custom trial receipt audit](docs/trial-audit.md).

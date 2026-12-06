@@ -152,3 +152,5 @@ examples/      Ví dụ theo mode
 Mã nguyên bản của CER dùng [MIT](LICENSE). Các thành phần trong Full giữ giấy phép riêng, bao gồm giới hạn phi thương mại của Academic Research Suite. Đọc [third-party notices](THIRD_PARTY_NOTICES.md) trước khi sử dụng hoặc phân phối lại.
 
 [Lịch sử thay đổi](CHANGELOG.md) · [Hướng dẫn Full](docs/full-plugin.md) · [Nghiệm thu](docs/acceptance.md) · [Bảo trì](docs/maintenance.md)
+
+[Kiểm tra hồ sơ thử nghiệm native/custom ngoại tuyến](docs/trial-audit.md).
