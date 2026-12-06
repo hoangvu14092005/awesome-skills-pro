@@ -126,6 +126,7 @@ def check_run(value, profile, task):
         fail_if(any(type(usage.get(k)) is not int or usage[k] < 0 for k in ('input_tokens', 'cached_input_tokens', 'output_tokens')), 'invalid token count')
     if usage is not None:
         fail_if(usage['cached_input_tokens'] > usage['input_tokens'], 'cached input exceeds input tokens')
+    _digest(value.get('trace_sha256'), 'trace')
     # RUN_RULES
     return value
 

@@ -268,3 +268,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_trace_path_is_not_a_trace_fingerprint(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['trace_sha256'] = 'trace.jsonl'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
