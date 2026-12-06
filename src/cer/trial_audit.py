@@ -249,3 +249,7 @@ def nearest_rank(values, probability):
     fail_if(not values or not 0 < probability <= 1, 'invalid quantile input')
     ordered = sorted(values)
     return ordered[max(0, math.ceil(len(ordered) * probability) - 1)]
+
+
+def render(report):
+    return dump(report)

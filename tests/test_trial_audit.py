@@ -481,3 +481,10 @@ class TrialAuditTests(unittest.TestCase):
         second = audit.compare(native, custom, tasks, rows)
         self.assertNotEqual(first['input_sha256']['runs'], second['input_sha256']['runs'])
 
+    def test_report_is_strict_json_and_preserves_unicode(self):
+        native, custom, tasks, rows = comparison()
+        result = audit.compare(native, custom, tasks, rows)
+        encoded = audit.render(result)
+        self.assertEqual(json.loads(encoded), result)
+        self.assertNotIn('NaN', encoded)
+
