@@ -87,7 +87,7 @@ def check_case(value):
     _id(value.get('id'), 'case ID')
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported case schema')
     _text(value.get('prompt'), 'task prompt', 20000)
-    fail_if(value.get('category') not in CATEGORIES, 'invalid case category')
+    fail_if(type(value.get('category')) is not str or value.get('category') not in CATEGORIES, 'invalid case category')
     fixtures = value.get('fixtures')
     fail_if(type(fixtures) is not dict or len(fixtures) > 10000, 'invalid fixture map')
     for name in fixtures:
@@ -120,7 +120,7 @@ def check_run(value, profile, task):
     fail_if(value.get('profile_sha256') != fingerprint(profile), 'profile fingerprint mismatch')
     fail_if(value.get('case_sha256') != fingerprint(task), 'case fingerprint mismatch')
     elapsed = value.get('elapsed_seconds')
-    fail_if(type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < 0, 'invalid elapsed seconds')
+    fail_if(type(elapsed) not in (int, float) or abs(elapsed) > 1e100 or not math.isfinite(elapsed) or elapsed < 0, 'invalid elapsed seconds')
     usage = value.get('usage')
     if usage is not None:
         _shape(usage, {'input_tokens', 'cached_input_tokens', 'output_tokens'}, 'usage')
@@ -138,7 +138,7 @@ def check_run(value, profile, task):
     fail_if(len(checks) != len({c['id'] for c in checks}), 'duplicate check ID')
     expected = {c['id'] for c in task['acceptance']}
     fail_if({c['id'] for c in checks} - expected, 'unknown check requirement')
-    fail_if(value.get('status') not in STATUSES, 'invalid run status')
+    fail_if(type(value.get('status')) is not str or value.get('status') not in STATUSES, 'invalid run status')
     if value['status'] == 'pass':
         fail_if({c['id'] for c in checks} != expected or any(c['status'] != 'pass' for c in checks), 'pass requires all acceptance checks')
     if value['status'] != 'pass':
@@ -171,11 +171,20 @@ def load_document(path, maximum=8 * 1024 * 1024):
 
 def check_runs(rows, profiles, cases):
     fail_if(type(rows) is not list or not 1 <= len(rows) <= 10000, 'runs must contain 1 to 10000 records')
-    by_profile = {p['id']: check_profile(p) for p in profiles}
+    fail_if(type(profiles) is not list or not profiles or type(cases) is not list or not cases, 'profile and case arrays required')
+    for profile in profiles:
+        check_profile(profile)
+    for task in cases:
+        check_case(task)
+    fail_if(len(profiles) != len({p['id'] for p in profiles}), 'duplicate profile ID')
+    fail_if(len(cases) != len({c['id'] for c in cases}), 'duplicate case ID')
+    by_profile = {p['id']: p for p in profiles}
     by_case = {c['id']: check_case(c) for c in cases}
     seen = set()
     for row in rows:
         _shape(row, RUN_FIELDS, 'run')
+        _id(row.get('profile_id'), 'run profile ID')
+        _id(row.get('task_id'), 'run case ID')
         fail_if(row.get('profile_id') not in by_profile or row.get('task_id') not in by_case,
                 'run references unknown profile or case')
         check_run(row, by_profile[row['profile_id']], by_case[row['task_id']])

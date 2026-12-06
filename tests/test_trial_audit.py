@@ -562,3 +562,24 @@ class TrialAuditTests(unittest.TestCase):
             self.assertEqual(result.stdout, '')
             self.assertIn('trial-audit:', result.stderr)
 
+    def test_malformed_json_values_fail_as_contract_errors(self):
+        for kind in ('category', 'status', 'profile-reference', 'huge-duration'):
+            with self.subTest(kind=kind):
+                p, c = profile(), case()
+                row = record(p, c)
+                if kind == 'category':
+                    c['category'] = []
+                elif kind == 'status':
+                    row['status'] = []
+                elif kind == 'profile-reference':
+                    row['profile_id'] = []
+                else:
+                    row['elapsed_seconds'] = 10 ** 1000
+                with self.assertRaises(CerError):
+                    audit.check_runs([row], [p], [c])
+
+    def test_duplicate_profile_definitions_do_not_overwrite_provenance(self):
+        p, c = profile(), case()
+        with self.assertRaises(CerError):
+            audit.check_runs([record(p, c)], [p, p], [c])
+
