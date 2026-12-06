@@ -99,3 +99,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_workspace_hash_cannot_be_omitted(self):
+        value = profile()
+        value.pop('workspace_sha256')
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

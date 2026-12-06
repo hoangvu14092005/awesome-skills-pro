@@ -63,6 +63,7 @@ def check_profile(value):
     fail_if(type(scopes) is not list or any(type(s) is not str or s not in SCOPES for s in scopes), 'invalid scopes')
     fail_if(len(scopes) != len(set(scopes)), 'duplicate scope')
     _digest(value.get('common_config_sha256'), 'common configuration')
+    _digest(value.get('workspace_sha256'), 'workspace')
     # PROFILE_RULES
     return value
 
