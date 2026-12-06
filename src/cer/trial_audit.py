@@ -149,6 +149,7 @@ def check_run(value, profile, task):
         raise CerError('invalid execution timestamp') from exc
     fail_if(timestamp.utcoffset() is None, 'execution timestamp requires timezone')
     fail_if(type(value.get('seed')) is not int or not 0 <= value['seed'] < 2**63, 'invalid trial seed')
+    fail_if(type(value.get('replicate')) is not int or not 0 <= value['replicate'] <= 1000, 'invalid replicate')
     # RUN_RULES
     return value
 
@@ -212,6 +213,8 @@ def compare(native, custom, cases, rows):
     for profile in (native, custom):
         fail_if({r['task_id'] for r in rows if r['profile_id'] == profile['id']} != expected,
                 'both arms must cover the same tasks')
+    schedules = [{(r['task_id'], r['replicate'], r['seed']) for r in rows if r['profile_id'] == p['id']} for p in (native, custom)]
+    fail_if(schedules[0] != schedules[1], 'replicate schedules differ')
     # COMPARISON_RULES
     result = {'schema_version': 1}
     # REPORT_RULES

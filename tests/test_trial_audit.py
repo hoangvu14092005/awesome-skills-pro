@@ -399,3 +399,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compare(native, custom, tasks, rows[1:])
 
+    def test_changed_replicate_is_not_a_paired_observation(self):
+        native, custom, tasks, rows = comparison()
+        rows[1]['replicate'] = 1
+        with self.assertRaises(CerError):
+            audit.compare(native, custom, tasks, rows)
+
