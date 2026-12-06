@@ -117,3 +117,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_unhashed_instruction_text_is_not_comparable(self):
+        value = profile()
+        value['catalog'][0]['sha256'] = None
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
