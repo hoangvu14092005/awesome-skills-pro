@@ -73,3 +73,23 @@ The source checkout's acceptance results identify observed commands, versions, o
 Set `CER_RUN_CODEX=1` in the process environment and run `python -B -m unittest discover -s tests -p test_codex.py -v`. Set `CER_TEST_ARCHIVE` to an existing ZIP and `CER_CODEX_EVIDENCE` to a destination JSON path. To require an exact inventory, use a clean OS user and set `CER_STRICT_DISCOVERY=1`. A fresh `CODEX_HOME` alone may still detect host-level skills on an existing OS user.
 
 For an authorized model run, use a separately signed-in home with a known budget. From the source root run `python tests/run_live_codex.py --home PATH --archive dist/codex-engineering-research-1.1.0.zip --evidence dist/acceptance/model.json --case bug --case research`. Add `--case feature`, `--case hybrid` or `--case experiment` as needed. This runner uses natural-language requests and distinguishes a tool-executed registry route from model claims.
+
+## Offline trial audit acceptance · 6 December 2026
+
+The native/custom receipt audit passed the following checks from an isolated
+source snapshot and a separately extracted Portable archive.
+
+Tested source snapshot: `21b87ad62db7c6d63c9f693fa60ce4caaac0157d`. Portable archive SHA-256:
+`6af345d69032ff3669de6e2934cb1f881eb2e721bc1f3907bbf2f03f7851cba1`.
+
+- `lock`: exit 0. 
+- `validate`: exit 0. 
+- `source-suite`: exit 0. 285 tests; one opt-in CLI gate skipped.
+- `portable-build`: exit 0. 
+- `portable-verify`: exit 0. 
+- `extracted-audit-suite`: exit 0. 84 tests; all passed.
+
+No new model turns, connector operations or active Full installation changes
+were part of this check. Examples are synthetic development fixtures. The
+audit validates receipt consistency and does not establish semantic correctness
+or native/custom superiority. The prior Full activation gate still applies.

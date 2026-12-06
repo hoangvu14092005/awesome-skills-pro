@@ -635,4 +635,3 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(result['categories']['research']['custom']['completion_rate'], 0.5)
         self.assertEqual(result['tasks']['research-case']['custom'], ['pass', 'fail'])
         self.assertEqual((native, custom, tasks, rows), before)
-
