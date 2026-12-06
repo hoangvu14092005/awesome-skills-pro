@@ -166,3 +166,9 @@ class TrialAuditTests(unittest.TestCase):
             with self.assertRaises(CerError):
                 audit.load_document(path)
 
+    def test_case_id_cannot_be_a_traversal_path(self):
+        value = case()
+        value['id'] = '../case'
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

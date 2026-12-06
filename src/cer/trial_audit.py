@@ -83,6 +83,8 @@ def check_profile(value):
 
 def check_case(value):
     _shape(value, CASE_FIELDS, 'case')
+    _id(value.get('id'), 'case ID')
+    fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported case schema')
     # CASE_RULES
     return value
 
