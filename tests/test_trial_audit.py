@@ -45,3 +45,9 @@ class TrialAuditTests(unittest.TestCase):
             audit.check_profile([])
         self.assertEqual(audit.check_profile(profile()), profile())
 
+    def test_profile_identity_cannot_be_a_path(self):
+        value = profile()
+        value['id'] = '../active'
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

@@ -48,6 +48,7 @@ def _digest(value, label):
 
 def check_profile(value):
     _shape(value, PROFILE_FIELDS, 'profile')
+    _id(value.get('id'), 'profile ID')
     # PROFILE_RULES
     return value
 
