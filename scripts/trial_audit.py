@@ -21,6 +21,9 @@ def main(argv=None):
     receipt = commands.add_parser('validate-run', allow_abbrev=False)
     for name in ('profile', 'case', 'run'):
         receipt.add_argument(name, type=Path)
+    compare = commands.add_parser('compare', allow_abbrev=False)
+    for name in ('native', 'custom', 'cases', 'runs'):
+        compare.add_argument(name, type=Path)
     # CLI_PARSERS
     args = parser.parse_args(argv)
     try:
@@ -33,6 +36,8 @@ def main(argv=None):
         elif args.command == 'validate-run':
             audit.check_run(audit.load_document(args.run), audit.load_document(args.profile), audit.load_document(args.case))
             result = {'status': 'pass', 'kind': 'run'}
+        elif args.command == 'compare':
+            result = audit.compare(*[audit.load_document(getattr(args, n)) for n in ('native', 'custom', 'cases', 'runs')])
         # CLI_HANDLERS
         sys.stdout.write(dump(result))
         return 0

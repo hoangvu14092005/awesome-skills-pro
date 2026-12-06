@@ -530,3 +530,18 @@ class TrialAuditTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)['status'], 'pass')
 
+    def test_cli_comparison_matches_library_report(self):
+        import sys
+        native, custom, tasks, rows = comparison()
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            docs = {'native': native, 'custom': custom, 'cases': tasks, 'runs': rows}
+            paths = []
+            for name, value in docs.items():
+                path = base / (name + '.json')
+                path.write_text(json.dumps(value), encoding='utf-8')
+                paths.append(path)
+            result = run(sys.executable, '-B', ROOT / 'scripts/trial_audit.py', 'compare', *paths, cwd=base)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), audit.compare(native, custom, tasks, rows))
+
