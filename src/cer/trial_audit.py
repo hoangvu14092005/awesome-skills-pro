@@ -135,6 +135,8 @@ def check_run(value, profile, task):
         fail_if(check.get('status') not in ('pass', 'fail', 'blocked', 'skipped'), 'invalid check status')
         _text(check.get('detail'), 'check detail', 5000)
     fail_if(len(checks) != len({c['id'] for c in checks}), 'duplicate check ID')
+    expected = {c['id'] for c in task['acceptance']}
+    fail_if({c['id'] for c in checks} - expected, 'unknown check requirement')
     # RUN_RULES
     return value
 

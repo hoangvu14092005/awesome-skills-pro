@@ -282,3 +282,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_unrelated_test_does_not_cover_task_requirement(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['checks'][0]['id'] = 'UNRELATED'
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
