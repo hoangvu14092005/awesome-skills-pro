@@ -105,3 +105,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_method_catalog_cannot_be_an_arbitrary_object(self):
+        value = profile()
+        value['catalog'] = {'method-a': 'text'}
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

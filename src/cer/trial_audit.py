@@ -64,6 +64,11 @@ def check_profile(value):
     fail_if(len(scopes) != len(set(scopes)), 'duplicate scope')
     _digest(value.get('common_config_sha256'), 'common configuration')
     _digest(value.get('workspace_sha256'), 'workspace')
+    catalog = value.get('catalog')
+    fail_if(type(catalog) is not list or not 1 <= len(catalog) <= 20000, 'invalid method catalog')
+    for method in catalog:
+        _shape(method, {'id', 'sha256', 'implicit'}, 'method')
+        _id(method.get('id'), 'method ID')
     # PROFILE_RULES
     return value
 
