@@ -233,5 +233,6 @@ def summarize(rows):
     result['usage_missing'] = len(rows) - len(known)
     result['uncached_input_tokens'] = None if result['usage_missing'] else result['usage']['input_tokens'] - result['usage']['cached_input_tokens']
     result['input_tokens_per_success'] = result['usage']['input_tokens'] / passed if passed and not result['usage_missing'] else None
+    result['latency'] = {'p50_seconds': statistics.median(r['elapsed_seconds'] for r in rows)}
     # SUMMARY_RULES
     return result

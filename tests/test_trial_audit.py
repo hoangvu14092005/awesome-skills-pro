@@ -443,3 +443,9 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertIsNone(result['arms']['custom']['input_tokens_per_success'])
 
+    def test_failed_attempt_duration_is_included_in_latency(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='timeout', reason='Deadline reached', elapsed_seconds=30)
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['custom']['latency']['p50_seconds'], 30)
+
