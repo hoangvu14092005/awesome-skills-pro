@@ -172,3 +172,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_empty_prompt_cannot_be_a_successful_trial(self):
+        value = case()
+        value['prompt'] = '  '
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+
