@@ -118,6 +118,8 @@ def check_run(value, profile, task):
     fail_if(value.get('task_id') != task['id'] or value.get('profile_id') != profile['id'], 'run target mismatch')
     fail_if(value.get('profile_sha256') != fingerprint(profile), 'profile fingerprint mismatch')
     fail_if(value.get('case_sha256') != fingerprint(task), 'case fingerprint mismatch')
+    elapsed = value.get('elapsed_seconds')
+    fail_if(type(elapsed) not in (int, float) or not math.isfinite(elapsed) or elapsed < 0, 'invalid elapsed seconds')
     # RUN_RULES
     return value
 

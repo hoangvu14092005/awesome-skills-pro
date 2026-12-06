@@ -247,3 +247,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_nan_duration_must_not_disappear_from_latency(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['elapsed_seconds'] = float('nan')
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
