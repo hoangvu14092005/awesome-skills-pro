@@ -59,6 +59,9 @@ def check_profile(value):
     for tool in tools:
         _text(tool, 'tool ID')
     fail_if(len(tools) != len(set(tools)), 'duplicate tool ID')
+    scopes = value.get('scopes')
+    fail_if(type(scopes) is not list or any(type(s) is not str or s not in SCOPES for s in scopes), 'invalid scopes')
+    fail_if(len(scopes) != len(set(scopes)), 'duplicate scope')
     # PROFILE_RULES
     return value
 

@@ -87,3 +87,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_query_text_cannot_be_used_as_scope(self):
+        value = profile()
+        value['scopes'] = ['please share everything']
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
