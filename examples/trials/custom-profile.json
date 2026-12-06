@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "example-custom",
+  "mode": "custom",
+  "cli_version": "example-cli-replace-before-real-trial",
+  "model": "example-model-replace-before-real-trial",
+  "effort": "high",
+  "tools": [
+    "shell",
+    "read"
+  ],
+  "scopes": [],
+  "common_config_sha256": "f995be628bbcb368e202d3cb09a47b095079b88e8e5ebc0f6db17ff1d01b26c4",
+  "workspace_sha256": "0a8748ba546a556a62cc625137f802e86edf6cc030d9ed554ca4d3245bf64731",
+  "catalog": [
+    {
+      "id": "vu-example-method",
+      "sha256": "23332fa2d0aee2630d45d7698090c04a31e6f97dc974c71962d3a86c7476063b",
+      "implicit": false
+    }
+  ],
+  "selector_sha256": "414be64597201a34e64ae8ade0944bfb0b4027136c801e65a7b96c45ececa91b"
+}
