@@ -82,11 +82,11 @@ source snapshot and a separately extracted Portable archive.
 Tested source snapshot: `21b87ad62db7c6d63c9f693fa60ce4caaac0157d`. Portable archive SHA-256:
 `6af345d69032ff3669de6e2934cb1f881eb2e721bc1f3907bbf2f03f7851cba1`.
 
-- `lock`: exit 0. 
-- `validate`: exit 0. 
+- `lock`: exit 0.
+- `validate`: exit 0.
 - `source-suite`: exit 0. 285 tests; one opt-in CLI gate skipped.
-- `portable-build`: exit 0. 
-- `portable-verify`: exit 0. 
+- `portable-build`: exit 0.
+- `portable-verify`: exit 0.
 - `extracted-audit-suite`: exit 0. 84 tests; all passed.
 
 No new model turns, connector operations or active Full installation changes
