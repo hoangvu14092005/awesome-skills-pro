@@ -388,3 +388,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compatible_profiles(native, custom)
 
+    def test_two_custom_profiles_do_not_form_a_native_comparison(self):
+        first, second = profile('custom'), profile('custom')
+        second['id'] = 'custom-other'
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(first, second)
+

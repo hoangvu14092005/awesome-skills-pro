@@ -196,5 +196,6 @@ def compatible_profiles(native, custom):
     first = {m['id']: m['sha256'] for m in native['catalog']}
     second = {m['id']: m['sha256'] for m in custom['catalog']}
     fail_if(first != second, 'canonical method instructions differ')
+    fail_if(native['mode'] != 'native' or custom['mode'] != 'custom' or native['id'] == custom['id'], 'expected distinct native and custom profiles')
     # COMPATIBILITY_RULES
     return True
