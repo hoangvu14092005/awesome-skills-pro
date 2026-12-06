@@ -364,3 +364,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compatible_profiles(native, custom)
 
+    def test_scope_drift_invalidates_comparison(self):
+        native, custom = profile(), profile('custom')
+        custom['scopes'] = ['external-share']
+        with self.assertRaises(CerError):
+            audit.compatible_profiles(native, custom)
+

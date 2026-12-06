@@ -190,5 +190,6 @@ def compatible_profiles(native, custom):
     fail_if(native['model'] != custom['model'], 'comparison model differs')
     fail_if(native['effort'] != custom['effort'], 'comparison effort differs')
     fail_if(set(native['tools']) != set(custom['tools']), 'comparison tools differs')
+    fail_if(set(native['scopes']) != set(custom['scopes']), 'comparison scopes differs')
     # COMPATIBILITY_RULES
     return True
