@@ -75,6 +75,8 @@ def check_profile(value):
     fail_if(any(type(m.get('implicit')) is not bool for m in catalog), 'implicit policy must be boolean')
     if value['mode'] == 'custom':
         _digest(value.get('selector_sha256'), 'selector')
+    if value['mode'] == 'native':
+        fail_if(value.get('selector_sha256') is not None, 'native profile cannot declare a selector')
     # PROFILE_RULES
     return value
 

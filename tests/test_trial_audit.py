@@ -135,3 +135,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_native_profile_cannot_silently_use_custom_selector(self):
+        value = profile()
+        value['selector_sha256'] = 'd' * 64
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
