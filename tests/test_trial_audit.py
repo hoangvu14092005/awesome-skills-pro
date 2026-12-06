@@ -289,3 +289,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_empty_check_array_is_not_a_successful_task(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['checks'] = []
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+
