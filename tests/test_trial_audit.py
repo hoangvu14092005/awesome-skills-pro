@@ -323,3 +323,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_runs([value, value], [p], [c])
 
+    def test_receipt_cannot_hide_an_extra_success_override(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['force_success'] = True
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+

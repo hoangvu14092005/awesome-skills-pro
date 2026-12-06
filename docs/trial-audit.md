@@ -16,3 +16,6 @@ Implementation and validation commands are documented below as they become avail
 
 Case fingerprints include prompts, fixture hashes and acceptance criteria. A
 receipt from an earlier grading contract must not be relabelled as a new run.
+
+Unknown receipt fields are rejected. Store host-specific trace metadata separately;
+do not smuggle an override such as `force_success` into an audit input.
