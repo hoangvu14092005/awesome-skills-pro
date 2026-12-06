@@ -545,3 +545,10 @@ class TrialAuditTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout), audit.compare(native, custom, tasks, rows))
 
+    def test_cli_help_needs_no_model_or_credentials(self):
+        import sys
+        result = run(sys.executable, '-B', ROOT / 'scripts/trial_audit.py', '--help')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('validate-profile', result.stdout)
+        self.assertIn('compare', result.stdout)
+

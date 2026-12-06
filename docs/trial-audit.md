@@ -19,3 +19,6 @@ receipt from an earlier grading contract must not be relabelled as a new run.
 
 Unknown receipt fields are rejected. Store host-specific trace metadata separately;
 do not smuggle an override such as `force_success` into an audit input.
+
+Run `python -B <plugin-root>/scripts/trial_audit.py --help` for the available
+read-only commands. Help never starts a model or reads an authenticated account.
