@@ -430,3 +430,10 @@ class TrialAuditTests(unittest.TestCase):
         result = audit.compare(native, custom, tasks, rows)
         self.assertEqual(result['arms']['custom']['usage']['input_tokens'], 100)
 
+    def test_missing_usage_is_not_counted_as_zero_cost(self):
+        native, custom, tasks, rows = comparison()
+        rows[1]['usage'] = None
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['custom']['usage_missing'], 1)
+        self.assertIsNone(result['arms']['custom']['uncached_input_tokens'])
+
