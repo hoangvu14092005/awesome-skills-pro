@@ -1,0 +1,232 @@
+CHECK lock
+COMMAND ["uv", "lock", "--check"]
+CWD D:\Temp\cer-routing-review-20261205-__o8_cbc\source
+EXIT 0
+SECONDS 0.058
+
+Using CPython 3.12.16
+Resolved 1 package in 0.90ms
+
+CHECK validate
+COMMAND ["C:\\Users\\Vu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe", "-B", "scripts/cer.py", "validate"]
+CWD D:\Temp\cer-routing-review-20261205-__o8_cbc\source
+EXIT 0
+SECONDS 0.883
+{
+  "status": "pass",
+  "version": "1.1.0"
+}
+
+
+CHECK source-tests
+COMMAND ["C:\\Users\\Vu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+CWD D:\Temp\cer-routing-review-20261205-__o8_cbc\source
+EXIT 0
+SECONDS 74.409
+
+test_auth_probe_requires_the_full_flag (test_cli_diagnostics.DoctorCliTests) ... ok
+test_child_diagnostics_tolerate_non_utf8_output (test_cli_diagnostics.DoctorCliTests) ... ok
+test_doctor_defaults_to_local_checks (test_cli_diagnostics.DoctorCliTests) ... ok
+test_explicit_signed_out_result_reports_missing_authorization (test_cli_diagnostics.DoctorCliTests) ... ok
+test_missing_executable_after_discovery_degrades_cleanly (test_cli_diagnostics.DoctorCliTests) ... ok
+test_missing_git_does_not_hide_codex_or_python (test_cli_diagnostics.DoctorCliTests) ... ok
+test_network_probe_failure_does_not_override_auth_status (test_cli_diagnostics.DoctorCliTests) ... ok
+test_network_probe_only_verifies_bounded_public_provider_coverage (test_cli_diagnostics.DoctorCliTests) ... ok
+test_network_probe_requires_the_full_flag (test_cli_diagnostics.DoctorCliTests) ... ok
+test_requested_auth_check_reports_missing_codex_dependency (test_cli_diagnostics.DoctorCliTests) ... ok
+test_successful_auth_status_does_not_verify_a_model_turn (test_cli_diagnostics.DoctorCliTests) ... ok
+test_unexpected_auth_exit_reports_unverified_without_leaking_output (test_cli_diagnostics.DoctorCliTests) ... ok
+test_unrecognized_version_output_is_not_published (test_cli_diagnostics.DoctorCliTests) ... ok
+test_version_failure_marks_codex_unverified (test_cli_diagnostics.DoctorCliTests) ... ok
+test_version_timeout_keeps_doctor_reporting (test_cli_diagnostics.DoctorCliTests) ... ok
+test_other_optional_modules_do_not_satisfy_the_discovery_choice (test_cli_diagnostics.RouteCliTests) ... ok
+test_repeated_use_preserves_required_then_first_requested_module_order (test_cli_diagnostics.RouteCliTests) ... ok
+test_route_resolves_the_package_registry_even_with_a_workspace_shadow (test_cli_diagnostics.RouteCliTests) ... ok
+test_short_route_rejects_either_durable_argument_on_its_own (test_cli_diagnostics.RouteCliTests) ... ok
+test_stage_from_another_mode_is_rejected (test_cli_diagnostics.RouteCliTests) ... ok
+test_unknown_mode_does_not_return_an_available_stage (test_cli_diagnostics.RouteCliTests) ... ok
+test_verification_route_requires_both_declared_output_kinds (test_cli_diagnostics.RouteCliTests) ... ok
+test_setup_does_not_spawn_installers_or_probe_providers (test_cli_diagnostics.SetupCliTests) ... ok
+test_setup_preserves_the_task_and_home (test_cli_diagnostics.SetupCliTests) ... ok
+test_setup_requires_the_package_capability_registry (test_cli_diagnostics.SetupCliTests) ... ok
+test_install_discovery_reinstall_upgrade_rollback_and_resume (test_codex.CodexTests) ... skipped 'set CER_RUN_CODEX=1 for the real CLI gate'
+test_duplicate_claim_ids_are_rejected_by_standalone_validation (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_engineering_handoff_accepts_an_explicit_gap_for_a_failed_check (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_engineering_handoff_rejects_a_modified_test_receipt (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_engineering_handoff_rejects_an_unregistered_change_file (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_publication_cannot_follow_source_access (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_research_handoff_cannot_base_a_decision_only_on_a_hypothesis (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_research_handoff_requires_a_registered_canonical_ledger (test_contract_boundaries.ContractBoundaryTests) ... ok
+test_equal_results_do_not_claim_improvement_at_zero_threshold (test_evaluation.EvaluationTests) ... ok
+test_matching_order_direction_slices_and_determinism (test_evaluation.EvaluationTests) ... ok
+test_missing_cases_changed_slice_and_nonfinite_scores_are_rejected (test_evaluation.EvaluationTests) ... ok
+test_bootstrap_rejects_total_draws_beyond_budget (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_duplicate_case_ids_cannot_overwrite_scores (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_large_integer_scores_retain_unit_differences (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_mixed_paired_effects_are_preserved_in_slice_summaries (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_receipt_hashes_the_original_json_bytes (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_seeded_results_are_stable_across_input_order (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_threshold_interpretation_uses_bootstrap_interval (test_evaluation_reproducibility.PairedEvaluationTests) ... ok
+test_short_path_stays_small (test_expanded_routes.ExpandedRoutes) ... ok
+test_specialists_are_available_only_at_relevant_stages (test_expanded_routes.ExpandedRoutes) ... ok
+test_seeded_baseline_and_trained_rule (test_experiment.ExperimentTests) ... ok
+test_authorized_read_rejects_a_modified_method_body (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_authorized_shortlist_uses_metadata_without_loading_upstream_file (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_cli_apply_does_not_change_local_files_or_create_task_state (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_cli_apply_passes_all_granted_scopes_to_the_ranked_method (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_cli_apply_returns_instructions_as_text_without_execution (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_cli_apply_without_scope_returns_only_the_fallback (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_cli_rejects_unknown_scope_names (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_denied_read_checks_authorization_before_opening_method_file (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_explicit_read_cannot_bypass_automatic_eligibility (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_explicit_read_does_not_resolve_a_partial_id (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_explicit_read_requires_both_private_read_and_billing_scope (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_explicit_read_returns_verified_utf8_method_when_authorized (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_successful_lookup_does_not_persist_permission_for_a_later_explicit_read (test_full_authorization.FullAuthorizationCliTests) ... ok
+test_denied_matches_do_not_crowd_out_permitted_alternatives (test_full_authorization.FullAuthorizationTests) ... ok
+test_fallback_cannot_require_a_scope_even_when_granted (test_full_authorization.FullAuthorizationTests) ... ok
+test_fallback_cannot_require_domain_terms_even_when_they_match (test_full_authorization.FullAuthorizationTests) ... ok
+test_partial_operation_word_does_not_match (test_full_authorization.FullAuthorizationTests) ... ok
+test_permissions_do_not_bypass_a_technology_constraint (test_full_authorization.FullAuthorizationTests) ... ok
+test_query_text_cannot_grant_a_scope (test_full_authorization.FullAuthorizationTests) ... ok
+test_repeating_one_scope_does_not_satisfy_a_different_scope (test_full_authorization.FullAuthorizationTests) ... ok
+test_selection_excludes_a_matching_method_from_another_stage (test_full_authorization.FullAuthorizationTests) ... ok
+test_selection_requires_both_private_read_and_billing_scope (test_full_authorization.FullAuthorizationTests) ... ok
+test_selection_requires_operation_terms (test_full_authorization.FullAuthorizationTests) ... ok
+test_selection_requires_the_correct_service (test_full_authorization.FullAuthorizationTests) ... ok
+test_share_request_does_not_select_a_delete_method_with_delete_permission (test_full_authorization.FullAuthorizationTests) ... ok
+test_academic_and_recent_sources_default_to_research (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_lists_missing_starter_skills (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_orders_skill_ids_independently_of_source_order (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_preserves_description_text_and_unicode (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_rejects_ids_duplicated_across_sources (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_requires_exactly_one_payload_marker (test_full_catalog.FullCatalogTests) ... ok
+test_catalog_uses_the_supplied_plugin_and_version (test_full_catalog.FullCatalogTests) ... ok
+test_generic_openai_skill_is_categorized_as_tools (test_full_catalog.FullCatalogTests) ... ok
+test_generic_orchestra_skill_is_categorized_as_ml (test_full_catalog.FullCatalogTests) ... ok
+test_research_category_uses_complete_skill_name_tokens (test_full_catalog.FullCatalogTests) ... ok
+test_source_names_come_from_bundle_provenance (test_full_catalog.FullCatalogTests) ... ok
+test_starter_mapping_takes_precedence_over_generic_source (test_full_catalog.FullCatalogTests) ... ok
+test_empty_query_never_selects_a_restricted_fallback (test_full_routing.FullRoutingTests) ... ok
+test_every_intent_has_a_named_fallback (test_full_routing.FullRoutingTests) ... ok
+test_exact_kotlin_and_scoped_share (test_full_routing.FullRoutingTests) ... ok
+test_extended_inventory_has_exclusive_decisions (test_full_routing.FullRoutingTests) ... ok
+test_specific_method_wins_and_stage_limits_candidates (test_full_routing.FullRoutingTests) ... ok
+test_dependencies_impact_and_freshness (test_graph.GraphTests) ... ok
+test_ambiguous_modules_are_reported_without_a_guessed_target (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_ambiguous_symbol_can_be_disambiguated_by_exact_path (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_cycles_yield_each_dependency_once (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_deleted_tracked_python_is_excluded_from_new_snapshots (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_depth_zero_returns_symbols_without_traversing (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_equal_distance_paths_choose_a_stable_shortest_trail (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_explicit_roots_resolve_multiple_source_directories (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_external_libraries_do_not_create_internal_dependencies (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_foreign_index_is_rejected_even_for_an_identical_tree (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_graph_workspace_can_use_non_ascii_names (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_ignored_files_do_not_invalidate_existing_graph (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_ignored_untracked_python_files_do_not_appear_in_the_graph (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_namespace_packages_without_init_have_static_edges (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_nested_definitions_do_not_become_public_symbol_queries (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_non_git_workspace_subdirectory_is_rejected (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_non_python_changes_do_not_invalidate_index (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_package_initializer_relative_import_resolves_sibling (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_query_explains_how_to_rebuild_a_truncated_index (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_query_explains_how_to_rebuild_an_index_with_missing_or_wrong_fields (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_query_rejects_malformed_index_with_rebuild_diagnostic (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_relative_import_beyond_package_does_not_match_local_files (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_repeated_builds_produce_identical_index_bytes (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_source_file_renames_invalidate_index_even_with_same_content (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_syntax_diagnostic_includes_line_and_other_files_stay_queryable (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_task_local_python_is_excluded_even_when_tracked (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_tracked_python_remains_visible_after_becoming_ignored (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_untracked_python_addition_invalidates_existing_graph (test_graph_boundaries.GraphBoundaryTests) ... ok
+test_builder_rejects_missing_screening_or_evaluation_helpers (test_package.PackageTests) ... ok
+test_checksum_required_and_upstream_lock (test_package.PackageTests) ... ok
+test_deterministic_build_allowlist_and_isolated_helper (test_package.PackageTests) ... ok
+test_readme_png_survives_packaging_and_invalid_png_is_rejected (test_package.PackageTests) ... ok
+test_archive_uses_canonical_timestamp_and_member_modes (test_package_archive.ArchiveVerificationTests) ... ok
+test_build_from_source_ignores_unlisted_local_files (test_package_archive.ArchiveVerificationTests) ... ok
+test_builder_rejects_file_count_that_verifier_cannot_accept (test_package_archive.ArchiveVerificationTests) ... ok
+test_byte_change_is_rejected_before_extraction (test_package_archive.ArchiveVerificationTests) ... ok
+test_changed_member_timestamp_is_rejected (test_package_archive.ArchiveVerificationTests) ... ok
+test_checksum_requires_the_matching_archive_filename (test_package_archive.ArchiveVerificationTests) ... ok
+test_extract_to_empty_current_directory_preserves_directory_identity (test_package_archive.ArchiveVerificationTests) ... ok
+test_failed_receipt_verification_allows_retry (test_package_archive.ArchiveVerificationTests) ... ok
+test_nonempty_destination_keeps_existing_file (test_package_archive.ArchiveVerificationTests) ... ok
+test_per_file_receipt_digest_must_match (test_package_archive.ArchiveVerificationTests) ... ok
+test_provenance_cannot_list_an_unshipped_file (test_package_archive.ArchiveVerificationTests) ... ok
+test_provenance_tracks_the_exact_reference_lock (test_package_archive.ArchiveVerificationTests) ... ok
+test_rebuild_is_independent_of_source_line_endings_and_mtime (test_package_archive.ArchiveVerificationTests) ... ok
+test_receipt_inventory_and_file_classification (test_package_archive.ArchiveVerificationTests) ... ok
+test_zip_members_use_sorted_allowlist_order (test_package_archive.ArchiveVerificationTests) ... ok
+test_dry_run_reports_changed_files_but_preserves_lock (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_duplicate_repository_is_rejected (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_license_sync_requires_nonblank_review_note (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_local_blob_audit_uses_commit_bytes (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_lock_requires_nonblank_branch_and_license (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_locked_references_cannot_be_marked_as_redistributed (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_offline_lock_check_reads_only_metadata (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_sync_preserves_license_with_blank_optional_note (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_sync_refuses_a_revision_that_differs_from_reviewed_head (test_package_upstreams.UpstreamPackageVerificationTests) ... ok
+test_case_insensitive_duplicate_filenames_are_rejected (test_package_validation.PackageSourceValidationTests) ... ok
+test_nonstring_version_has_a_clean_cli_diagnostic (test_package_validation.PackageSourceValidationTests) ... ok
+test_public_entry_uses_registry_tools_and_module_contracts (test_registry.RegistryTests) ... ok
+test_short_modes_and_optional_stage_rules (test_registry.RegistryTests) ... ok
+test_access_dates_primary_claims_and_unique_ledger (test_research.ResearchTests) ... ok
+test_arxiv_metadata_not_primary_and_xml_declarations_rejected (test_research.ResearchTests) ... ok
+test_distinct_coverage_dedup_and_out_of_window (test_research.ResearchTests) ... ok
+test_hacker_news_returns_discussion_links_as_community_signals (test_research.ResearchTests) ... ok
+test_arxiv_atom_api_error_does_not_stop_crossref (test_research_providers.ProviderDiscoveryTests) ... ok
+test_arxiv_promotes_documented_http_abstract_ids (test_research_providers.ProviderDiscoveryTests) ... ok
+test_crossref_prefers_publication_date_and_keeps_year_precision (test_research_providers.ProviderDiscoveryTests) ... ok
+test_date_window_keeps_both_inclusive_endpoints (test_research_providers.ProviderDiscoveryTests) ... ok
+test_github_distinguishes_issues_from_pull_requests (test_research_providers.ProviderDiscoveryTests) ... ok
+test_github_reports_incomplete_coverage (test_research_providers.ProviderDiscoveryTests) ... ok
+test_github_request_encodes_query_parameters (test_research_providers.ProviderDiscoveryTests) ... ok
+test_network_failure_is_distinct_from_empty_search (test_research_providers.ProviderDiscoveryTests) ... ok
+test_oversize_response_is_bounded_and_other_providers_continue (test_research_providers.ProviderDiscoveryTests) ... ok
+test_repeated_provider_and_duplicate_url_do_not_inflate_coverage (test_research_providers.ProviderDiscoveryTests) ... ok
+test_missing_binaries_auth_and_unavailable_resources (test_runtime.RuntimeTests) ... ok
+test_set_up_without_dependency_mutation (test_runtime.RuntimeTests) ... ok
+test_hybrid_preserves_claims_through_decision_and_executable_tests (test_scenarios.ScenarioTests) ... ok
+test_multistage_feature_with_requirement_test_trace (test_scenarios.ScenarioTests) ... ok
+test_research_brief_with_primary_paper_and_limits (test_scenarios.ScenarioTests) ... ok
+test_small_bug_short_path_with_real_failure_and_fix (test_scenarios.ScenarioTests) ... ok
+test_deduplication_conflicts_adjudication_and_conservation (test_screening.ScreeningTests) ... ok
+test_rejects_duplicate_review_and_full_text_before_title_eligibility (test_screening.ScreeningTests) ... ok
+test_adjudication_requires_conflicting_ordinary_reviews (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_duplicate_study_review_names_the_canonical_record (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_duplicate_url_cannot_merge_distinct_dois (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_full_text_pending_and_exclusion_counts_reconcile (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_legacy_arxiv_versions_resolve_to_canonical_study (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_multiple_adjudicators_cannot_resolve_one_conflict (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_study_url_rejects_empty_user_information (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_transitive_identity_matches_keep_first_study (test_screening_reconciliation.ScreeningReconciliationTests) ... ok
+test_concurrent_coordinator_updates_allow_only_one_generation (test_state.StateTests) ... ok
+test_migration_backup_and_future_schema_never_overwritten (test_state.StateTests) ... ok
+test_requires_evidence_and_exit_artifact (test_state.StateTests) ... ok
+test_research_handoff_rejects_invented_claim_and_untracked_criterion (test_state.StateTests) ... ok
+test_resume_drift_task_isolation_session_transfer (test_state.StateTests) ... ok
+test_a_past_passing_receipt_cannot_authorize_advancement (test_state_boundaries.StateBoundaryTests) ... ok
+test_blocked_stage_advances_only_when_the_blocker_is_cleared (test_state_boundaries.StateBoundaryTests) ... ok
+test_context_exposes_recent_evidence_and_document_links (test_state_boundaries.StateBoundaryTests) ... ok
+test_duplicate_criteria_leave_the_original_plan_intact (test_state_boundaries.StateBoundaryTests) ... ok
+test_duplicate_evidence_leaves_the_checkpoint_intact (test_state_boundaries.StateBoundaryTests) ... ok
+test_implementation_cannot_rewrite_agreed_criteria (test_state_boundaries.StateBoundaryTests) ... ok
+test_malformed_update_rows_return_contract_errors_without_writing (test_state_boundaries.StateBoundaryTests) ... ok
+test_refresh_revision_rejects_unreviewed_artifact_changes (test_state_boundaries.StateBoundaryTests) ... ok
+test_relinking_an_updated_input_replaces_its_checksum (test_state_boundaries.StateBoundaryTests) ... ok
+test_removed_input_is_reported_as_checkpoint_drift (test_state_boundaries.StateBoundaryTests) ... ok
+test_repeated_initialization_preserves_existing_checkpoint (test_state_boundaries.StateBoundaryTests) ... ok
+test_resume_names_the_missing_companion_note (test_state_boundaries.StateBoundaryTests) ... ok
+test_resume_rejects_a_checkpoint_copied_to_another_workspace (test_state_boundaries.StateBoundaryTests) ... ok
+test_resume_rejects_renaming_a_task_directory (test_state_boundaries.StateBoundaryTests) ... ok
+test_retry_preserves_notes_from_partial_initialization (test_state_boundaries.StateBoundaryTests) ... ok
+test_session_transfer_is_atomic_when_artifacts_drift (test_state_boundaries.StateBoundaryTests) ... ok
+test_update_preserves_the_markdown_body (test_state_boundaries.StateBoundaryTests) ... ok
+test_verification_requires_both_exit_artifacts (test_state_boundaries.StateBoundaryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 201 tests in 73.676s
+
+OK (skipped=1)

@@ -1,0 +1,505 @@
+{
+  "review_date": "2026-12-05",
+  "timezone": "Asia/Bangkok",
+  "scope": "Source review, isolated offline regression checks, existing artifact CLI microbenchmark and reinspection of historical receipts. No new model acceptance or activation.",
+  "source_commit": "7c329a7836668debc5b002c5803d8d21c85947e7",
+  "source_archive_sha256": "385c87814ece096e1208de11c15ee9dd2bd45ae9313ef401a3f67336dc5848a2",
+  "temporary_workspace": "D:\\Temp\\cer-routing-review-20261205-__o8_cbc",
+  "runtime": {
+    "python_executable": "C:\\Users\\Vu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "python_version": "3.10.11",
+    "shell_cli_version": "codex-cli 0.173.0-alpha.4.1",
+    "uv_version": "0.13.7",
+    "git_version": "2.49.0.windows.1",
+    "uv_lock_interpreter": "CPython 3.12.16",
+    "os": "Windows"
+  },
+  "identity": {
+    "source_selector_sha256": "3f1ee8b24350c9ef81c6ad735e45846f08c21c245955af84c8a48d85df29b0a7",
+    "installed_selector_sha256": "c9af3353faf4066cc93dbcdb1f6f14c572d63be1b5405e9dadfa245cc6ddd0c5"
+  },
+  "checks": [
+    {
+      "name": "lock",
+      "command": [
+        "uv",
+        "lock",
+        "--check"
+      ],
+      "cwd": "D:\\Temp\\cer-routing-review-20261205-__o8_cbc\\source",
+      "exit_code": 0,
+      "seconds": 0.058
+    },
+    {
+      "name": "validate",
+      "command": [
+        "C:\\Users\\Vu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "scripts/cer.py",
+        "validate"
+      ],
+      "cwd": "D:\\Temp\\cer-routing-review-20261205-__o8_cbc\\source",
+      "exit_code": 0,
+      "seconds": 0.883
+    },
+    {
+      "name": "source-tests",
+      "command": [
+        "C:\\Users\\Vu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "D:\\Temp\\cer-routing-review-20261205-__o8_cbc\\source",
+      "exit_code": 0,
+      "seconds": 74.409
+    }
+  ],
+  "source_suite": {
+    "total": 201,
+    "passed": 200,
+    "skipped": 1,
+    "skipped_gate": "Opt-in real Codex CLI lifecycle (CER_RUN_CODEX not enabled)"
+  },
+  "check_log": {
+    "path": "checks.log",
+    "sha256": "48292ac029bfb5dbe31e6a8ed41e56f4de7b1dde4b596d769ca0db2bd568d053"
+  },
+  "microbenchmark": {
+    "artifact": "D:\\VuLapTrinh2\\awesome-skills-pro\\dist\\codex-engineering-research-1.1.0-full.8.zip",
+    "kind": "local_cli_microbenchmark_not_model_comparison",
+    "cases": [
+      {
+        "name": "default-method",
+        "args": [
+          "find",
+          "engineering",
+          "implement",
+          "--apply"
+        ],
+        "samples": 30,
+        "warmups_excluded": 2,
+        "p50_ms": 97.85,
+        "p95_ms": 121.45,
+        "max_ms": 148.19,
+        "exit_codes": [
+          0
+        ],
+        "stdout": "Specialist: superpowers-test-driven-development\nWrite a regression test for the observable requirement. Run it and observe the intended failure. Make the smallest correct change, rerun, then refactor with tests green.",
+        "stderr": ""
+      },
+      {
+        "name": "rust-testing",
+        "args": [
+          "find",
+          "engineering",
+          "implement",
+          "Rust testing"
+        ],
+        "samples": 30,
+        "warmups_excluded": 2,
+        "p50_ms": 99.05,
+        "p95_ms": 116.92,
+        "max_ms": 125.96,
+        "exit_codes": [
+          0
+        ],
+        "stdout": "[{\"id\": \"ecc-rust-testing\", \"purpose\": \"Rust testing patterns including unit tests, integration tests, async testing, property-based testing, mocking, and coverage. Follows TDD methodology. Use when writing Rust tests — unit, integration, async, property-based, or coverage.\"}, {\"id\": \"ecc-rust-patterns\", \"purpose\": \"Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications. Use when writing or reviewing Rust code and ownership, error handling, traits, or concurrency is in ques\"}, {\"id\": \"superpowers-test-driven-development\", \"purpose\": \"Use when implementing any feature or bugfix, before writing implementation code\"}]",
+        "stderr": ""
+      },
+      {
+        "name": "unmatched-query",
+        "args": [
+          "find",
+          "engineering",
+          "implement",
+          "qzxv987unmatched"
+        ],
+        "samples": 30,
+        "warmups_excluded": 2,
+        "p50_ms": 95.72,
+        "p95_ms": 119.52,
+        "max_ms": 125.83,
+        "exit_codes": [
+          0
+        ],
+        "stdout": "[{\"id\": \"superpowers-test-driven-development\", \"purpose\": \"Use when implementing any feature or bugfix, before writing implementation code\"}]",
+        "stderr": ""
+      },
+      {
+        "name": "invalid-mode-intent",
+        "args": [
+          "find",
+          "research",
+          "implement"
+        ],
+        "samples": 10,
+        "warmups_excluded": 2,
+        "p50_ms": 150.86,
+        "p95_ms": 222.01,
+        "max_ms": 304.5,
+        "exit_codes": [
+          2
+        ],
+        "stdout": "",
+        "stderr": "specialist lookup: implement is unavailable for research"
+      }
+    ],
+    "sha256": "4aabcb995737fb7581c6f09c6fa8d21ea140d8b2d0005b0693b6d97c51b2d247",
+    "sidecar_sha256": "4aabcb995737fb7581c6f09c6fa8d21ea140d8b2d0005b0693b6d97c51b2d247",
+    "sidecar_matches": true,
+    "selector_sha256": "c9af3353faf4066cc93dbcdb1f6f14c572d63be1b5405e9dadfa245cc6ddd0c5",
+    "matches_source_selector": false,
+    "matches_installed_selector": true,
+    "status": "completed",
+    "note": "Same Windows host, sequential CLI calls, warm filesystem cache, no native-model comparator. Timings include Python startup; simultaneous source tests may contend for resources.",
+    "quantile_method": "lower order statistic at floor((n - 1) * 0.95)",
+    "hypothesis_test": false,
+    "native_comparator": false
+  },
+  "historical_receipts": [
+    {
+      "path": "dist/acceptance-full.3/baseline-engineering.json",
+      "sha256": "c8a86eae956fb20cdbac647c1e399a67e9171cf6653025c4a2a9c74aea56bfc7",
+      "trace_sha256": "49fc79b6110b46cbf818bbf8d69b21de61fda2d67e1b40a2ecdbf87e599c5cd7",
+      "case": "engineering",
+      "status": "pass",
+      "baseline": true,
+      "natural_route": false,
+      "specialists": [],
+      "elapsed_seconds": 33.9,
+      "usage": {
+        "input_tokens": 166462,
+        "cached_input_tokens": 156544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 587,
+        "reasoning_output_tokens": 0
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": null,
+      "checks": {
+        "independent_assertions": true,
+        "regression_tests_written": true,
+        "model_ran_checks": true
+      },
+      "observed_lookup_events": 0,
+      "lookup_exit_codes": []
+    },
+    {
+      "path": "dist/acceptance-full.3/baseline-research.json",
+      "sha256": "a9108d918055485bf54524115e6237705f863a162afb1806754716bd7a33087d",
+      "trace_sha256": "dee0ab1bb22fdeb9335b263b050c13a568575fcdd3ab64f5a791c91365dbdf5c",
+      "case": "research",
+      "status": "pass",
+      "baseline": true,
+      "natural_route": false,
+      "specialists": [],
+      "elapsed_seconds": 57.3,
+      "usage": {
+        "input_tokens": 243364,
+        "cached_input_tokens": 215168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1576,
+        "reasoning_output_tokens": 80
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/howto/sorting.rst",
+      "checks": {
+        "independent_assertions": true,
+        "primary_citation": true,
+        "supported_claim": true,
+        "limit_and_access_date": true
+      },
+      "observed_lookup_events": 0,
+      "lookup_exit_codes": []
+    },
+    {
+      "path": "dist/acceptance-full.3/baseline-hybrid.json",
+      "sha256": "6fc64a4b823b089ad81ac55ee703842def5b39fa4b229435796ef84600624b98",
+      "trace_sha256": "bd864415d5297b5de4ed8fb3a4f87e71816127c1d5ab80bcef394c7b0a087122",
+      "case": "hybrid",
+      "status": "fail",
+      "baseline": true,
+      "natural_route": false,
+      "specialists": [],
+      "elapsed_seconds": 60.6,
+      "usage": {
+        "input_tokens": 156727,
+        "cached_input_tokens": 130304,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2092,
+        "reasoning_output_tokens": 143
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/library/datetime.rst",
+      "checks": {
+        "independent_assertions": true,
+        "regression_tests_written": true,
+        "model_ran_checks": true,
+        "primary_citation": false,
+        "decision_links_contract_to_evidence": true
+      },
+      "observed_lookup_events": 0,
+      "lookup_exit_codes": []
+    },
+    {
+      "path": "dist/acceptance-full.3/trial-engineering.json",
+      "sha256": "2e6c8d3ceab25cef95171ca73be71082c439a6875e3c22382cb086d38e54b753",
+      "trace_sha256": "447693d9dea75cd0020bebd9d3ef6f09812788c4e5e5fe67e12838029b818258",
+      "case": "engineering",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "superpowers-test-driven-development"
+      ],
+      "elapsed_seconds": 43.4,
+      "usage": {
+        "input_tokens": 270568,
+        "cached_input_tokens": 252032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1010,
+        "reasoning_output_tokens": 42
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": null,
+      "checks": {
+        "independent_assertions": true,
+        "regression_tests_written": true,
+        "model_ran_checks": true
+      },
+      "observed_lookup_events": 2,
+      "lookup_exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.3/trial-research.json",
+      "sha256": "ba6de10998ad1f2585285643d62bf3f75653b839656cf146a5855514521e5c07",
+      "trace_sha256": "f9d81776563a50b0d922488ad51c9f3c95b767a45c3815a287c45c0d813c0676",
+      "case": "research",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "matt-research"
+      ],
+      "elapsed_seconds": 69.3,
+      "usage": {
+        "input_tokens": 306375,
+        "cached_input_tokens": 254848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2129,
+        "reasoning_output_tokens": 550
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/howto/sorting.rst",
+      "checks": {
+        "independent_assertions": true,
+        "primary_citation": true,
+        "supported_claim": true,
+        "limit_and_access_date": true
+      },
+      "observed_lookup_events": 2,
+      "lookup_exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.3/trial-hybrid.json",
+      "sha256": "e204b14650fb3063ddd38407fae5919899a50dba9b8d3a6b2cb97236290682aa",
+      "trace_sha256": "85b8ca6e543630c7c87d11b1222dd42fd290def6730ef667eee729e1dff02ab6",
+      "case": "hybrid",
+      "status": "fail",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "matt-research",
+        "superpowers-test-driven-development"
+      ],
+      "elapsed_seconds": 77.4,
+      "usage": null,
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/library/datetime.rst",
+      "checks": {
+        "independent_assertions": false,
+        "regression_tests_written": true,
+        "model_ran_checks": true,
+        "primary_citation": false,
+        "decision_links_contract_to_evidence": true
+      },
+      "observed_lookup_events": 4,
+      "lookup_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.8/final/engineering.json",
+      "sha256": "0f4355ad8c3688bc6aaa5e4c68605fe0877d3efeb9591da98c22a75a770bd366",
+      "trace_sha256": "152206a87295b0d6b8fb353cf2381e157df9139de8c0c7feb093d5e015b0d2b5",
+      "case": "engineering",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "superpowers-test-driven-development"
+      ],
+      "elapsed_seconds": 55.5,
+      "usage": {
+        "input_tokens": 211820,
+        "cached_input_tokens": 186368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 878,
+        "reasoning_output_tokens": 23
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": null,
+      "checks": {
+        "independent_assertions": true,
+        "regression_tests_written": true,
+        "model_ran_checks": true
+      },
+      "observed_lookup_events": 2,
+      "lookup_exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.8/final/research.json",
+      "sha256": "406dbe776207e786ca05d7aba3c2f31d31029a7199cb950e046eb2f5ff979d87",
+      "trace_sha256": "c87d157139558b97bcad32021af3ba198b9cf694c86585f1e7610bf8a179172c",
+      "case": "research",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "matt-research"
+      ],
+      "elapsed_seconds": 67.4,
+      "usage": {
+        "input_tokens": 267911,
+        "cached_input_tokens": 235904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2313,
+        "reasoning_output_tokens": 439
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/howto/sorting.rst",
+      "checks": {
+        "independent_assertions": true,
+        "primary_citation": true,
+        "supported_claim": true,
+        "limit_and_access_date": true
+      },
+      "observed_lookup_events": 1,
+      "lookup_exit_codes": [
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.8/final/hybrid.json",
+      "sha256": "8c1ce51b2ce0001f725de220162d518705a07964f00526d4e6e9e12e5aac900d",
+      "trace_sha256": "9fc4c1b987d16db1d4d34903b2e6cfb103ae19167756db3449124eec070a2911",
+      "case": "hybrid",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "matt-research",
+        "superpowers-test-driven-development"
+      ],
+      "elapsed_seconds": 82.5,
+      "usage": {
+        "input_tokens": 414455,
+        "cached_input_tokens": 381696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3015,
+        "reasoning_output_tokens": 408
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.12.0/Doc/library/datetime.rst",
+      "checks": {
+        "independent_assertions": true,
+        "regression_tests_written": true,
+        "model_ran_checks": true,
+        "primary_citation": true,
+        "decision_links_contract_to_evidence": true
+      },
+      "observed_lookup_events": 2,
+      "lookup_exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "path": "dist/acceptance-full.8/final/debt.json",
+      "sha256": "b0a523a3a93ae5b7a3e98ba52a1a6693892ed6f76ce80ed19c5b1e7bba480ad6",
+      "trace_sha256": "f36efd2f43a0427df204ed36c8c5a577e867fcca7bb3284ed2178babd17ea5b1",
+      "case": "debt",
+      "status": "pass",
+      "baseline": false,
+      "natural_route": true,
+      "specialists": [
+        "ponytail-debt"
+      ],
+      "elapsed_seconds": 42.1,
+      "usage": {
+        "input_tokens": 185213,
+        "cached_input_tokens": 167680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1171,
+        "reasoning_output_tokens": 0
+      },
+      "version": "codex-cli 0.171.0-alpha.13.2",
+      "source": null,
+      "checks": {
+        "independent_assertions": true,
+        "source_intact": true,
+        "debt_identified": true
+      },
+      "observed_lookup_events": 1,
+      "lookup_exit_codes": [
+        0
+      ]
+    }
+  ],
+  "official_sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "accessed_on": "2026-12-05",
+      "type": "official documentation"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "accessed_on": "2026-12-05",
+      "type": "official configuration reference"
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/40600",
+      "accessed_on": "2026-12-05",
+      "type": "public issue with counter-analysis; compatibility test input, not proof of current bug"
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/47011",
+      "accessed_on": "2026-12-05",
+      "type": "public issue; compatibility test input, not proof of current bug"
+    }
+  ],
+  "not_executed": [
+    "new native versus custom model trial",
+    "new integrated candidate build/installation",
+    "live connector operations",
+    "Desktop/IDE acceptance"
+  ],
+  "recommendation_status": "Proposed architecture and test gates; not activated"
+}
