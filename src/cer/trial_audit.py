@@ -94,6 +94,8 @@ def check_case(value):
                 or PurePosixPath(name).is_absolute()
                 or any(p in ('', '.', '..') or p.rstrip('. ') != p or any(ord(c) < 32 for c in p)
                        for p in name.split('/')), 'invalid fixture path')
+    for fixture_hash in fixtures.values():
+        _digest(fixture_hash, 'fixture')
     # CASE_RULES
     return value
 
