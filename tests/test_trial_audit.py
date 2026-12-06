@@ -51,3 +51,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_profile_schema_boolean_is_not_revision_one(self):
+        value = profile()
+        value['schema_version'] = True
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
