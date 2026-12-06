@@ -72,6 +72,7 @@ def check_profile(value):
     fail_if(len(catalog) != len({m['id'] for m in catalog}), 'duplicate method ID')
     for method in catalog:
         _digest(method.get('sha256'), 'method instructions')
+    fail_if(any(type(m.get('implicit')) is not bool for m in catalog), 'implicit policy must be boolean')
     # PROFILE_RULES
     return value
 

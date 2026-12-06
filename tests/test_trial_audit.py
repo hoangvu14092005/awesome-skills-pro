@@ -123,3 +123,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_string_false_must_not_enable_implicit_invocation(self):
+        value = profile()
+        value['catalog'][0]['implicit'] = 'false'
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
