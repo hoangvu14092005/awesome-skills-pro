@@ -98,3 +98,7 @@ def check_run(value, profile, task):
 def fingerprint(value):
     """Identify a JSON value without depending on mapping insertion order."""
     return hashlib.sha256(dump(value).encode('utf-8')).hexdigest()
+
+
+def load_document(path):
+    return parse_json(path.read_text(encoding='utf-8'))

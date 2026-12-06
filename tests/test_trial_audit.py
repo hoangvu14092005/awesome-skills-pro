@@ -145,3 +145,10 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(audit.fingerprint({'b': 2, 'a': 1}), audit.fingerprint({'a': 1, 'b': 2}))
         self.assertNotEqual(audit.fingerprint({'a': 1}), audit.fingerprint({'a': '1'}))
 
+    def test_loader_rejects_conflicting_profile_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'receipt.json'
+            path.write_text('{"status":"pass","status":"fail"}', encoding='utf-8')
+            with self.assertRaises(CerError):
+                audit.load_document(path)
+
