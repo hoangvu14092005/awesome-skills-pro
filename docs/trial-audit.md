@@ -1,0 +1,15 @@
+# Offline skill trial audit
+
+This maintainer utility checks whether native/custom trial receipts describe a
+comparable experiment. It does not launch models, install skills, grant scopes,
+or establish whether a recorded statement is true. Use independent graders and
+retain original traces. Example cases are development fixtures, not held-out data.
+
+Profiles identify CLI, model, reasoning effort, common configuration, tools,
+authorization scopes, workspace snapshot and canonical method instructions.
+The common configuration digest excludes the intentionally different routing
+configuration; retain the full effective configuration separately in the trace.
+Run receipts bind their profile and case through canonical JSON fingerprints.
+Failed, blocked, skipped and timed-out attempts remain in comparisons.
+
+Implementation and validation commands are documented below as they become available.
