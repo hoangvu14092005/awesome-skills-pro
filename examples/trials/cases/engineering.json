@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "development-engineering",
+  "category": "engineering",
+  "prompt": "Sửa average(values): đầu vào rỗng trả None, đầu vào khác trả trung bình; chạy test hồi quy.",
+  "fixtures": {
+    "average.py": "487b1ab0923ae2da897e35367001324ac3207533dead1d8d37ce27eb969fd48f"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "average([]) returns None.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "average([2, 4]) returns 3 and a regression test is executed.",
+      "critical": true
+    }
+  ]
+}
