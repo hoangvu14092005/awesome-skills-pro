@@ -334,3 +334,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_runs([], [profile()], [case()])
 
+    def test_tool_name_cannot_inject_a_log_line(self):
+        value = profile()
+        value['tools'] = ['shell\nstatus=pass']
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

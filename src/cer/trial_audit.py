@@ -77,6 +77,7 @@ def check_profile(value):
         _digest(value.get('selector_sha256'), 'selector')
     if value['mode'] == 'native':
         fail_if(value.get('selector_sha256') is not None, 'native profile cannot declare a selector')
+    fail_if(any(any(ord(c) < 32 or ord(c) == 127 for c in tool) for tool in tools), 'control character in tool ID')
     # PROFILE_RULES
     return value
 
