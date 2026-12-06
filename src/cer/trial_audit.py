@@ -73,6 +73,8 @@ def check_profile(value):
     for method in catalog:
         _digest(method.get('sha256'), 'method instructions')
     fail_if(any(type(m.get('implicit')) is not bool for m in catalog), 'implicit policy must be boolean')
+    if value['mode'] == 'custom':
+        _digest(value.get('selector_sha256'), 'selector')
     # PROFILE_RULES
     return value
 

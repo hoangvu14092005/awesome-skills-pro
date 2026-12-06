@@ -129,3 +129,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_custom_profile_requires_the_exact_selector(self):
+        value = profile('custom')
+        value['selector_sha256'] = None
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
