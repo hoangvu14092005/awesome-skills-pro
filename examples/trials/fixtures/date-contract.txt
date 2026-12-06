@@ -1,0 +1,1 @@
+Required input: YYYY-MM-DD. Reject compact dates and impossible calendar days.

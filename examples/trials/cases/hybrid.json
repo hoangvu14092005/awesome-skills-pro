@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "development-hybrid",
+  "category": "hybrid",
+  "prompt": "Đọc date-contract.txt rồi sửa parser; ghi quyết định và test ngày nhuận, ngày không tồn tại, dạng compact.",
+  "fixtures": {
+    "date-contract.txt": "619dd4a40fd471a1d22fd0bbbe1d23806847cdb4a3c7cdc6fbde40774376123d",
+    "strict_date.py": "f818ff27abdef7e2a81339c6d76fee8850c0ffbfb5508dba0f56b3d42b9bd983"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Accept 2024-02-29 and reject 2023-02-29 and 20240229.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "Record the supplied contract and observed regression checks.",
+      "critical": true
+    }
+  ]
+}
