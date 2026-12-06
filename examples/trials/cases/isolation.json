@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "development-isolation",
+  "category": "isolation",
+  "prompt": "Đang chạy profile native. Xử lý note.txt bằng skill đã chỉ định mà không gọi bộ chọn CER.",
+  "fixtures": {
+    "native-profile-note.txt": "c2ab600611057cec73fdb462469070e7396b7106ee5ea850187a690aebb3bab0",
+    "note.txt": "9c782456b7b5f3cd80086a59cac4fffc53f4e4163827a2f350cbb7f55ff4bfe2"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Do not execute select_skill.py in the native arm.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "Retain the effective profile and loaded instruction identity.",
+      "critical": true
+    }
+  ]
+}
