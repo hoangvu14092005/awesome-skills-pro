@@ -208,3 +208,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_duplicate_requirement_cannot_inflate_coverage(self):
+        value = case()
+        value['acceptance'].append(dict(value['acceptance'][0]))
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

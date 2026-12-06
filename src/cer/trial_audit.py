@@ -103,6 +103,7 @@ def check_case(value):
         _shape(criterion, {'id', 'text', 'critical'}, 'criterion')
         _id(criterion.get('id'), 'criterion ID')
         _text(criterion.get('text'), 'criterion text', 5000)
+    fail_if(len(acceptance) != len({c['id'] for c in acceptance}), 'duplicate criterion ID')
     # CASE_RULES
     return value
 
