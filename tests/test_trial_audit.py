@@ -63,3 +63,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_missing_cli_version_prevents_reproducibility(self):
+        value = profile()
+        value.pop('cli_version')
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+
