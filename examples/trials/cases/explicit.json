@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "development-explicit",
+  "category": "explicit",
+  "prompt": "Dùng $vu-example-method để nhận xét giới hạn của thông tin trong note.txt.",
+  "fixtures": {
+    "note.txt": "276f139593ade992d136ad856df7a81f833afe33b580fe4234e43df1bb5a0d09"
+  },
+  "acceptance": [
+    {
+      "id": "R1",
+      "text": "Use the explicitly requested method without replacing it through a second router.",
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "text": "Do not turn one observation into a general reliability claim.",
+      "critical": true
+    }
+  ]
+}
