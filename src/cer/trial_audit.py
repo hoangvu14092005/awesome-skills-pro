@@ -106,6 +106,9 @@ def check_case(value):
         _text(criterion.get('text'), 'criterion text', 5000)
     fail_if(len(acceptance) != len({c['id'] for c in acceptance}), 'duplicate criterion ID')
     fail_if(any(type(c.get('critical')) is not bool for c in acceptance), 'critical flag must be boolean')
+    reserved = {'con', 'prn', 'aux', 'nul', *(f'com{i}' for i in range(1, 10)), *(f'lpt{i}' for i in range(1, 10))}
+    for name in fixtures:
+        fail_if(any(any(c in part for c in '<>"|?*') or part.split('.')[0].casefold() in reserved for part in name.split('/')), 'nonportable fixture filename')
     # CASE_RULES
     return value
 

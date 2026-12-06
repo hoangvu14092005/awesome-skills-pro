@@ -583,3 +583,11 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_runs([record(p, c)], [p, p], [c])
 
+    def test_reserved_or_wildcard_fixtures_cannot_be_portable(self):
+        for name in ('CON.txt', 'sub/NUL', 'LPT1.log', 'data?.txt', 'a|b.txt'):
+            with self.subTest(name=name):
+                value = case()
+                value['fixtures'] = {name: 'e' * 64}
+                with self.assertRaises(CerError):
+                    audit.check_case(value)
+
