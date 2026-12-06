@@ -69,3 +69,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_profile(value)
 
+    def test_blank_model_is_not_a_fixed_model(self):
+        value = profile()
+        value['model'] = ' '
+        with self.assertRaises(CerError):
+            audit.check_profile(value)
+

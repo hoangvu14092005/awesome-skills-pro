@@ -52,6 +52,7 @@ def check_profile(value):
     fail_if(type(value.get('schema_version')) is not int or value['schema_version'] != 1, 'unsupported profile schema')
     fail_if(value.get('mode') not in ('native', 'custom'), 'invalid routing mode')
     _text(value.get('cli_version'), 'CLI version')
+    _text(value.get('model'), 'model')
     # PROFILE_RULES
     return value
 
