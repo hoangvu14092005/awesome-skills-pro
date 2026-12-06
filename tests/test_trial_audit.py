@@ -418,3 +418,9 @@ class TrialAuditTests(unittest.TestCase):
         self.assertEqual(result['arms']['custom']['attempts'], 1)
         self.assertEqual(result['arms']['custom']['passed'], 0)
 
+    def test_blocked_attempt_is_retained_as_an_availability_outcome(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='blocked', reason='Provider unavailable')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['custom']['outcomes']['blocked'], 1)
+

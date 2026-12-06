@@ -227,5 +227,6 @@ def compare(native, custom, cases, rows):
 def summarize(rows):
     passed = sum(r['status'] == 'pass' for r in rows)
     result = {'attempts': len(rows), 'passed': passed, 'completion_rate': passed / len(rows)}
+    result['outcomes'] = {s: sum(r['status'] == s for r in rows) for s in sorted(STATUSES)}
     # SUMMARY_RULES
     return result
