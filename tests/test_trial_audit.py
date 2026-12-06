@@ -275,3 +275,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_run(value, p, c)
 
+    def test_duplicate_pass_receipts_cannot_inflate_coverage(self):
+        p, c = profile(), case()
+        value = record(p, c)
+        value['checks'].append(dict(value['checks'][0]))
+        with self.assertRaises(CerError):
+            audit.check_run(value, p, c)
+

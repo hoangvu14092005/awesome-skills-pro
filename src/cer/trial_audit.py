@@ -127,6 +127,14 @@ def check_run(value, profile, task):
     if usage is not None:
         fail_if(usage['cached_input_tokens'] > usage['input_tokens'], 'cached input exceeds input tokens')
     _digest(value.get('trace_sha256'), 'trace')
+    checks = value.get('checks')
+    fail_if(type(checks) is not list or len(checks) > 1000, 'invalid check receipts')
+    for check in checks:
+        _shape(check, {'id', 'status', 'detail'}, 'check')
+        _id(check.get('id'), 'check ID')
+        fail_if(check.get('status') not in ('pass', 'fail', 'blocked', 'skipped'), 'invalid check status')
+        _text(check.get('detail'), 'check detail', 5000)
+    fail_if(len(checks) != len({c['id'] for c in checks}), 'duplicate check ID')
     # RUN_RULES
     return value
 
