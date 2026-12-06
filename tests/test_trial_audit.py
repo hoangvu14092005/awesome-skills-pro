@@ -411,3 +411,10 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.compare(native, custom, tasks, rows + [duplicate])
 
+    def test_failed_attempt_stays_in_the_arm_denominator(self):
+        native, custom, tasks, rows = comparison()
+        rows[1].update(status='fail', reason='Independent requirement failed')
+        result = audit.compare(native, custom, tasks, rows)
+        self.assertEqual(result['arms']['custom']['attempts'], 1)
+        self.assertEqual(result['arms']['custom']['passed'], 0)
+

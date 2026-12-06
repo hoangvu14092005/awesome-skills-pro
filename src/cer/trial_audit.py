@@ -219,5 +219,13 @@ def compare(native, custom, cases, rows):
     fail_if(len(identities) != len(set(identities)), 'duplicate treatment replicate')
     # COMPARISON_RULES
     result = {'schema_version': 1}
+    result['arms'] = {p['mode']: summarize([r for r in rows if r['profile_id'] == p['id']]) for p in (native, custom)}
     # REPORT_RULES
+    return result
+
+
+def summarize(rows):
+    passed = sum(r['status'] == 'pass' for r in rows)
+    result = {'attempts': len(rows), 'passed': passed, 'completion_rate': passed / len(rows)}
+    # SUMMARY_RULES
     return result
