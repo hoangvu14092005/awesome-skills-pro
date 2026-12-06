@@ -202,3 +202,9 @@ class TrialAuditTests(unittest.TestCase):
         with self.assertRaises(CerError):
             audit.check_case(value)
 
+    def test_task_without_acceptance_cannot_certify_success(self):
+        value = case()
+        value['acceptance'] = []
+        with self.assertRaises(CerError):
+            audit.check_case(value)
+

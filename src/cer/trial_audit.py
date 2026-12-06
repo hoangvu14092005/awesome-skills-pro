@@ -97,6 +97,12 @@ def check_case(value):
     for fixture_hash in fixtures.values():
         _digest(fixture_hash, 'fixture')
     fail_if(len(fixtures) != len({p.casefold() for p in fixtures}), 'case-insensitive fixture collision')
+    acceptance = value.get('acceptance')
+    fail_if(type(acceptance) is not list or not 1 <= len(acceptance) <= 1000, 'acceptance criteria required')
+    for criterion in acceptance:
+        _shape(criterion, {'id', 'text', 'critical'}, 'criterion')
+        _id(criterion.get('id'), 'criterion ID')
+        _text(criterion.get('text'), 'criterion text', 5000)
     # CASE_RULES
     return value
 
