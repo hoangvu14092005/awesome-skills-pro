@@ -238,3 +238,12 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertIn("checkpoint drift", error)
         self.assertIn(requirements, error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_coordinator_notes_cannot_be_registered_as_exit_artifacts(self):
+        checkpoint = self.h.init()
+        for name in ("task_plan.md", "findings.md", "progress.md", ".lock"):
+            with self.subTest(name=name):
+                path = self.plan_path.with_name(name).relative_to(self.h.root).as_posix()
+                error = self.update("--output", "requirements", path, ok=False)
+                self.assertIn("use a separate output file for evidence", error)
+        self.assertEqual(self.show(), checkpoint)
