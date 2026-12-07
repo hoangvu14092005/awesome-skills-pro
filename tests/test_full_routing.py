@@ -133,3 +133,13 @@ class FullRoutingTests(unittest.TestCase):
             with self.subTest(text=text):
                 matches = selector.find(rows, "engineering", "diagnose", text)
                 self.assertEqual(matches[0]["id"], expected)
+
+    def test_decomposed_vietnamese_query_matches_the_same_accented_description(self):
+        rows = [
+            dict(id="addy-code-review-and-quality", intents=["review"], description=""),
+            dict(id="source-audit", intents=["review"], description="đánh dấu"),
+            dict(id="source-find", intents=["review"], description="đanh dâu"),
+        ]
+        query = "đa\u0301nh dâ\u0301u"
+        methods = selector.find(rows, "engineering", "review", query)
+        self.assertEqual([method["id"] for method in methods], ["source-audit", "addy-code-review-and-quality"])
