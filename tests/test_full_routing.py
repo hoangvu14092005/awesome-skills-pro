@@ -118,3 +118,18 @@ class FullRoutingTests(unittest.TestCase):
                                  "other-change-review")
         query = "Use `source-change-review` to inspect proposed dependency updates in the network configuration"
         self.assertEqual(selector.find(rows, "engineering", "review", query)[0]["id"], "source-change-review")
+
+    def test_language_aliases_require_boundaries_even_next_to_unicode_letters(self):
+        rows = [
+            dict(id="superpowers-systematic-debugging", intents=["diagnose"], description=""),
+            dict(id="ecc-cpp-testing", intents=["diagnose"], description=""),
+            dict(id="ecc-csharp-testing", intents=["diagnose"], description=""),
+        ]
+        for text in ("Rà soát mãéc#", "Rà soát C++ổ"):
+            with self.subTest(text=text):
+                matches = selector.find(rows, "engineering", "diagnose", text)
+                self.assertEqual([match["id"] for match in matches], ["superpowers-systematic-debugging"])
+        for text, expected in (("Rà soát C#12", "ecc-csharp-testing"), ("Rà soát C++23", "ecc-cpp-testing")):
+            with self.subTest(text=text):
+                matches = selector.find(rows, "engineering", "diagnose", text)
+                self.assertEqual(matches[0]["id"], expected)

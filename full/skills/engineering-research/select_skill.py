@@ -29,7 +29,7 @@ DEFAULT = {
 
 STOP_WORDS = {"the", "and", "for", "use", "with", "skill", "using", "when", "from", "this", "to", "of"}
 LANGUAGE_NAMES = {"c++": "cpp", "c#": "csharp"}
-LANGUAGE_TOKEN = re.compile(r"(?<![a-z0-9_])c(?:\+\+|#)(?=$|[^a-z_])")
+LANGUAGE_TOKEN = re.compile(r"(?<!\w)c(?:\+\+|#)(?=$|[\W\d])")
 
 
 def words(text):
