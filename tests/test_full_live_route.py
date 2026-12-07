@@ -106,3 +106,9 @@ class FullLiveRouteTests(unittest.TestCase):
         }
         self.assertEqual(runner.loaded_routes([receipt]),
                          [("engineering", "implement", "addy-task-setup")])
+
+    def test_shortlist_can_be_read_after_unrelated_local_inspection(self):
+        trace = [shortlist("research", "evidence", "matt-research"),
+                 {"command": "Get-Content primary.rst", "aggregated_output": "Source excerpt"},
+                 command("read 'matt-research'", "Specialist: matt-research\nInstructions")]
+        self.assertEqual(runner.loaded_routes(trace), [("research", "evidence", "matt-research")])
