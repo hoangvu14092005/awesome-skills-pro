@@ -60,3 +60,10 @@ class RegistryTests(unittest.TestCase):
     def test_selecting_required_modules_does_not_duplicate_work(self):
         chosen = route("ENGINEERING", "design", ["plan", "api-evolution", "api-evolution", "codebase"])
         self.assertEqual([row["id"] for row in chosen["modules"]], ["design", "plan", "api-evolution", "codebase"])
+
+    def test_complete_route_clears_previous_stage_specialists(self):
+        complete = route("RESEARCH-TO-ENGINEERING", "complete")
+        self.assertEqual(complete["modules"], [])
+        self.assertEqual(complete["exit_outputs_any_of"], [])
+        with self.assertRaisesRegex(CerError, "task already complete"):
+            next_stage("RESEARCH-TO-ENGINEERING", "complete")
