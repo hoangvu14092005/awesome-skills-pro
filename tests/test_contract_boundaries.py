@@ -166,3 +166,14 @@ class ContractBoundaryTests(unittest.TestCase):
         self.h.attach_receipt("claim_ledger", other.name, receipt, advance=False)
         error = self.register("research_handoff", self.research_handoff(record))
         self.assertIn("research handoff requires one canonical claim ledger", error)
+
+    def test_engineering_change_must_reference_a_receipt_in_its_handoff(self):
+        handoff = self.engineering_handoff()
+        additional = dict(handoff["tests"][0], id="additional-test")
+        self.h.attach_receipt("diff", handoff["changes"][0]["artifact"], additional, advance=False)
+        handoff["changes"][0]["test_evidence_ids"] = [additional["id"]]
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("change needs a recorded diff or experiment report and test IDs", error)
+        handoff["tests"].append(additional)
+        saved = self.register("engineering_handoff", handoff, ok=True)
+        self.assertEqual(saved["outputs"][-1]["kind"], "engineering_handoff")
