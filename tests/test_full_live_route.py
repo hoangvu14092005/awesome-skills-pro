@@ -131,3 +131,7 @@ class FullLiveRouteTests(unittest.TestCase):
                  apply("engineering", "implement", "addy-task-setup")]
         self.assertEqual(runner.loaded_routes(trace),
                          [("engineering", "implement", "addy-task-setup")])
+
+    def test_apply_flag_after_option_terminator_is_data(self):
+        receipt = command("find research evidence -- --apply", "Specialist: matt-research\nInstructions")
+        self.assertEqual(runner.loaded_routes([receipt]), [])
