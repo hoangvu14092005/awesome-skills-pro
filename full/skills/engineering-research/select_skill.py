@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 import sys
+from unicodedata import normalize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -32,8 +33,9 @@ LANGUAGE_TOKEN = re.compile(r"(?<![a-z0-9_])c(?:\+\+|#)(?=$|[^a-z_])")
 
 
 def words(text):
-    normalized = LANGUAGE_TOKEN.sub(lambda match: LANGUAGE_NAMES[match[0]] + " ", text.casefold())
-    return [word for word in re.findall(r"[a-z0-9]+", normalized) if word not in STOP_WORDS]
+    folded = normalize("NFC", text.casefold())
+    normalized = LANGUAGE_TOKEN.sub(lambda match: LANGUAGE_NAMES[match[0]] + " ", folded)
+    return [word for word in re.findall(r"[^\W_]+", normalized) if word not in STOP_WORDS]
 
 
 def terms(text):

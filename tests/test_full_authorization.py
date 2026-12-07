@@ -73,6 +73,15 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "atlas share", allowed=granted),
                          ["service-atlas-share", IMPLEMENT_FALLBACK])
 
+    def test_non_ascii_word_fragments_do_not_match_authorized_service_names(self):
+        candidate = route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"])
+        granted = ["external-share"]
+        for query in ("éatlas share", "e\u0301atlas share"):
+            with self.subTest(query=query):
+                self.assertEqual(self.find_ids([candidate], query, allowed=granted), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "Dùng Atlas share cho nhóm", allowed=granted),
+                         ["service-atlas-share", IMPLEMENT_FALLBACK])
+
     def test_share_request_does_not_select_a_delete_method_with_delete_permission(self):
         methods = [
             route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"]),
