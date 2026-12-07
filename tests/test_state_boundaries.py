@@ -225,3 +225,16 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(context["blockers"], ["Waiting on the sample"])
         self.assertEqual(context["next_action"], "Inspect the UTF-8 sample")
         self.assertEqual(context["generation"], checkpoint["generation"])
+
+    def test_changing_a_previous_stage_output_blocks_the_next_advance(self):
+        self.h.init()
+        requirements, _ = self.h.attach("requirements", "R1 scope")
+        checkpoint = self.show()
+        put(self.h.root / requirements, "Edited R1 scope after design started")
+        design = put(self.h.root / "design.md", "Design based on the previous requirements")
+        receipt = put(self.h.base / "design-check.json", self.evidence("design-check"))
+        error = self.update("--output", "design", design.name, "--evidence", receipt,
+                            "--advance", ok=False)
+        self.assertIn("checkpoint drift", error)
+        self.assertIn(requirements, error)
+        self.assertEqual(self.show(), checkpoint)
