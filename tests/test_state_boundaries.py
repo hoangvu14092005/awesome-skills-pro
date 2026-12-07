@@ -213,3 +213,15 @@ class StateBoundaryTests(unittest.TestCase):
                 error = self.update(flag, path, ok=False)
                 self.assertIn(diagnostic, error)
                 self.assertEqual(self.show(), checkpoint)
+
+    def test_context_carries_current_requirements_and_blocked_next_action(self):
+        self.h.init()
+        criteria = [{"id": "R2", "text": "Verify the stricter input format."}]
+        path = put(self.h.base / "criteria.json", criteria)
+        checkpoint = self.update("--criteria", path, "--blocker", "Waiting on the sample",
+                                 "--next-action", "Inspect the UTF-8 sample")
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["acceptance_criteria"], criteria)
+        self.assertEqual(context["blockers"], ["Waiting on the sample"])
+        self.assertEqual(context["next_action"], "Inspect the UTF-8 sample")
+        self.assertEqual(context["generation"], checkpoint["generation"])
