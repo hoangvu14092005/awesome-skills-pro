@@ -102,3 +102,10 @@ class ContractBoundaryTests(unittest.TestCase):
         self.assertIn("R9", error)
         saved = self.h.cli("state", "resume", *self.h.selector)
         self.assertEqual([output["kind"] for output in saved["outputs"]], ["diff"])
+
+    def test_context_hides_a_handoff_before_its_receiving_stage(self):
+        handoff = self.engineering_handoff()
+        self.register("engineering_handoff", handoff, ok=True)
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "requirements")
+        self.assertIsNone(context["handoff_artifact"])
