@@ -256,3 +256,13 @@ class StateBoundaryTests(unittest.TestCase):
         self.assertEqual(result, checkpoint)
         self.assertEqual(self.plan_path.read_bytes(), original)
         self.assertFalse(self.plan_path.with_name("task_plan.v1.md.bak").exists())
+
+    def test_current_generation_does_not_authorize_another_coordinator(self):
+        self.h.init()
+        checkpoint = self.update("--transfer", "next-coordinator")
+        error = self.update("--next-action", "Overwrite the new coordinator's plan", ok=False)
+        self.assertIn("coordinator session mismatch", error)
+        self.h.session = "next-coordinator"
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["generation"], checkpoint["generation"])
+        self.assertEqual(context["next_action"], checkpoint["next_action"])
