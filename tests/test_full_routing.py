@@ -60,3 +60,26 @@ class FullRoutingTests(unittest.TestCase):
             selector.find(data, "research", "implement", "rust")
         with self.assertRaises(ValueError):
             selector.read(data, "unsupported-rust")
+
+    def test_named_method_beats_incidental_description_overlap(self):
+        default = dict(id=selector.DEFAULT["implement"], intents=["implement"], description="Regression checks")
+        requested = dict(id="ecc-pytorch-patterns", intents=["implement"], description="PyTorch conventions")
+        incidental = dict(id="ecc-parallel-execution-optimizer", intents=["implement"],
+                          description="Resume training from an optimizer checkpoint without losing scheduler state")
+        query = "Apply PyTorch patterns to resume training from an optimizer checkpoint without losing scheduler state"
+        rows = [default, requested, incidental]
+        self.assertEqual(selector.find(rows, "engineering", "implement", query)[0]["id"], requested["id"])
+
+    def test_named_method_still_needs_the_right_stage_and_all_scopes(self):
+        default = dict(id=selector.DEFAULT["implement"], intents=["implement"], description="Regression checks")
+        specialist = dict(id="service-workspace-report", intents=["evidence"], description="Workspace report",
+                          domain=["workspace", "report"], requires=["private-read", "external-write"])
+        query = "Use workspace report to prepare the weekly summary"
+        rows = [default, specialist]
+        filters = selector.find(rows, "hybrid", "implement", query, ["private-read", "external-write"])
+        self.assertEqual([item["id"] for item in filters], [default["id"]])
+        specialist["intents"] = ["implement"]
+        filters = selector.find(rows, "hybrid", "implement", query, ["private-read"])
+        self.assertEqual([item["id"] for item in filters], [default["id"]])
+        filters = selector.find(rows, "hybrid", "implement", query, ["private-read", "external-write"])
+        self.assertEqual(filters[0]["id"], specialist["id"])

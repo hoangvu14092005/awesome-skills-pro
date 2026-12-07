@@ -56,6 +56,7 @@ Run these commands in your terminal:
 ```sh
 git clone https://github.com/hoangvu14092005/awesome-skills-pro.git
 cd awesome-skills-pro
+git switch --detach v1.1.0-full
 
 uv run --with-requirements full/requirements-build.txt python scripts/build_full_plugin.py
 
@@ -90,7 +91,7 @@ Execution uses the tools and permissions of the Codex session. Code, tests, docu
 
 ## Status and verified scope
 
-The current Full version is **1.1.0-full.8**, containing **1,053 specialist skills**. **914 skills are eligible for automatic selection**; the remaining skills can be invoked explicitly. One coordinating skill allows implicit invocation. Inclusion in the package, selection eligibility, and successful execution are separate verification milestones.
+The last Full version to pass live acceptance is **1.1.0-full.8**, containing **1,053 specialist skills**. **914 skills are eligible for automatic selection**; the remaining skills can be invoked explicitly. One coordinating skill allows implicit invocation. The source on `main` builds the Full.9 candidate for isolated testing.
 
 The three workflows illustrated above and one Ponytail debt-ledger scenario have run in Codex. The report records unverified areas and token measurements. Overall cost or latency savings have yet to be established. [Full.8 report](docs/full8-integration.md) · [Subsequent acceptance checks](docs/acceptance.md)
 

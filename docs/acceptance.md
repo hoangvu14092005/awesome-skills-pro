@@ -1,5 +1,15 @@
 # Acceptance procedure
 
+## Full.9 orchestration candidate · 7 December 2026
+
+The Full.9 coordinator chooses its next method from the requested deliverable and available evidence. Hybrid work carries the source, decision, and testable acceptance criterion into implementation. Portable also clarifies what the receiving stage needs at a handoff.
+
+- Lock and package validation passed. The source suite passed 202 of 203 cases, with the opt-in CLI lifecycle test skipped. The separate Portable ZIP harness passed all 124 cases with lifecycle testing enabled.
+- The Full.9 ZIP installed into an isolated Codex home using CLI `0.174.0-alpha.17`. It had 1,054 discoverable skills, 914 eligible specialists, and one implicitly enabled coordinator. ZIP SHA-256: `2c0647a991999d19c822f8c29c205d181f8ec2d7ac6ad33e42a6a69957cc86cc`.
+- On 35 task-shaped lookup cases, the first-choice count rose from 34 to 35. The new checkpoint-resume case selected PyTorch patterns ahead of a generic optimizer. All 101 conditional routes passed their domain and authorization checks. Across 1,071 name-based stage queries, all methods were shortlisted and first-choice counts held at 1,069.
+
+These checks cover offline selection, discovery, and package behavior. This round leaves the three live natural-language acceptance cases pending. Full.8 remains the latest candidate to pass those cases.
+
 ## Packaging, diagnostics and catalog acceptance · 4 December 2026
 
 Lock and package validation passed on the combined changes. The source suite ran 199 cases, with 198 passing and the opt-in Codex CLI lifecycle test skipped. The copied Portable harness then passed all 122 tests with that lifecycle test enabled against a verified ZIP extracted into a separate directory. The new graph and CLI checks run from that extraction in CI. Network and authentication probe results are supplied by test fixtures.

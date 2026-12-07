@@ -26,17 +26,23 @@ DEFAULT = {
 }
 
 
+STOP_WORDS = {"the", "and", "for", "use", "with", "skill", "using", "when", "from", "this", "to", "of"}
+
+
+def words(text):
+    return [word for word in re.findall(r"[a-z0-9]+", text.casefold()) if word not in STOP_WORDS]
+
+
 def terms(text):
-    return set(re.findall(r"[a-z0-9]+", text.casefold())) - {
-        "the", "and", "for", "use", "with", "skill", "using", "when", "from", "this", "to", "of",
-    }
+    return set(words(text))
 
 
 def find(rows, mode, intent, query, allowed=()):
     if intent not in MODES[mode]:
         raise ValueError(f"{intent} is unavailable for {mode}")
     default = DEFAULT[intent]
-    tokens = terms(query)
+    query_words = words(query)
+    tokens = set(query_words)
 
     def restricted(row):
         return row.get("requires") or row.get("domain")
@@ -66,10 +72,13 @@ def find(rows, mode, intent, query, allowed=()):
                     for t in sorted(matches))
         if matches or row["id"] == default:
             results.append((score, row))
+    query_phrase = " " + " ".join(query_words) + " "
+
     def rank(pair):
         score, row = pair
-        slug = row["id"].split("-", 1)[-1]
-        return (terms(slug) != tokens, -score, row["id"])
+        slug = words(row["id"].split("-", 1)[-1])
+        named = len(slug) > 1 and (" " + " ".join(slug) + " ") in query_phrase
+        return (set(slug) != tokens, not named, -score, row["id"])
 
     results.sort(key=rank)
     if not any(r["id"] == default for r in eligible):

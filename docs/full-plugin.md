@@ -19,7 +19,7 @@ Một marketplace, một plugin, một skill được phép kích hoạt ngầm 
     python -B -m unittest discover -s tests -v
     python -m pip install -r full/requirements-build.txt
     python -B scripts/build_full_plugin.py
-    python -B tests/check_full_plugin.py dist/codex-engineering-research-1.1.0-full.8.zip
+    python -B tests/check_full_plugin.py <zip-vua-build>
 
 Có thể truyền `--audit-dir PATH` vào builder để dùng Git object cache chứa đủ mười một revision. Đối chiếu SHA-256 của ZIP với sidecar. Giải nén vào thư mục riêng theo phiên bản và giữ thư mục đó sau khi cài.
 

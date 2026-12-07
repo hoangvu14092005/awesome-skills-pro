@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Make Engineering, Research, and Hybrid choose their next method from the deliverable and existing evidence. Preserve the source-to-test chain before entering implementation.
+- Build Full.9 as an isolated candidate. Rank a method named in a longer query ahead of incidental text matches after checking stage, domain, and authorization.
+
 - Replace the README architecture SVG with an ImageGen illustration explaining task routing, pinned resources, checksum validation and workspace results in English.
 
 - Make English the default README, move Vietnamese to README.vi.md and redraw the architecture diagram with English labels.
