@@ -58,3 +58,8 @@ class FullLiveRouteTests(unittest.TestCase):
         good = apply("engineering", "debt", "ponytail-debt")
         self.assertFalse(runner.route_passed("debt", runner.loaded_routes([bad])))
         self.assertTrue(runner.route_passed("debt", runner.loaded_routes([good])))
+
+    def test_apply_flag_in_later_shell_segment_does_not_load_the_shortlist(self):
+        receipt = command("find research evidence; Write-Output --apply",
+                          "Specialist: matt-research\nInstructions")
+        self.assertEqual(runner.loaded_routes([receipt]), [])
