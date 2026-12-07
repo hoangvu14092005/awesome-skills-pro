@@ -1,0 +1,60 @@
+import json
+import unittest
+
+import run_full_live as runner
+
+
+def command(args, output):
+    return {"command": 'python -B "installed/engineering-research/select_skill.py" ' + args,
+            "aggregated_output": output}
+
+
+def apply(mode, intent, name):
+    return command(f"find {mode} {intent} --apply", f"Specialist: {name}\nInstructions")
+
+
+def shortlist(mode, intent, name):
+    return command(f"find {mode} {intent}", json.dumps([{"id": name, "purpose": "Method"}]))
+
+
+class FullLiveRouteTests(unittest.TestCase):
+    def test_reported_methods_are_tied_to_the_find_call_that_loaded_them(self):
+        trace = [shortlist("hybrid", "evidence", "matt-research"),
+                 shortlist("hybrid", "implement", "superpowers-test-driven-development"),
+                 apply("engineering", "implement", "unrelated-testing"),
+                 apply("research", "literature", "unrelated-literature")]
+        observed = runner.loaded_routes(trace)
+        self.assertFalse(runner.route_passed("hybrid", observed))
+        self.assertEqual(observed, [("engineering", "implement", "unrelated-testing"),
+                                    ("research", "literature", "unrelated-literature")])
+
+    def test_hybrid_requires_evidence_before_implementation(self):
+        evidence = apply("hybrid", "evidence", "matt-research")
+        implementation = apply("hybrid", "implement", "superpowers-test-driven-development")
+        self.assertFalse(runner.route_passed("hybrid", runner.loaded_routes([implementation, evidence])))
+        self.assertTrue(runner.route_passed("hybrid", runner.loaded_routes([evidence, implementation])))
+
+    def test_explicit_read_must_match_the_active_shortlist_and_its_header(self):
+        trace = [shortlist("research", "evidence", "matt-research"),
+                 command("read other-method", "Specialist: other-method")]
+        self.assertEqual(runner.loaded_routes(trace), [])
+        trace[1] = command("read matt-research", "Specialist: other-method")
+        self.assertEqual(runner.loaded_routes(trace), [])
+        trace[1] = command("read matt-research", "Specialist: matt-research\nInstructions")
+        self.assertEqual(runner.loaded_routes(trace), [("research", "evidence", "matt-research")])
+
+    def test_combined_command_counts_method_before_inspecting_source(self):
+        receipt = command("find hybrid evidence --apply; Get-Content primary.rst",
+                          "Specialist: matt-research\r\nInstructions\r\nSource")
+        self.assertEqual(runner.loaded_routes([receipt]), [("hybrid", "evidence", "matt-research")])
+
+    def test_a_combined_command_with_two_selectors_has_ambiguous_output(self):
+        receipt = command('find hybrid evidence --apply; python "select_skill.py" find hybrid implement --apply',
+                          "Specialist: matt-research\nSpecialist: superpowers-test-driven-development")
+        self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_debt_case_requires_the_debt_method(self):
+        bad = apply("engineering", "debt", "other-debt")
+        good = apply("engineering", "debt", "ponytail-debt")
+        self.assertFalse(runner.route_passed("debt", runner.loaded_routes([bad])))
+        self.assertTrue(runner.route_passed("debt", runner.loaded_routes([good])))

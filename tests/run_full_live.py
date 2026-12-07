@@ -17,12 +17,69 @@ CASES = {
     "hybrid": "Dựa vào tài liệu Python kèm theo, xác định vì sao date.fromisoformat chưa đủ cho hợp đồng chỉ nhận YYYY-MM-DD. Ghi nguồn, quyết định và tiêu chí vào decision.md. Triển khai strict_date.parse(value) trả về datetime.date cho ngày hợp lệ, ném ValueError cho chuỗi sai. Viết và chạy test cho ngày nhuận, ngày không tồn tại và dạng rút gọn.",
 }
 DOCS = {"research": "howto/sorting.rst", "hybrid": "library/datetime.rst"}
+SELECTOR_CALL = re.compile(
+    r"""\bselect_skill\.py['"\\]*\s+(?:find\s+(engineering|research|hybrid)\s+([a-z-]+)|read\s+['"]?([a-z0-9-]+))"""
+)
+SPECIALIST_HEADER = re.compile(r"^Specialist: ([a-z0-9-]+)\r?$", re.MULTILINE)
 
 
 def documented_date_decision(text):
     text = text.casefold()
     return (all(t in text for t in ("fromisoformat", "yyyy-mm-dd"))
             and bool(re.search(r"rút gọn|viết liền|compact|\b\d{8}\b|basic", text)))
+
+
+def shortlist_ids(output):
+    for line in output.splitlines():
+        if not line.lstrip().startswith("[{"):
+            continue
+        try:
+            rows = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(rows, list) and 1 <= len(rows) <= 3 and all(
+            isinstance(row, dict) and isinstance(row.get("id"), str)
+            and isinstance(row.get("purpose"), str) for row in rows
+        ):
+            return {row["id"] for row in rows}
+    return set()
+
+
+def loaded_routes(trace):
+    routes = []
+    pending = None
+    for receipt in trace:
+        command = receipt.get("command", "")
+        calls = list(SELECTOR_CALL.finditer(command))
+        if len(calls) > 1:
+            pending = None
+        if len(calls) != 1:
+            continue
+        call = calls[0]
+        mode, intent, requested_id = call.groups()
+        output = receipt.get("aggregated_output", "")
+        specialist = SPECIALIST_HEADER.search(output)
+        if requested_id:
+            if pending and requested_id in pending[2] and specialist and specialist[1] == requested_id:
+                routes.append((pending[0], pending[1], requested_id))
+        elif re.search(r"(?<![\w-])--apply(?![\w-])", command[call.end():]):
+            pending = None
+            if specialist:
+                routes.append((mode, intent, specialist[1]))
+        else:
+            pending = (mode, intent, shortlist_ids(output))
+    return routes
+
+
+def route_passed(case, routes):
+    if case == "debt":
+        return ("engineering", "debt", "ponytail-debt") in routes
+    phases = [(mode, intent) for mode, intent, _ in routes]
+    if case == "hybrid":
+        evidence, implement = ("hybrid", "evidence"), ("hybrid", "implement")
+        return evidence in phases and implement in phases and phases.index(evidence) < phases.index(implement)
+    expected = {"engineering": "implement", "research": "evidence"}[case]
+    return (case, expected) in phases
 
 
 def run_case(args):
@@ -63,15 +120,10 @@ def run_case(args):
     trace = [e["item"] for e in events if e.get("type") == "item.completed"
              and e["item"].get("type") == "command_execution" and e["item"].get("exit_code") == 0]
     commands = [t.get("command", "") for t in trace]
-    lookups = [s for s in commands if "select_skill.py" in s]
-    reads = sorted({k for t in trace if "select_skill.py" in t.get("command", "")
-                    for k in re.findall(r"Specialist: ([a-z0-9-]+)", t.get("aggregated_output", ""))})
-    intents = set(re.findall(r"\bfind[ '\"\s]+(engineering|research|hybrid)[ '\"\s]+([a-z]+)", " ".join(lookups)))
-    passed_route = any(m == mode for m, _ in intents) and bool(reads)
-    if mode == "debt":
-        passed_route = ("engineering", "debt") in intents and "ponytail-debt" in reads
-    if mode == "hybrid":
-        passed_route = ({("hybrid", "evidence"), ("hybrid", "implement")} <= intents and len(reads) >= 2)
+    routes = loaded_routes(trace)
+    reads = sorted({specialist for _, _, specialist in routes})
+    intents = {(route_mode, intent) for route_mode, intent, _ in routes}
+    passed_route = route_passed(mode, routes)
     tests = []
     if mode == "engineering":
         tests.append("from average import average; assert average([]) is None; assert average([-3,2,4]) == 1")
@@ -104,6 +156,7 @@ def run_case(args):
         status = "blocked"
     result = {"case": mode, "prompt": CASES[mode], "status": status, "errors": errors, "exit": proc.returncode, "checks": checks,
               "natural_route": passed_route, "intents": sorted(intents), "specialists": reads,
+              "loaded_routes": routes,
               "elapsed_seconds": elapsed, "usage": next((e.get("usage") for e in reversed(events) if e.get("usage")), None),
               "version": subprocess.check_output([args.codex, "--version"], text=True).strip(),
               "source": source_url, "work": str(cwd), "baseline": args.baseline}
