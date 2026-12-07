@@ -50,3 +50,9 @@ class RegistryTests(unittest.TestCase):
         implementation = route("RESEARCH-TO-ENGINEERING", "implementation", ["experiment", "ml-methods"])
         self.assertEqual([row["id"] for row in implementation["modules"]], ["experiment", "ml-methods"])
         self.assertEqual(implementation["exit_outputs_any_of"], ["diff", "experiment_report"])
+
+    def test_research_synthesis_needs_a_synthesis_method(self):
+        with self.assertRaisesRegex(CerError, "academic-writing.*experiment"):
+            route("RESEARCH", "synthesis", ["paired-evaluation"])
+        synthesis = route("RESEARCH", "synthesis", ["experiment", "paired-evaluation"])
+        self.assertEqual([row["id"] for row in synthesis["modules"]], ["experiment", "paired-evaluation"])
