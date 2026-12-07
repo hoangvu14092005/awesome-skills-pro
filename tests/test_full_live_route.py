@@ -73,3 +73,11 @@ class FullLiveRouteTests(unittest.TestCase):
         receipt = {"command": "Write-Output 'python select_skill.py find research evidence --apply'",
                    "aggregated_output": "Specialist: matt-research\nInstructions"}
         self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_output_mention_after_a_shortlist_cannot_attest_method(self):
+        listing = json.dumps([{"id": "matt-research", "purpose": "Review primary material"}])
+        receipt = command(
+            "find research evidence --apply; Get-Content primary.rst",
+            listing + "\nSpecialist: matt-research\nSource excerpt",
+        )
+        self.assertEqual(runner.loaded_routes([receipt]), [])

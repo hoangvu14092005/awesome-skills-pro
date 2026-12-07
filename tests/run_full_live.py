@@ -108,7 +108,7 @@ def loaded_routes(trace):
             continue
         arguments = calls[0][1]
         output = receipt.get("aggregated_output", "")
-        specialist = SPECIALIST_HEADER.search(output)
+        specialist = SPECIALIST_HEADER.match(output.lstrip("\ufeff\r\n"))
         if len(arguments) >= 2 and arguments[0] == "read" and METHOD_ID.fullmatch(arguments[1]):
             requested_id = arguments[1]
             if pending and requested_id in pending[2] and specialist and specialist[1] == requested_id:
