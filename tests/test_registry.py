@@ -67,3 +67,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(complete["exit_outputs_any_of"], [])
         with self.assertRaisesRegex(CerError, "task already complete"):
             next_stage("RESEARCH-TO-ENGINEERING", "complete")
+
+    def test_short_route_cannot_pick_a_durable_handoff(self):
+        with self.assertRaisesRegex(CerError, "handoff"):
+            route(short=True, selected=["handoff"])
