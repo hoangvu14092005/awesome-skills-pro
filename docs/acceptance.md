@@ -1,5 +1,13 @@
 # Acceptance procedure
 
+## Full.10 routing and handoffs · 7 December 2026
+
+- Adding C# and C++ diagnostic requests to the packaged lookup suite produced 36 first choices out of 37 on Full.9 and 37 out of 37 on Full.10. The C# case had selected C++ in Full.9. A separate regression covers two specialists with the same title and different IDs. Across 1,071 name-based stage queries, both versions put 1,069 methods first and the remaining two second.
+- All 101 conditional routes ranked first with the required terms and scopes. Each route was omitted from the shortlist when any one required term or scope was removed.
+- The new live acceptance checker ties each loaded method to its selector call and verifies that Hybrid loads evidence before implementation. A synthetic trace with Hybrid shortlists and unrelated loaded methods passed the old route check and failed the new one. Replaying saved Full.8 traces still passed Engineering, Research, Hybrid, and Debt. No new model turns were run.
+- Lock and package validation passed. The source suite ran 213 cases with 212 passing and the optional CLI lifecycle case skipped. The Portable harness then passed all 124 cases against the extracted ZIP with the lifecycle case enabled. Its Engineering and Hybrid scenarios verified the stage-specific handoff path returned on resume.
+- Full.10 installed in an isolated Codex home using CLI `0.174.0-alpha.17`. Discovery found 1,054 skills and one coordinator enabled for implicit invocation. Full.10 ZIP SHA-256 `1a6acf5899df33920c7ee10f591b62249925eaab24ba08cead9a6dffb65b72cb`. Activation still requires three live natural-language cases on this exact build.
+
 ## Full.9 orchestration candidate · 7 December 2026
 
 The Full.9 coordinator chooses its next method from the requested deliverable and available evidence. Hybrid work carries the source, decision, and testable acceptance criterion into implementation. Portable also clarifies what the receiving stage needs at a handoff.
