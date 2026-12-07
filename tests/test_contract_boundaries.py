@@ -122,3 +122,23 @@ class ContractBoundaryTests(unittest.TestCase):
         context = self.h.cli("state", "context", *self.h.selector)
         self.assertEqual(context["stage"], "verification")
         self.assertEqual(context["handoff_artifact"], {"kind": "research_handoff", "path": path})
+
+    def test_verification_requires_fresh_execution_even_with_valid_handoff(self):
+        handoff = self.engineering_handoff()
+        for kind in ("requirements", "design", "diff"):
+            self.h.attach(kind, f"Recorded {kind}")
+        report = put(self.h.root / "verification.md", "Verification results")
+        handoff_path = put(self.h.root / "handoff.json", handoff)
+        options = ("state", "update", *self.h.selector, "--generation", self.h.generation,
+                   "--output", "verification", report.name, "--output", "engineering_handoff", handoff_path.name,
+                   "--advance")
+        receipt = dict(handoff["tests"][0], id="fresh-check", kind="inspection")
+        receipt_path = put(self.h.base / "fresh.json", receipt)
+        error = self.h.cli(*options, "--evidence", receipt_path, ok=False)
+        self.assertIn("new passing evidence of an applicable kind", error)
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "verification")
+        self.assertEqual(context["generation"], self.h.generation)
+        put(receipt_path, dict(receipt, kind="experiment"))
+        accepted = self.h.cli(*options, "--evidence", receipt_path)
+        self.assertEqual(accepted["stage"], "review")
