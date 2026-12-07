@@ -54,7 +54,9 @@ def unquote(argument):
 
 
 def selector_invocations(command):
-    """Recognize literal Python calls, optionally inside a shell command wrapper."""
+    """Accept literal Python calls and a bounded set of recorded shell wrappers."""
+    if not isinstance(command, str):
+        return []
     wrapped = SHELL_WRAPPER.fullmatch(command)
     if wrapped:
         program = basename(unquote(wrapped["shell"])).removesuffix(".exe")
@@ -104,7 +106,8 @@ def loaded_routes(trace):
             pending = None
             continue
         arguments = calls[0][1]
-        output = receipt.get("aggregated_output", "")
+        output = receipt.get("aggregated_output")
+        output = output if isinstance(output, str) else ""
         specialist = SPECIALIST_HEADER.match(output.lstrip("\ufeff\r\n"))
         if len(arguments) >= 2 and arguments[0] == "read" and METHOD_ID.fullmatch(arguments[1]):
             requested_id = arguments[1]

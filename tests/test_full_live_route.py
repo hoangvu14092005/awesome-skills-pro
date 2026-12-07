@@ -122,3 +122,12 @@ class FullLiveRouteTests(unittest.TestCase):
         self.assertEqual(runner.loaded_routes(trace), [
             ("research", "evidence", "addy-research"), ("research", "evidence", "matt-research"),
         ])
+
+    def test_malformed_selector_receipts_cannot_crash_or_attest(self):
+        trace = [shortlist("research", "evidence", "matt-research"),
+                 {"command": ["not a command string"], "aggregated_output": ""},
+                 command("find research evidence", None),
+                 command("read matt-research", "Specialist: matt-research\nInstructions"),
+                 apply("engineering", "implement", "addy-task-setup")]
+        self.assertEqual(runner.loaded_routes(trace),
+                         [("engineering", "implement", "addy-task-setup")])
