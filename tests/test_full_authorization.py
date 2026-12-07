@@ -139,6 +139,17 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "figma template", allowed=granted),
                          ["service-figma-template", IMPLEMENT_FALLBACK])
 
+    def test_technology_guard_for_one_stage_does_not_leak_into_another(self):
+        candidate = route("service-atlas-review", intents=["implement", "evidence"],
+                          domain=["atlas", "review"], requires=["private-read"],
+                          technology={"implement": "python", "evidence": "sqlite"})
+        allowed = ["private-read"]
+        query = "atlas review with sqlite"
+        self.assertEqual(self.find_ids([candidate], query, allowed=allowed), [IMPLEMENT_FALLBACK])
+        matches = selector.find([candidate, route("matt-research", intent="evidence")],
+                                "research", "evidence", query, allowed)
+        self.assertEqual([match["id"] for match in matches], ["service-atlas-review", "matt-research"])
+
     def test_query_text_cannot_grant_a_scope(self):
         candidate = route("service-atlas-publish", domain=["atlas", "publish"],
                           requires=["external-write"])
