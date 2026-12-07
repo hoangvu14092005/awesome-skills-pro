@@ -97,6 +97,15 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "Dùng Atlas share cho nhóm", allowed=granted),
                          ["service-atlas-share", IMPLEMENT_FALLBACK])
 
+    def test_literal_method_id_does_not_supply_an_operation_absent_from_the_query(self):
+        candidate = route("service-atlas-weekly", domain=["atlas", "publish"],
+                          requires=["external-write"])
+        allowed = ["external-write"]
+        self.assertEqual(self.find_ids([candidate], "use service-atlas-weekly", allowed=allowed),
+                         [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "publish with service-atlas-weekly", allowed=allowed),
+                         ["service-atlas-weekly", IMPLEMENT_FALLBACK])
+
     def test_share_request_does_not_select_a_delete_method_with_delete_permission(self):
         methods = [
             route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"]),
