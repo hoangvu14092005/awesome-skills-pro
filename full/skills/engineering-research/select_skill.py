@@ -50,7 +50,7 @@ def find(rows, mode, intent, query, allowed=()):
     tokens = set(query_words)
 
     def restricted(row):
-        return row.get("requires") or row.get("domain")
+        return row.get("requires") or row.get("domain") or row.get("technology", {}).get(intent)
 
     if not tokens:
         fallback = next((row for row in rows if row["id"] == default and intent in row["intents"]

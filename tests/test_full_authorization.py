@@ -35,6 +35,12 @@ class FullAuthorizationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fallback"):
             selector.find([restricted, specialist], "engineering", "implement", "dropbox share")
 
+    def test_fallback_cannot_require_a_technology_for_the_current_intent(self):
+        restricted = route(IMPLEMENT_FALLBACK, technology={"implement": "rust"})
+        for query in ("", "rust"):
+            with self.subTest(query=query), self.assertRaisesRegex(ValueError, "fallback"):
+                selector.find([restricted], "engineering", "implement", query)
+
     def find_ids(self, rows, query, *, allowed=()):
         fallback = route(IMPLEMENT_FALLBACK)
         choices = selector.find([fallback, *rows], "engineering", "implement", query, allowed)
