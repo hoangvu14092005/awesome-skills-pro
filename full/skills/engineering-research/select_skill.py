@@ -58,10 +58,13 @@ def find(rows, mode, intent, query, allowed=()):
         if fallback is None:
             raise ValueError(f"missing unrestricted fallback for {intent}")
         return [{"id": default, "purpose": fallback["description"][:240]}]
+
+    scopes = set(allowed)
+
     def in_scope(row):
         if row["id"] == default and restricted(row):
             return False
-        if not set(row.get("domain", ())) <= tokens or not set(row.get("requires", ())) <= set(allowed):
+        if not set(row.get("domain", ())) <= tokens or not set(row.get("requires", ())) <= scopes:
             return False
         guard = row.get("technology", {}).get(intent)
         keywords = terms(guard or "") - {"build", "apps", "developer", "kit", "data", "and", "ai"}

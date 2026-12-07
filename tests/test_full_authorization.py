@@ -64,6 +64,15 @@ class FullAuthorizationTests(unittest.TestCase):
         granted = ["external-write", "external-write"]
         self.assertEqual(self.find_ids([candidate], "report publish", allowed=granted), [IMPLEMENT_FALLBACK])
 
+    def test_every_candidate_uses_the_same_granted_permissions(self):
+        methods = [
+            route("service-atlas-report", domain=["atlas", "report"], requires=["private-read"]),
+            route("service-atlas-report-template", domain=["atlas", "report"], requires=["private-read"]),
+        ]
+        granted = iter(["private-read"])
+        self.assertEqual(self.find_ids(methods, "atlas report", allowed=granted),
+                         ["service-atlas-report", "service-atlas-report-template", IMPLEMENT_FALLBACK])
+
     def test_selection_requires_operation_terms(self):
         candidate = route("service-atlas-publish", domain=["atlas", "publish"],
                           requires=["external-write"])
