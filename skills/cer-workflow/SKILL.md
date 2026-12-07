@@ -16,3 +16,4 @@ Start from this installed file's directory. Resolve the plugin root two parents 
 When a stage needs specialist checks, pick only the matching registry options. Choose `api-evolution` for interface or data compatibility, `ui-accessibility` and `browser-validation` for UI evidence, `defensive-security` for affected trust boundaries, `performance` for measured regressions, and `delivery-operations` for CI and rollout. Use `study-screening` when reviewers must record inclusion decisions and `paired-evaluation` when baseline and candidate share case IDs. Attach the resulting evidence to the existing task instead of creating another plan.
 
 Use the active Codex session identifier if available. Otherwise give a durable task its own coordinator token and preserve it for verified resume. Use the user's language for the result and report executed checks, gaps and blockers.
+After a pause, use `state context` to recover the next action and the current stage's handoff path.

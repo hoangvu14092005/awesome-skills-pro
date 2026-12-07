@@ -317,5 +317,13 @@ def context(workspace, task_id, session):
     plan = read(workspace, task_id, check=True, session=session)
     keys = ("task_id", "mode", "goal", "stage", "acceptance_criteria", "blockers",
             "next_action", "generation", "revision")
+    handoff_kind = None
+    if plan["mode"] == "RESEARCH-TO-ENGINEERING" and plan["stage"] in ("implementation", "verification"):
+        handoff_kind = "research_handoff"
+    elif plan["mode"] != "RESEARCH" and plan["stage"] == "review":
+        handoff_kind = "engineering_handoff"
+    handoff = next(({"kind": row["kind"], "path": row["path"]} for row in reversed(plan["outputs"])
+                    if row["kind"] == handoff_kind), None)
     return {**{key: plan[key] for key in keys}, "recent_evidence": plan["evidence"][-5:],
+            "handoff_artifact": handoff,
             "task_documents": [f".cer/tasks/{task_id}/{name}" for name in ARTIFACTS]}

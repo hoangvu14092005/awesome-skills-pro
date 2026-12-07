@@ -49,6 +49,10 @@ class ScenarioTests(unittest.TestCase):
         })
         result = h.attach_receipt("verification", verification, evidence, extra=("--output", "engineering_handoff", handoff))
         self.assertEqual(result["stage"], "review")
+        context = h.cli("state", "context", *h.selector)
+        self.assertEqual(context["handoff_artifact"], {
+            "kind": "engineering_handoff", "path": handoff,
+        })
         h.attach("review_report", "Reviewed the change and its observed executable acceptance evidence.")
         plan = h.cli("state", "resume", *h.selector)
         self.assertEqual(plan["stage"], "complete")
@@ -94,12 +98,15 @@ class ScenarioTests(unittest.TestCase):
             h.attach("source_log", f"Python datetime API: {url}", ev_kind="source")
             record = claim(statement="Current date.fromisoformat supports more than YYYY-MM-DD.", url=url)
             h.attach("claim_ledger", {"schema_version": 1, "claims": [record]}, ev_kind="source")
-            h.attach("research_handoff", {"schema_version": 1, "task_id": h.task,
+            handoff, _ = h.attach("research_handoff", {"schema_version": 1, "task_id": h.task,
                 "question": "How can we enforce a narrower date contract?", "conclusion": "Validate the shape first.",
                 "claims": [record], "decision": "Gate input shape then call date.fromisoformat.",
                 "alternatives": ["Use fromisoformat directly"], "decision_claim_ids": ["C1"],
                 "implementation_impact": ["Wrap parsing with one public strict API."],
                 "acceptance_criteria": h.criteria}, ev_kind="source")
+            context = h.cli("state", "context", *h.selector)
+            self.assertEqual(context["stage"], "implementation")
+            self.assertEqual(context["handoff_artifact"], {"kind": "research_handoff", "path": handoff})
             diff = "strictdate.py"
             put(h.root / diff, "import re\nfrom datetime import date\ndef strict(value):\n"
                 "    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):\n"
