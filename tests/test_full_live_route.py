@@ -112,3 +112,13 @@ class FullLiveRouteTests(unittest.TestCase):
                  {"command": "Get-Content primary.rst", "aggregated_output": "Source excerpt"},
                  command("read 'matt-research'", "Specialist: matt-research\nInstructions")]
         self.assertEqual(runner.loaded_routes(trace), [("research", "evidence", "matt-research")])
+
+    def test_multiple_methods_in_one_shortlist_can_be_read_separately(self):
+        rows = [{"id": "matt-research", "purpose": "Review sources"},
+                {"id": "addy-research", "purpose": "Compare alternatives"}]
+        trace = [command("find research evidence", json.dumps(rows)),
+                 command("read addy-research", "Specialist: addy-research\nInstructions"),
+                 command("read matt-research", "Specialist: matt-research\nInstructions")]
+        self.assertEqual(runner.loaded_routes(trace), [
+            ("research", "evidence", "addy-research"), ("research", "evidence", "matt-research"),
+        ])
