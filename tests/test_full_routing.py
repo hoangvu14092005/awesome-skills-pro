@@ -104,3 +104,17 @@ class FullRoutingTests(unittest.TestCase):
         query = "Use source-change-review to inspect proposed dependency updates in the network configuration"
         self.assertEqual(selector.find([default, chosen, other], "engineering", "review", query)[0]["id"],
                          chosen["id"])
+
+    def test_literal_priority_requires_a_complete_identifier(self):
+        default = dict(id="addy-code-review-and-quality", intents=["review"], description="")
+        embedded = dict(id="source-change-review", intents=["review"], description="Review a patch.")
+        relevant = dict(id="other-change-review", intents=["review"],
+                        description="Inspect proposed dependency updates in the network configuration.")
+        rows = [default, embedded, relevant]
+        for prefix in ("source-change-review_copy", "ésource-change-review", "source-change-review-mẫu"):
+            with self.subTest(prefix=prefix):
+                query = f"Inspect proposed dependency updates in the network configuration ({prefix})"
+                self.assertEqual(selector.find(rows, "engineering", "review", query)[0]["id"],
+                                 "other-change-review")
+        query = "Use `source-change-review` to inspect proposed dependency updates in the network configuration"
+        self.assertEqual(selector.find(rows, "engineering", "review", query)[0]["id"], "source-change-review")

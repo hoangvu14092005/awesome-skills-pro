@@ -78,7 +78,8 @@ def find(rows, mode, intent, query, allowed=()):
         if matches or row["id"] == default:
             results.append((score, row))
     query_phrase = " " + " ".join(query_words) + " "
-    literal_ids = set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", query.casefold()))
+    literal_ids = set(re.findall(r"(?<![\w-])[a-z0-9]+(?:-[a-z0-9]+)+(?![\w-])",
+                                 normalize("NFC", query.casefold())))
 
     def rank(pair):
         score, row = pair
