@@ -15,7 +15,7 @@ from pathlib import Path, PurePosixPath
 import full_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-FULL_REVISION = 10
+FULL_REVISION = 11
 SOURCES = {
     "DietrichGebert/ponytail": "ponytail",
     "openai/plugins": "openai",

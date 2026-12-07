@@ -35,6 +35,12 @@ class FullAuthorizationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fallback"):
             selector.find([restricted, specialist], "engineering", "implement", "dropbox share")
 
+    def test_fallback_cannot_require_a_technology_for_the_current_intent(self):
+        restricted = route(IMPLEMENT_FALLBACK, technology={"implement": "rust"})
+        for query in ("", "rust"):
+            with self.subTest(query=query), self.assertRaisesRegex(ValueError, "fallback"):
+                selector.find([restricted], "engineering", "implement", query)
+
     def find_ids(self, rows, query, *, allowed=()):
         fallback = route(IMPLEMENT_FALLBACK)
         choices = selector.find([fallback, *rows], "engineering", "implement", query, allowed)
@@ -58,6 +64,15 @@ class FullAuthorizationTests(unittest.TestCase):
         granted = ["external-write", "external-write"]
         self.assertEqual(self.find_ids([candidate], "report publish", allowed=granted), [IMPLEMENT_FALLBACK])
 
+    def test_every_candidate_uses_the_same_granted_permissions(self):
+        methods = [
+            route("service-atlas-report", domain=["atlas", "report"], requires=["private-read"]),
+            route("service-atlas-report-template", domain=["atlas", "report"], requires=["private-read"]),
+        ]
+        granted = iter(["private-read"])
+        self.assertEqual(self.find_ids(methods, "atlas report", allowed=granted),
+                         ["service-atlas-report", "service-atlas-report-template", IMPLEMENT_FALLBACK])
+
     def test_selection_requires_operation_terms(self):
         candidate = route("service-atlas-publish", domain=["atlas", "publish"],
                           requires=["external-write"])
@@ -72,6 +87,24 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "box share", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "atlas share", allowed=granted),
                          ["service-atlas-share", IMPLEMENT_FALLBACK])
+
+    def test_non_ascii_word_fragments_do_not_match_authorized_service_names(self):
+        candidate = route("service-atlas-share", domain=["atlas", "share"], requires=["external-share"])
+        granted = ["external-share"]
+        for query in ("éatlas share", "e\u0301atlas share"):
+            with self.subTest(query=query):
+                self.assertEqual(self.find_ids([candidate], query, allowed=granted), [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "Dùng Atlas share cho nhóm", allowed=granted),
+                         ["service-atlas-share", IMPLEMENT_FALLBACK])
+
+    def test_literal_method_id_does_not_supply_an_operation_absent_from_the_query(self):
+        candidate = route("service-atlas-weekly", domain=["atlas", "publish"],
+                          requires=["external-write"])
+        allowed = ["external-write"]
+        self.assertEqual(self.find_ids([candidate], "use service-atlas-weekly", allowed=allowed),
+                         [IMPLEMENT_FALLBACK])
+        self.assertEqual(self.find_ids([candidate], "publish with service-atlas-weekly", allowed=allowed),
+                         ["service-atlas-weekly", IMPLEMENT_FALLBACK])
 
     def test_share_request_does_not_select_a_delete_method_with_delete_permission(self):
         methods = [
@@ -105,6 +138,17 @@ class FullAuthorizationTests(unittest.TestCase):
         self.assertEqual(self.find_ids([candidate], "template", allowed=granted), [IMPLEMENT_FALLBACK])
         self.assertEqual(self.find_ids([candidate], "figma template", allowed=granted),
                          ["service-figma-template", IMPLEMENT_FALLBACK])
+
+    def test_technology_guard_for_one_stage_does_not_leak_into_another(self):
+        candidate = route("service-atlas-review", intents=["implement", "evidence"],
+                          domain=["atlas", "review"], requires=["private-read"],
+                          technology={"implement": "python", "evidence": "sqlite"})
+        allowed = ["private-read"]
+        query = "atlas review with sqlite"
+        self.assertEqual(self.find_ids([candidate], query, allowed=allowed), [IMPLEMENT_FALLBACK])
+        matches = selector.find([candidate, route("matt-research", intent="evidence")],
+                                "research", "evidence", query, allowed)
+        self.assertEqual([match["id"] for match in matches], ["service-atlas-review", "matt-research"])
 
     def test_query_text_cannot_grant_a_scope(self):
         candidate = route("service-atlas-publish", domain=["atlas", "publish"],
@@ -167,6 +211,16 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 2, denied.stderr)
         self.assertIn("authorization", denied.stderr)
         self.assertEqual(denied.stdout, "")
+
+    def test_cli_apply_does_not_return_a_compact_card_if_the_default_fails_checksum(self):
+        self.configure()
+        path = self.package / self.rows[0]["upstream"]
+        path.write_text("Unexpected replacement.", encoding="utf-8")
+
+        result = self.run_selector("find", "engineering", "implement", "--apply")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("checksum", result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_cli_apply_does_not_change_local_files_or_create_task_state(self):
         method = self.method("service-atlas-publish", domain=["atlas", "publish"],

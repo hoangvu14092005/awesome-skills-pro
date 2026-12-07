@@ -91,7 +91,7 @@ Các bước chạy bằng công cụ và quyền của phiên Codex. Code, test
 
 ## Trạng thái và phạm vi đã kiểm tra
 
-Bản Full gần nhất đã qua nghiệm thu với mô hình thật là **1.1.0-full.8**, gồm **1.053 skill chuyên môn**. Trong đó **914 skill đủ điều kiện tự chọn**; các skill còn lại có thể được gọi trực tiếp. Một skill điều phối được kích hoạt ngầm. Mã nguồn trên `main` build ứng viên Full.10 để kiểm tra trong môi trường riêng.
+Bản Full gần nhất đã qua nghiệm thu với mô hình thật là **1.1.0-full.8**, gồm **1.053 skill chuyên môn**. Trong đó **914 skill đủ điều kiện tự chọn**; các skill còn lại có thể được gọi trực tiếp. Một skill điều phối được kích hoạt ngầm. Mã nguồn này build ứng viên Full.11 để kiểm tra trong môi trường riêng.
 
 Ba luồng minh họa ở trên cùng một ca Ponytail lập sổ nợ đã chạy thật trong Codex. Báo cáo cũng ghi phạm vi chưa nghiệm thu và kết quả đo token; mức tiết kiệm chi phí hoặc độ trễ tổng thể chưa được chứng minh. [Báo cáo Full.8](docs/full8-integration.md) · [Các đợt nghiệm thu tiếp theo](docs/acceptance.md)
 

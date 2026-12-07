@@ -104,3 +104,78 @@ class FullRoutingTests(unittest.TestCase):
         query = "Use source-change-review to inspect proposed dependency updates in the network configuration"
         self.assertEqual(selector.find([default, chosen, other], "engineering", "review", query)[0]["id"],
                          chosen["id"])
+
+    def test_literal_priority_requires_a_complete_identifier(self):
+        default = dict(id="addy-code-review-and-quality", intents=["review"], description="")
+        embedded = dict(id="source-change-review", intents=["review"], description="Review a patch.")
+        relevant = dict(id="other-change-review", intents=["review"],
+                        description="Inspect proposed dependency updates in the network configuration.")
+        rows = [default, embedded, relevant]
+        for prefix in ("source-change-review_copy", "ésource-change-review", "source-change-review-mẫu"):
+            with self.subTest(prefix=prefix):
+                query = f"Inspect proposed dependency updates in the network configuration ({prefix})"
+                self.assertEqual(selector.find(rows, "engineering", "review", query)[0]["id"],
+                                 "other-change-review")
+        query = "Use `source-change-review` to inspect proposed dependency updates in the network configuration"
+        self.assertEqual(selector.find(rows, "engineering", "review", query)[0]["id"], "source-change-review")
+
+    def test_language_aliases_require_boundaries_even_next_to_unicode_letters(self):
+        rows = [
+            dict(id="superpowers-systematic-debugging", intents=["diagnose"], description=""),
+            dict(id="ecc-cpp-testing", intents=["diagnose"], description=""),
+            dict(id="ecc-csharp-testing", intents=["diagnose"], description=""),
+        ]
+        for text in ("Rà soát mãéc#", "Rà soát C++ổ"):
+            with self.subTest(text=text):
+                matches = selector.find(rows, "engineering", "diagnose", text)
+                self.assertEqual([match["id"] for match in matches], ["superpowers-systematic-debugging"])
+        for text, expected in (("Rà soát C#12", "ecc-csharp-testing"), ("Rà soát C++23", "ecc-cpp-testing")):
+            with self.subTest(text=text):
+                matches = selector.find(rows, "engineering", "diagnose", text)
+                self.assertEqual(matches[0]["id"], expected)
+
+    def test_decomposed_vietnamese_query_matches_the_same_accented_description(self):
+        rows = [
+            dict(id="addy-code-review-and-quality", intents=["review"], description=""),
+            dict(id="source-audit", intents=["review"], description="đánh dấu"),
+            dict(id="source-find", intents=["review"], description="đanh dâu"),
+        ]
+        query = "đa\u0301nh dâ\u0301u"
+        methods = selector.find(rows, "engineering", "review", query)
+        self.assertEqual([method["id"] for method in methods], ["source-audit", "addy-code-review-and-quality"])
+
+    def test_equal_scores_have_the_same_catalog_id_order_after_reordering(self):
+        rows = [
+            dict(id="zed-csv", intents=["implement"], description="CSV rows"),
+            dict(id="superpowers-test-driven-development", intents=["implement"], description="Regression tests"),
+            dict(id="aaa-csv", intents=["implement"], description="CSV rows"),
+        ]
+        expected = ["aaa-csv", "zed-csv", "superpowers-test-driven-development"]
+        for ordering in (rows, list(reversed(rows))):
+            with self.subTest(ordering=[row["id"] for row in ordering]):
+                matches = selector.find(ordering, "engineering", "implement", "CSV")
+                self.assertEqual([match["id"] for match in matches], expected)
+
+    def test_shortlist_is_bounded_to_two_matches_and_the_default(self):
+        rows = [
+            dict(id="superpowers-test-driven-development", intents=["implement"], description="Regression tests"),
+            *[dict(id=f"guide-{name}-csv", intents=["implement"], description="Rows")
+              for name in ("alpha", "beta", "gamma", "delta")],
+        ]
+        matches = selector.find(rows, "engineering", "implement", "CSV")
+        self.assertEqual(matches, [
+            {"id": "guide-alpha-csv", "purpose": "Rows"},
+            {"id": "guide-beta-csv", "purpose": "Rows"},
+            {"id": "superpowers-test-driven-development", "purpose": "Regression tests"},
+        ])
+
+    def test_ordered_name_phrase_beats_a_rearranged_match_with_more_description_terms(self):
+        rows = [
+            dict(id="addy-code-review-and-quality", intents=["review"], description=""),
+            dict(id="first-layout-read", intents=["review"], description="Inspect the layout."),
+            dict(id="other-read-layout", intents=["review"],
+                 description="Compare sidebar interactions, focus, contrast, spacing and alignment between breakpoints."),
+        ]
+        query = "Use layout read to compare sidebar interactions, focus, contrast, spacing and alignment between breakpoints"
+        matches = selector.find(rows, "engineering", "review", query)
+        self.assertEqual(matches[0]["id"], "first-layout-read")

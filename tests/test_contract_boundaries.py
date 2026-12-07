@@ -93,3 +93,87 @@ class ContractBoundaryTests(unittest.TestCase):
         saved = self.register("engineering_handoff", handoff, ok=True)
         self.assertIn("engineering_handoff", [output["kind"] for output in saved["outputs"]])
         self.assertEqual(saved["evidence"][0]["status"], "fail")
+
+    def test_engineering_handoff_rejects_gaps_for_unknown_requirements(self):
+        handoff = self.engineering_handoff(status="fail")
+        handoff["unverified"] = ["R1", "R9"]
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("handoff contains unknown unverified requirements", error)
+        self.assertIn("R9", error)
+        saved = self.h.cli("state", "resume", *self.h.selector)
+        self.assertEqual([output["kind"] for output in saved["outputs"]], ["diff"])
+
+    def test_context_hides_a_handoff_before_its_receiving_stage(self):
+        handoff = self.engineering_handoff()
+        self.register("engineering_handoff", handoff, ok=True)
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "requirements")
+        self.assertIsNone(context["handoff_artifact"])
+
+    def test_hybrid_verification_context_keeps_research_handoff(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        self.h.attach("research_protocol", "Scope of supported parser formats")
+        self.h.attach("source_log", "Primary parser documentation", ev_kind="source")
+        self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record]}, ev_kind="source")
+        path, _ = self.h.attach("research_handoff", self.research_handoff(record), ev_kind="source")
+        self.h.attach("diff", "Implementation linked to the parser decision")
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "verification")
+        self.assertEqual(context["handoff_artifact"], {"kind": "research_handoff", "path": path})
+
+    def test_verification_requires_fresh_execution_even_with_valid_handoff(self):
+        handoff = self.engineering_handoff()
+        for kind in ("requirements", "design", "diff"):
+            self.h.attach(kind, f"Recorded {kind}")
+        report = put(self.h.root / "verification.md", "Verification results")
+        handoff_path = put(self.h.root / "handoff.json", handoff)
+        options = ("state", "update", *self.h.selector, "--generation", self.h.generation,
+                   "--output", "verification", report.name, "--output", "engineering_handoff", handoff_path.name,
+                   "--advance")
+        receipt = dict(handoff["tests"][0], id="fresh-check", kind="inspection")
+        receipt_path = put(self.h.base / "fresh.json", receipt)
+        error = self.h.cli(*options, "--evidence", receipt_path, ok=False)
+        self.assertIn("new passing evidence of an applicable kind", error)
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "verification")
+        self.assertEqual(context["generation"], self.h.generation)
+        put(receipt_path, dict(receipt, kind="experiment"))
+        accepted = self.h.cli(*options, "--evidence", receipt_path)
+        self.assertEqual(accepted["stage"], "review")
+
+    def test_research_handoff_decision_must_carry_its_selected_claim(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        selected = claim(id="C2", statement="The selected parser format has an explicit boundary.")
+        self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record, selected]}, advance=False)
+        handoff = self.research_handoff(record)
+        handoff["decision_claim_ids"] = [selected["id"]]
+        error = self.register("research_handoff", handoff)
+        self.assertIn("handoff refers to missing claim IDs", error)
+
+    def test_research_handoff_rejects_duplicate_canonical_ledgers(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        original = {"schema_version": 1, "claims": [record]}
+        self.h.attach("claim_ledger", original, advance=False)
+        other = put(self.h.root / "second-ledger.json", original)
+        receipt = {"id": "ledger-review", "kind": "source", "status": "pass",
+                   "detail": "Reviewed another claim ledger", "locator": other.name}
+        self.h.attach_receipt("claim_ledger", other.name, receipt, advance=False)
+        error = self.register("research_handoff", self.research_handoff(record))
+        self.assertIn("research handoff requires one canonical claim ledger", error)
+
+    def test_engineering_change_must_reference_a_receipt_in_its_handoff(self):
+        handoff = self.engineering_handoff()
+        additional = dict(handoff["tests"][0], id="additional-test")
+        self.h.attach_receipt("diff", handoff["changes"][0]["artifact"], additional, advance=False)
+        handoff["changes"][0]["test_evidence_ids"] = [additional["id"]]
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("change needs a recorded diff or experiment report and test IDs", error)
+        handoff["tests"].append(additional)
+        saved = self.register("engineering_handoff", handoff, ok=True)
+        self.assertEqual(saved["outputs"][-1]["kind"], "engineering_handoff")

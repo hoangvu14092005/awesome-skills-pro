@@ -2,7 +2,7 @@ import unittest
 
 from support import ROOT
 from cer.core import CerError
-from cer.registry import registry, route, stage_for
+from cer.registry import next_stage, registry, route, stage_for
 
 
 class RegistryTests(unittest.TestCase):
@@ -33,3 +33,60 @@ class RegistryTests(unittest.TestCase):
             for token in ("**Input**", "**Output**", "**Owner**", "**Dependency**", "**Exit**"):
                 self.assertIn(token, content, capability["id"])
         self.assertEqual(stage_for("RESEARCH")["owner"], "coordinator")
+
+    def test_full_state_sequence_is_traversable(self):
+        actual = ["requirements"]
+        while actual[-1] != "complete":
+            actual.append(next_stage("ENGINEERING", actual[-1]))
+        self.assertEqual(actual, ["requirements", "design", "implementation", "verification", "review", "complete"])
+
+    def test_research_review_requests_citation_evidence(self):
+        review = route("RESEARCH", "review")
+        self.assertEqual([row["id"] for row in review["modules"]], ["verification", "academic-writing"])
+        self.assertEqual(review["exit_outputs_any_of"], ["citation_review"])
+        self.assertNotIn("exit_outputs_all", review)
+
+    def test_hybrid_experiment_accepts_a_report_or_a_diff(self):
+        implementation = route("RESEARCH-TO-ENGINEERING", "implementation", ["experiment", "ml-methods"])
+        self.assertEqual([row["id"] for row in implementation["modules"]], ["experiment", "ml-methods"])
+        self.assertEqual(implementation["exit_outputs_any_of"], ["diff", "experiment_report"])
+
+    def test_research_synthesis_needs_a_synthesis_method(self):
+        with self.assertRaisesRegex(CerError, "academic-writing.*experiment"):
+            route("RESEARCH", "synthesis", ["paired-evaluation"])
+        synthesis = route("RESEARCH", "synthesis", ["experiment", "paired-evaluation"])
+        self.assertEqual([row["id"] for row in synthesis["modules"]], ["experiment", "paired-evaluation"])
+
+    def test_selecting_required_modules_does_not_duplicate_work(self):
+        chosen = route("ENGINEERING", "design", ["plan", "api-evolution", "api-evolution", "codebase"])
+        self.assertEqual([row["id"] for row in chosen["modules"]], ["design", "plan", "api-evolution", "codebase"])
+
+    def test_complete_route_clears_previous_stage_specialists(self):
+        complete = route("RESEARCH-TO-ENGINEERING", "complete")
+        self.assertEqual(complete["modules"], [])
+        self.assertEqual(complete["exit_outputs_any_of"], [])
+        with self.assertRaisesRegex(CerError, "task already complete"):
+            next_stage("RESEARCH-TO-ENGINEERING", "complete")
+
+    def test_short_route_cannot_pick_a_durable_handoff(self):
+        with self.assertRaisesRegex(CerError, "handoff"):
+            route(short=True, selected=["handoff"])
+
+    def test_unknown_stage_reports_its_mode(self):
+        with self.assertRaisesRegex(CerError, "unknown stage 'implementation' for RESEARCH"):
+            next_stage("RESEARCH", "implementation")
+
+    def test_next_stage_rejects_unknown_modes_with_a_registry_error(self):
+        with self.assertRaisesRegex(CerError, "unknown mode: PLANNING"):
+            next_stage("PLANNING", "design")
+
+    def test_short_route_rejects_explicit_blank_durable_flags(self):
+        for options in ({"mode": ""}, {"stage": ""}):
+            with self.subTest(options=options):
+                with self.assertRaisesRegex(CerError, "short route cannot carry a durable stage"):
+                    route(short=True, **options)
+
+    def test_route_preserves_order_and_gate_choices_from_a_generator(self):
+        selection = (name for name in ["literature", "study-screening"])
+        discovery = route("RESEARCH", "discovery", selection)
+        self.assertEqual([row["id"] for row in discovery["modules"]], ["literature", "study-screening"])

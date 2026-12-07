@@ -213,3 +213,63 @@ class StateBoundaryTests(unittest.TestCase):
                 error = self.update(flag, path, ok=False)
                 self.assertIn(diagnostic, error)
                 self.assertEqual(self.show(), checkpoint)
+
+    def test_context_carries_current_requirements_and_blocked_next_action(self):
+        self.h.init()
+        criteria = [{"id": "R2", "text": "Verify the stricter input format."}]
+        path = put(self.h.base / "criteria.json", criteria)
+        checkpoint = self.update("--criteria", path, "--blocker", "Waiting on the sample",
+                                 "--next-action", "Inspect the UTF-8 sample")
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["acceptance_criteria"], criteria)
+        self.assertEqual(context["blockers"], ["Waiting on the sample"])
+        self.assertEqual(context["next_action"], "Inspect the UTF-8 sample")
+        self.assertEqual(context["generation"], checkpoint["generation"])
+
+    def test_changing_a_previous_stage_output_blocks_the_next_advance(self):
+        self.h.init()
+        requirements, _ = self.h.attach("requirements", "R1 scope")
+        checkpoint = self.show()
+        put(self.h.root / requirements, "Edited R1 scope after design started")
+        design = put(self.h.root / "design.md", "Design based on the previous requirements")
+        receipt = put(self.h.base / "design-check.json", self.evidence("design-check"))
+        error = self.update("--output", "design", design.name, "--evidence", receipt,
+                            "--advance", ok=False)
+        self.assertIn("checkpoint drift", error)
+        self.assertIn(requirements, error)
+        self.assertEqual(self.show(), checkpoint)
+
+    def test_coordinator_notes_cannot_be_registered_as_exit_artifacts(self):
+        checkpoint = self.h.init()
+        for name in ("task_plan.md", "findings.md", "progress.md", ".lock"):
+            with self.subTest(name=name):
+                path = self.plan_path.with_name(name).relative_to(self.h.root).as_posix()
+                error = self.update("--output", "requirements", path, ok=False)
+                self.assertIn("use a separate output file for evidence", error)
+        self.assertEqual(self.show(), checkpoint)
+
+    def test_migrating_a_current_task_is_read_only(self):
+        self.h.init()
+        checkpoint = self.update("--next-action", "Continue from the current checkpoint")
+        original = self.plan_path.read_bytes()
+        result = self.h.cli("state", "migrate", *self.h.selector)
+        self.assertEqual(result, checkpoint)
+        self.assertEqual(self.plan_path.read_bytes(), original)
+        self.assertFalse(self.plan_path.with_name("task_plan.v1.md.bak").exists())
+
+    def test_current_generation_does_not_authorize_another_coordinator(self):
+        self.h.init()
+        checkpoint = self.update("--transfer", "next-coordinator")
+        error = self.update("--next-action", "Overwrite the new coordinator's plan", ok=False)
+        self.assertIn("coordinator session mismatch", error)
+        self.h.session = "next-coordinator"
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["generation"], checkpoint["generation"])
+        self.assertEqual(context["next_action"], checkpoint["next_action"])
+
+    def test_null_criteria_payload_does_not_create_a_checkpoint(self):
+        checkpoint = self.h.init()
+        path = put(self.h.base / "null-criteria.json", "null")
+        error = self.update("--criteria", path, ok=False)
+        self.assertIn("acceptance criteria must be a JSON array", error)
+        self.assertEqual(self.show(), checkpoint)

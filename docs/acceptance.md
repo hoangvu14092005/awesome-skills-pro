@@ -1,5 +1,12 @@
 # Acceptance procedure
 
+## Full.11 orchestration regression candidate · 7 December 2026
+
+- Lock and package validation passed. The source suite ran 261 cases with 260 passing and the opt-in Codex CLI lifecycle case skipped. A separate Portable ZIP extraction passed all 150 cases with lifecycle testing enabled. CI now includes the Portable routing registry tests in that isolated harness.
+- Full.11 installed in an isolated Codex home using CLI `0.174.0-alpha.17`. Discovery found 1,054 skills and one implicitly enabled coordinator. Full.11 ZIP SHA-256 `f68aaf78d908b6d5b90fe7f26b7a773aa627553d62b33d3094b34a13e23dbd7d`.
+- Full.10 and Full.11 produced the same ranks for the 37 task queries and 1,071 queries derived from specialist names and stages. All 37 task queries placed the expected specialist first. The packaged Full.11 audit shortlisted all 1,071 name-derived cases, placing 1,069 first and two second. The 101 conditional routes passed with the required terms and scopes and were excluded when a required term or scope was removed.
+- Replaying the saved Full.8 events preserved the Engineering, Research, Hybrid, and Debt routing verdicts. The revised checker accepts literal Python calls and supported PowerShell and POSIX shell wrappers. New model turns on Full.11 remain pending for activation.
+
 ## Full.10 routing and handoffs · 7 December 2026
 
 - Adding C# and C++ diagnostic requests to the packaged lookup suite produced 36 first choices out of 37 on Full.9 and 37 out of 37 on Full.10. The C# case had selected C++ in Full.9. A separate regression covers two specialists with the same title and different IDs. Across 1,071 name-based stage queries, both versions put 1,069 methods first and the remaining two second.

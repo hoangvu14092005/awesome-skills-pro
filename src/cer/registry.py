@@ -20,16 +20,18 @@ def stage_for(mode, stage=None, data=None):
 
 def next_stage(mode, stage):
     data = registry()
+    current = stage_for(mode, stage, data)
     entries = data["stages"][mode]
-    index = entries.index(stage_for(mode, stage, data)) + 1
+    index = entries.index(current) + 1
     fail_if(index >= len(entries), "task already complete")
     return entries[index]["id"]
 
 
 def route(mode=None, stage=None, selected=(), short=False):
+    selected = tuple(selected)
     data = registry()
     caps = indexed(data["capabilities"])
-    fail_if(short and (mode or stage), "short route cannot carry a durable stage")
+    fail_if(short and (mode is not None or stage is not None), "short route cannot carry a durable stage")
     gate = data["short"] if short else stage_for(mode, stage, data)
     required = gate["required"]
     allowed = set(required) | set(gate["optional"])

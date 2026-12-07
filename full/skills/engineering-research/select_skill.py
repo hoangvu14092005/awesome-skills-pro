@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 import sys
+from unicodedata import normalize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -28,12 +29,13 @@ DEFAULT = {
 
 STOP_WORDS = {"the", "and", "for", "use", "with", "skill", "using", "when", "from", "this", "to", "of"}
 LANGUAGE_NAMES = {"c++": "cpp", "c#": "csharp"}
-LANGUAGE_TOKEN = re.compile(r"(?<![a-z0-9_])c(?:\+\+|#)(?=$|[^a-z_])")
+LANGUAGE_TOKEN = re.compile(r"(?<!\w)c(?:\+\+|#)(?=$|[\W\d])")
 
 
 def words(text):
-    normalized = LANGUAGE_TOKEN.sub(lambda match: LANGUAGE_NAMES[match[0]] + " ", text.casefold())
-    return [word for word in re.findall(r"[a-z0-9]+", normalized) if word not in STOP_WORDS]
+    folded = normalize("NFC", text.casefold())
+    normalized = LANGUAGE_TOKEN.sub(lambda match: LANGUAGE_NAMES[match[0]] + " ", folded)
+    return [word for word in re.findall(r"[^\W_]+", normalized) if word not in STOP_WORDS]
 
 
 def terms(text):
@@ -48,7 +50,7 @@ def find(rows, mode, intent, query, allowed=()):
     tokens = set(query_words)
 
     def restricted(row):
-        return row.get("requires") or row.get("domain")
+        return row.get("requires") or row.get("domain") or row.get("technology", {}).get(intent)
 
     if not tokens:
         fallback = next((row for row in rows if row["id"] == default and intent in row["intents"]
@@ -56,10 +58,13 @@ def find(rows, mode, intent, query, allowed=()):
         if fallback is None:
             raise ValueError(f"missing unrestricted fallback for {intent}")
         return [{"id": default, "purpose": fallback["description"][:240]}]
+
+    scopes = set(allowed)
+
     def in_scope(row):
         if row["id"] == default and restricted(row):
             return False
-        if not set(row.get("domain", ())) <= tokens or not set(row.get("requires", ())) <= set(allowed):
+        if not set(row.get("domain", ())) <= tokens or not set(row.get("requires", ())) <= scopes:
             return False
         guard = row.get("technology", {}).get(intent)
         keywords = terms(guard or "") - {"build", "apps", "developer", "kit", "data", "and", "ai"}
@@ -76,7 +81,8 @@ def find(rows, mode, intent, query, allowed=()):
         if matches or row["id"] == default:
             results.append((score, row))
     query_phrase = " " + " ".join(query_words) + " "
-    literal_ids = set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", query.casefold()))
+    literal_ids = set(re.findall(r"(?<![\w-])[a-z0-9]+(?:-[a-z0-9]+)+(?![\w-])",
+                                 normalize("NFC", query.casefold())))
 
     def rank(pair):
         score, row = pair

@@ -215,7 +215,11 @@ def verify_output(root, plan, kind, path):
             if any(tests[key]["status"] == "pass" for key in change["test_evidence_ids"]):
                 covered.add(change["requirement_id"])
         missing = required - covered
-        fail_if(missing - set(handoff["unverified"]), f"missing passing test or explicit gap for {sorted(missing)}")
+        unverified = set(handoff["unverified"])
+        unknown = unverified - required
+        fail_if(unknown, f"handoff contains unknown unverified requirements: {sorted(unknown)}")
+        uncovered = missing - unverified
+        fail_if(uncovered, f"missing passing test or explicit gap for {sorted(uncovered)}")
 
 
 def read(workspace, task_id, check=False, session=None):
