@@ -39,3 +39,9 @@ class RegistryTests(unittest.TestCase):
         while actual[-1] != "complete":
             actual.append(next_stage("ENGINEERING", actual[-1]))
         self.assertEqual(actual, ["requirements", "design", "implementation", "verification", "review", "complete"])
+
+    def test_research_review_requests_citation_evidence(self):
+        review = route("RESEARCH", "review")
+        self.assertEqual([row["id"] for row in review["modules"]], ["verification", "academic-writing"])
+        self.assertEqual(review["exit_outputs_any_of"], ["citation_review"])
+        self.assertNotIn("exit_outputs_all", review)
