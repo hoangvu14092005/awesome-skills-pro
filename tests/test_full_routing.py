@@ -155,3 +155,16 @@ class FullRoutingTests(unittest.TestCase):
             with self.subTest(ordering=[row["id"] for row in ordering]):
                 matches = selector.find(ordering, "engineering", "implement", "CSV")
                 self.assertEqual([match["id"] for match in matches], expected)
+
+    def test_shortlist_is_bounded_to_two_matches_and_the_default(self):
+        rows = [
+            dict(id="superpowers-test-driven-development", intents=["implement"], description="Regression tests"),
+            *[dict(id=f"guide-{name}-csv", intents=["implement"], description="Rows")
+              for name in ("alpha", "beta", "gamma", "delta")],
+        ]
+        matches = selector.find(rows, "engineering", "implement", "CSV")
+        self.assertEqual(matches, [
+            {"id": "guide-alpha-csv", "purpose": "Rows"},
+            {"id": "guide-beta-csv", "purpose": "Rows"},
+            {"id": "superpowers-test-driven-development", "purpose": "Regression tests"},
+        ])
