@@ -247,3 +247,12 @@ class StateBoundaryTests(unittest.TestCase):
                 error = self.update("--output", "requirements", path, ok=False)
                 self.assertIn("use a separate output file for evidence", error)
         self.assertEqual(self.show(), checkpoint)
+
+    def test_migrating_a_current_task_is_read_only(self):
+        self.h.init()
+        checkpoint = self.update("--next-action", "Continue from the current checkpoint")
+        original = self.plan_path.read_bytes()
+        result = self.h.cli("state", "migrate", *self.h.selector)
+        self.assertEqual(result, checkpoint)
+        self.assertEqual(self.plan_path.read_bytes(), original)
+        self.assertFalse(self.plan_path.with_name("task_plan.v1.md.bak").exists())
