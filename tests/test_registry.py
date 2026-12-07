@@ -71,3 +71,7 @@ class RegistryTests(unittest.TestCase):
     def test_short_route_cannot_pick_a_durable_handoff(self):
         with self.assertRaisesRegex(CerError, "handoff"):
             route(short=True, selected=["handoff"])
+
+    def test_unknown_stage_reports_its_mode(self):
+        with self.assertRaisesRegex(CerError, "unknown stage 'implementation' for RESEARCH"):
+            next_stage("RESEARCH", "implementation")
