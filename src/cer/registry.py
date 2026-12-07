@@ -20,8 +20,9 @@ def stage_for(mode, stage=None, data=None):
 
 def next_stage(mode, stage):
     data = registry()
+    current = stage_for(mode, stage, data)
     entries = data["stages"][mode]
-    index = entries.index(stage_for(mode, stage, data)) + 1
+    index = entries.index(current) + 1
     fail_if(index >= len(entries), "task already complete")
     return entries[index]["id"]
 

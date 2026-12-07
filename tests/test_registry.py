@@ -75,3 +75,7 @@ class RegistryTests(unittest.TestCase):
     def test_unknown_stage_reports_its_mode(self):
         with self.assertRaisesRegex(CerError, "unknown stage 'implementation' for RESEARCH"):
             next_stage("RESEARCH", "implementation")
+
+    def test_next_stage_rejects_unknown_modes_with_a_registry_error(self):
+        with self.assertRaisesRegex(CerError, "unknown mode: PLANNING"):
+            next_stage("PLANNING", "design")
