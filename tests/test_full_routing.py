@@ -168,3 +168,14 @@ class FullRoutingTests(unittest.TestCase):
             {"id": "guide-beta-csv", "purpose": "Rows"},
             {"id": "superpowers-test-driven-development", "purpose": "Regression tests"},
         ])
+
+    def test_ordered_name_phrase_beats_a_rearranged_match_with_more_description_terms(self):
+        rows = [
+            dict(id="addy-code-review-and-quality", intents=["review"], description=""),
+            dict(id="first-layout-read", intents=["review"], description="Inspect the layout."),
+            dict(id="other-read-layout", intents=["review"],
+                 description="Compare sidebar interactions, focus, contrast, spacing and alignment between breakpoints."),
+        ]
+        query = "Use layout read to compare sidebar interactions, focus, contrast, spacing and alignment between breakpoints"
+        matches = selector.find(rows, "engineering", "review", query)
+        self.assertEqual(matches[0]["id"], "first-layout-read")
