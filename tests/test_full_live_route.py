@@ -88,3 +88,13 @@ class FullLiveRouteTests(unittest.TestCase):
                           "Saved report follows:\n" + listing)
         followup = command("read matt-research", "Specialist: matt-research\nInstructions")
         self.assertEqual(runner.loaded_routes([receipt, followup]), [])
+
+    def test_powershell_wrapped_selector_with_spaces_and_followup(self):
+        invocation = (
+            r'''"C:\Program Files\PowerShell\7\pwsh.exe" -Command "& python -B '''
+            r''''D:\Codex Plugins\engineering-research\select_skill.py' find hybrid evidence --apply; '''
+            '''Get-Content primary.rst | Select-Object -First 8"'''
+        )
+        receipt = {"command": invocation,
+                   "aggregated_output": "Specialist: matt-research\r\nInstructions\r\nSource excerpt"}
+        self.assertEqual(runner.loaded_routes([receipt]), [("hybrid", "evidence", "matt-research")])
