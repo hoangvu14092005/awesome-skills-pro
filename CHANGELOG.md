@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Distinguish C# and C++ queries and prefer a literal specialist ID when methods share a name.
+- Include stage-specific handoff paths in Portable resume context. Verify loaded methods and evidence-before-implementation order in live Hybrid acceptance.
+- Build Full.10 as an isolated candidate. Require each conditional specialist to rank first and disappear when any required domain term or scope is omitted.
+
 - Make Engineering, Research, and Hybrid choose their next method from the deliverable and existing evidence. Preserve the source-to-test chain before entering implementation.
 - Build Full.9 as an isolated candidate. Rank a method named in a longer query ahead of incidental text matches after checking stage, domain, and authorization.
 
