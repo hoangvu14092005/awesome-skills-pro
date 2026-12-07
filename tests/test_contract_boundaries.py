@@ -153,3 +153,16 @@ class ContractBoundaryTests(unittest.TestCase):
         handoff["decision_claim_ids"] = [selected["id"]]
         error = self.register("research_handoff", handoff)
         self.assertIn("handoff refers to missing claim IDs", error)
+
+    def test_research_handoff_rejects_duplicate_canonical_ledgers(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        original = {"schema_version": 1, "claims": [record]}
+        self.h.attach("claim_ledger", original, advance=False)
+        other = put(self.h.root / "second-ledger.json", original)
+        receipt = {"id": "ledger-review", "kind": "source", "status": "pass",
+                   "detail": "Reviewed another claim ledger", "locator": other.name}
+        self.h.attach_receipt("claim_ledger", other.name, receipt, advance=False)
+        error = self.register("research_handoff", self.research_handoff(record))
+        self.assertIn("research handoff requires one canonical claim ledger", error)
