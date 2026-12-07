@@ -266,3 +266,10 @@ class StateBoundaryTests(unittest.TestCase):
         context = self.h.cli("state", "context", *self.h.selector)
         self.assertEqual(context["generation"], checkpoint["generation"])
         self.assertEqual(context["next_action"], checkpoint["next_action"])
+
+    def test_null_criteria_payload_does_not_create_a_checkpoint(self):
+        checkpoint = self.h.init()
+        path = put(self.h.base / "null-criteria.json", "null")
+        error = self.update("--criteria", path, ok=False)
+        self.assertIn("acceptance criteria must be a JSON array", error)
+        self.assertEqual(self.show(), checkpoint)

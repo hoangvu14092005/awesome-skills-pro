@@ -65,6 +65,7 @@ def require_session(opts):
 def update_state(opts):
     if opts.criteria is not None:
         opts.criteria = load(opts.criteria)
+        fail_if(not isinstance(opts.criteria, list), "acceptance criteria must be a JSON array")
     opts.evidence = [load(path) for path in opts.evidence]
     return state.mutate(opts.workspace, opts.task, require_session(opts), opts.generation, opts)
 
