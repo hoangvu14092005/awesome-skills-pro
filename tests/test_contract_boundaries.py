@@ -142,3 +142,14 @@ class ContractBoundaryTests(unittest.TestCase):
         put(receipt_path, dict(receipt, kind="experiment"))
         accepted = self.h.cli(*options, "--evidence", receipt_path)
         self.assertEqual(accepted["stage"], "review")
+
+    def test_research_handoff_decision_must_carry_its_selected_claim(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        selected = claim(id="C2", statement="The selected parser format has an explicit boundary.")
+        self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record, selected]}, advance=False)
+        handoff = self.research_handoff(record)
+        handoff["decision_claim_ids"] = [selected["id"]]
+        error = self.register("research_handoff", handoff)
+        self.assertIn("handoff refers to missing claim IDs", error)
