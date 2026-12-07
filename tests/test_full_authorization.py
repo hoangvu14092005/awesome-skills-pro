@@ -212,6 +212,16 @@ class FullAuthorizationCliTests(unittest.TestCase):
         self.assertIn("authorization", denied.stderr)
         self.assertEqual(denied.stdout, "")
 
+    def test_cli_apply_does_not_return_a_compact_card_if_the_default_fails_checksum(self):
+        self.configure()
+        path = self.package / self.rows[0]["upstream"]
+        path.write_text("Unexpected replacement.", encoding="utf-8")
+
+        result = self.run_selector("find", "engineering", "implement", "--apply")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("checksum", result.stderr)
+        self.assertEqual(result.stdout, "")
+
     def test_cli_apply_does_not_change_local_files_or_create_task_state(self):
         method = self.method("service-atlas-publish", domain=["atlas", "publish"],
                              requires=["external-write"])
