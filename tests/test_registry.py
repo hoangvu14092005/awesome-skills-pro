@@ -45,3 +45,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in review["modules"]], ["verification", "academic-writing"])
         self.assertEqual(review["exit_outputs_any_of"], ["citation_review"])
         self.assertNotIn("exit_outputs_all", review)
+
+    def test_hybrid_experiment_accepts_a_report_or_a_diff(self):
+        implementation = route("RESEARCH-TO-ENGINEERING", "implementation", ["experiment", "ml-methods"])
+        self.assertEqual([row["id"] for row in implementation["modules"]], ["experiment", "ml-methods"])
+        self.assertEqual(implementation["exit_outputs_any_of"], ["diff", "experiment_report"])
