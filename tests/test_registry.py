@@ -56,3 +56,7 @@ class RegistryTests(unittest.TestCase):
             route("RESEARCH", "synthesis", ["paired-evaluation"])
         synthesis = route("RESEARCH", "synthesis", ["experiment", "paired-evaluation"])
         self.assertEqual([row["id"] for row in synthesis["modules"]], ["experiment", "paired-evaluation"])
+
+    def test_selecting_required_modules_does_not_duplicate_work(self):
+        chosen = route("ENGINEERING", "design", ["plan", "api-evolution", "api-evolution", "codebase"])
+        self.assertEqual([row["id"] for row in chosen["modules"]], ["design", "plan", "api-evolution", "codebase"])
