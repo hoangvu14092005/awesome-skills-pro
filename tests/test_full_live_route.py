@@ -63,3 +63,8 @@ class FullLiveRouteTests(unittest.TestCase):
         receipt = command("find research evidence; Write-Output --apply",
                           "Specialist: matt-research\nInstructions")
         self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_apply_flag_inside_query_is_not_a_selector_option(self):
+        receipt = command("find research evidence 'explain --apply usage'",
+                          "Specialist: matt-research\nInstructions")
+        self.assertEqual(runner.loaded_routes([receipt]), [])
