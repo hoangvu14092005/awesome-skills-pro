@@ -2,7 +2,7 @@ import unittest
 
 from support import ROOT
 from cer.core import CerError
-from cer.registry import registry, route, stage_for
+from cer.registry import next_stage, registry, route, stage_for
 
 
 class RegistryTests(unittest.TestCase):
@@ -33,3 +33,9 @@ class RegistryTests(unittest.TestCase):
             for token in ("**Input**", "**Output**", "**Owner**", "**Dependency**", "**Exit**"):
                 self.assertIn(token, content, capability["id"])
         self.assertEqual(stage_for("RESEARCH")["owner"], "coordinator")
+
+    def test_full_state_sequence_is_traversable(self):
+        actual = ["requirements"]
+        while actual[-1] != "complete":
+            actual.append(next_stage("ENGINEERING", actual[-1]))
+        self.assertEqual(actual, ["requirements", "design", "implementation", "verification", "review", "complete"])
