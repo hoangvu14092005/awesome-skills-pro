@@ -135,3 +135,42 @@ class FullLiveRouteTests(unittest.TestCase):
     def test_apply_flag_after_option_terminator_is_data(self):
         receipt = command("find research evidence -- --apply", "Specialist: matt-research\nInstructions")
         self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_live_runner_excludes_noncompleted_or_invalid_events(self):
+        import argparse
+        import subprocess
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest import mock
+
+        observation = apply("engineering", "debt", "ponytail-debt")
+
+        def event(event_type, **extra):
+            return {"type": event_type, "item": {"type": "command_execution",
+                                                **observation, **extra}}
+
+        stdout = "\n".join([
+            "not JSON", "null", "[]", json.dumps({"type": "item.completed", "item": None}),
+            json.dumps(event("item.started", status="in_progress", exit_code=0)),
+            json.dumps(event("item.completed", status="failed", exit_code=0)),
+            json.dumps(event("item.completed", status="completed", exit_code=False)),
+            json.dumps(event("item.completed", status="completed", exit_code=1)),
+        ])
+
+        def codex(command_line, **kwargs):
+            (kwargs["cwd"] / "debt.md").write_text("importer.py only counts 100 rows", encoding="utf-8")
+            return subprocess.CompletedProcess(command_line, 0, stdout, "")
+
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            args = argparse.Namespace(case="debt", codex="codex", work=root / "work",
+                                      evidence=root / "evidence.json", home=None, config=[], baseline=False)
+            with mock.patch.object(runner.subprocess, "run", side_effect=codex), \
+                    mock.patch.object(runner.subprocess, "check_output", return_value="codex fixture"), \
+                    mock.patch("builtins.print"):
+                self.assertEqual(runner.run_case(args), 1)
+            result = json.loads(args.evidence.read_text(encoding="utf-8"))
+
+        self.assertTrue(result["checks"]["debt_identified"])
+        self.assertFalse(result["natural_route"])
+        self.assertEqual(result["loaded_routes"], [])

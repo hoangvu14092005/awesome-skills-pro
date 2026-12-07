@@ -137,6 +137,27 @@ def route_passed(case, routes):
     return (case, expected) in phases
 
 
+def read_events(stdout):
+    events = []
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict):
+            events.append(event)
+    return events
+
+
+def successful_commands(events):
+    for event in events:
+        item = event.get("item")
+        if (event.get("type") == "item.completed" and isinstance(item, dict)
+                and item.get("type") == "command_execution" and item.get("status", "completed") == "completed"
+                and type(item.get("exit_code")) is int and item["exit_code"] == 0):
+            yield item
+
+
 def run_case(args):
     mode = args.case
     cwd = args.work.resolve()
@@ -166,14 +187,8 @@ def run_case(args):
     proc = subprocess.run(command, input=CASES[mode], cwd=cwd, env=env, capture_output=True,
                           text=True, encoding="utf-8", errors="replace", timeout=600)
     elapsed = round(time.monotonic() - start, 1)
-    events = []
-    for line in proc.stdout.splitlines():
-        try:
-            events.append(json.loads(line))
-        except ValueError:
-            continue
-    trace = [e["item"] for e in events if e.get("type") == "item.completed"
-             and e["item"].get("type") == "command_execution" and e["item"].get("exit_code") == 0]
+    events = read_events(proc.stdout)
+    trace = list(successful_commands(events))
     commands = [t.get("command", "") for t in trace]
     routes = loaded_routes(trace)
     reads = sorted({specialist for _, _, specialist in routes})
