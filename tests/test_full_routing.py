@@ -143,3 +143,15 @@ class FullRoutingTests(unittest.TestCase):
         query = "đa\u0301nh dâ\u0301u"
         methods = selector.find(rows, "engineering", "review", query)
         self.assertEqual([method["id"] for method in methods], ["source-audit", "addy-code-review-and-quality"])
+
+    def test_equal_scores_have_the_same_catalog_id_order_after_reordering(self):
+        rows = [
+            dict(id="zed-csv", intents=["implement"], description="CSV rows"),
+            dict(id="superpowers-test-driven-development", intents=["implement"], description="Regression tests"),
+            dict(id="aaa-csv", intents=["implement"], description="CSV rows"),
+        ]
+        expected = ["aaa-csv", "zed-csv", "superpowers-test-driven-development"]
+        for ordering in (rows, list(reversed(rows))):
+            with self.subTest(ordering=[row["id"] for row in ordering]):
+                matches = selector.find(ordering, "engineering", "implement", "CSV")
+                self.assertEqual([match["id"] for match in matches], expected)
