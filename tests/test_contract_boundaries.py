@@ -109,3 +109,16 @@ class ContractBoundaryTests(unittest.TestCase):
         context = self.h.cli("state", "context", *self.h.selector)
         self.assertEqual(context["stage"], "requirements")
         self.assertIsNone(context["handoff_artifact"])
+
+    def test_hybrid_verification_context_keeps_research_handoff(self):
+        self.h.mode = "RESEARCH-TO-ENGINEERING"
+        self.h.init()
+        record = claim()
+        self.h.attach("research_protocol", "Scope of supported parser formats")
+        self.h.attach("source_log", "Primary parser documentation", ev_kind="source")
+        self.h.attach("claim_ledger", {"schema_version": 1, "claims": [record]}, ev_kind="source")
+        path, _ = self.h.attach("research_handoff", self.research_handoff(record), ev_kind="source")
+        self.h.attach("diff", "Implementation linked to the parser decision")
+        context = self.h.cli("state", "context", *self.h.selector)
+        self.assertEqual(context["stage"], "verification")
+        self.assertEqual(context["handoff_artifact"], {"kind": "research_handoff", "path": path})
