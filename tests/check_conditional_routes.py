@@ -5,26 +5,34 @@ import json
 from pathlib import Path
 
 
+def check_route(selector, rows, row, intent):
+    method = row["id"]
+    domain = row["domain"]
+    scopes = row["requires"]
+
+    def shortlist(terms, allowed):
+        return [item["id"] for item in selector.find(rows, "hybrid", intent, " ".join(terms), allowed)]
+
+    ranked = shortlist(domain, scopes)
+    if ranked[:1] != [method]:
+        raise AssertionError(f"{method} ({intent}): expected first, got {ranked}")
+    for term in domain:
+        if method in shortlist([item for item in domain if item != term], scopes):
+            raise AssertionError(f"{method} ({intent}): selected without domain term {term}")
+    for scope in scopes:
+        if method in shortlist(domain, [item for item in scopes if item != scope]):
+            raise AssertionError(f"{method} ({intent}): selected without scope {scope}")
+    return {"id": method, "intent": intent, "rank": 1, "required": scopes}
+
+
 def check(package):
     directory = package / "skills/engineering-research"
     spec = util.spec_from_file_location("installed_selector", directory / "select_skill.py")
     selector = util.module_from_spec(spec)
     spec.loader.exec_module(selector)
     rows = json.loads((directory / "index.json").read_bytes())
-    records = []
-    for row in rows:
-        if "domain" not in row:
-            continue
-        intent = row["intents"][0]
-        query = " ".join(row["domain"])
-        def shortlist(text, scopes):
-            return [r["id"] for r in selector.find(rows, "hybrid", intent, text, scopes)]
-        ranked = shortlist(query, row["requires"])
-        missing = [scope for scope in row["requires"] if row["id"] in
-                   shortlist(query, [p for p in row["requires"] if p != scope])]
-        assert not missing and row["id"] not in shortlist("", row["requires"]), row["id"]
-        records.append({"id": row["id"], "rank": ranked.index(row["id"])+1 if row["id"] in ranked else None,
-                        "required": row["requires"]})
+    records = [check_route(selector, rows, row, intent)
+               for row in rows if "domain" in row for intent in row["intents"]]
     kotlin = selector.find(rows, "engineering", "implement", "Kotlin patterns")[0]["id"]
     assert kotlin == "ecc-kotlin-patterns"
     return {"kotlin": kotlin, "records": records}
