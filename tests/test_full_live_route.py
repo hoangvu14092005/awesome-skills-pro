@@ -81,3 +81,10 @@ class FullLiveRouteTests(unittest.TestCase):
             listing + "\nSpecialist: matt-research\nSource excerpt",
         )
         self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_unrelated_output_cannot_be_used_as_a_prior_shortlist(self):
+        listing = json.dumps([{"id": "matt-research", "purpose": "Review primary material"}])
+        receipt = command("find research evidence; Get-Content result.json",
+                          "Saved report follows:\n" + listing)
+        followup = command("read matt-research", "Specialist: matt-research\nInstructions")
+        self.assertEqual(runner.loaded_routes([receipt, followup]), [])

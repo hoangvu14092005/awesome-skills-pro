@@ -33,18 +33,15 @@ def documented_date_decision(text):
 
 
 def shortlist_ids(output):
-    for line in output.splitlines():
-        if not line.lstrip().startswith("[{"):
-            continue
-        try:
-            rows = json.loads(line)
-        except ValueError:
-            continue
-        if isinstance(rows, list) and 1 <= len(rows) <= 3 and all(
-            isinstance(row, dict) and isinstance(row.get("id"), str)
-            and isinstance(row.get("purpose"), str) for row in rows
-        ):
-            return {row["id"] for row in rows}
+    try:
+        rows = json.loads(output)
+    except ValueError:
+        return set()
+    if isinstance(rows, list) and 1 <= len(rows) <= 3 and all(
+        isinstance(row, dict) and isinstance(row.get("id"), str)
+        and isinstance(row.get("purpose"), str) for row in rows
+    ):
+        return {row["id"] for row in rows}
     return set()
 
 
