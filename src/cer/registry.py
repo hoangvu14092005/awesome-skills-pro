@@ -28,6 +28,7 @@ def next_stage(mode, stage):
 
 
 def route(mode=None, stage=None, selected=(), short=False):
+    selected = tuple(selected)
     data = registry()
     caps = indexed(data["capabilities"])
     fail_if(short and (mode is not None or stage is not None), "short route cannot carry a durable stage")

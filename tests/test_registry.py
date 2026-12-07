@@ -85,3 +85,8 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(options=options):
                 with self.assertRaisesRegex(CerError, "short route cannot carry a durable stage"):
                     route(short=True, **options)
+
+    def test_route_preserves_order_and_gate_choices_from_a_generator(self):
+        selection = (name for name in ["literature", "study-screening"])
+        discovery = route("RESEARCH", "discovery", selection)
+        self.assertEqual([row["id"] for row in discovery["modules"]], ["literature", "study-screening"])
