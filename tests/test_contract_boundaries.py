@@ -93,3 +93,12 @@ class ContractBoundaryTests(unittest.TestCase):
         saved = self.register("engineering_handoff", handoff, ok=True)
         self.assertIn("engineering_handoff", [output["kind"] for output in saved["outputs"]])
         self.assertEqual(saved["evidence"][0]["status"], "fail")
+
+    def test_engineering_handoff_rejects_gaps_for_unknown_requirements(self):
+        handoff = self.engineering_handoff(status="fail")
+        handoff["unverified"] = ["R1", "R9"]
+        error = self.register("engineering_handoff", handoff)
+        self.assertIn("handoff contains unknown unverified requirements", error)
+        self.assertIn("R9", error)
+        saved = self.h.cli("state", "resume", *self.h.selector)
+        self.assertEqual([output["kind"] for output in saved["outputs"]], ["diff"])
