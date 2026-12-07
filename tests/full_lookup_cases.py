@@ -106,4 +106,8 @@ CASES = (
     ("pytorch-checkpoint-resume", "engineering", "implement",
      "ecc-pytorch-patterns",
      "Apply PyTorch patterns to resume training from an optimizer checkpoint without losing scheduler state"),
+    ("csharp-vietnamese-diagnosis", "engineering", "diagnose",
+     "ecc-csharp-testing", "Phân tích lỗi C# testing ở parser"),
+    ("cpp-vietnamese-diagnosis", "engineering", "diagnose",
+     "ecc-cpp-testing", "Phân tích lỗi C++ testing ở parser"),
 )

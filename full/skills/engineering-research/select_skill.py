@@ -27,10 +27,13 @@ DEFAULT = {
 
 
 STOP_WORDS = {"the", "and", "for", "use", "with", "skill", "using", "when", "from", "this", "to", "of"}
+LANGUAGE_NAMES = {"c++": "cpp", "c#": "csharp"}
+LANGUAGE_TOKEN = re.compile(r"(?<![a-z0-9_])c(?:\+\+|#)(?=$|[^a-z_])")
 
 
 def words(text):
-    return [word for word in re.findall(r"[a-z0-9]+", text.casefold()) if word not in STOP_WORDS]
+    normalized = LANGUAGE_TOKEN.sub(lambda match: LANGUAGE_NAMES[match[0]] + " ", text.casefold())
+    return [word for word in re.findall(r"[a-z0-9]+", normalized) if word not in STOP_WORDS]
 
 
 def terms(text):

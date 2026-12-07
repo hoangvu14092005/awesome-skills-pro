@@ -83,3 +83,15 @@ class FullRoutingTests(unittest.TestCase):
         self.assertEqual([item["id"] for item in filters], [default["id"]])
         filters = selector.find(rows, "hybrid", "implement", query, ["private-read", "external-write"])
         self.assertEqual(filters[0]["id"], specialist["id"])
+
+    def test_mixed_language_query_distinguishes_csharp_from_cpp(self):
+        rows = [
+            dict(id=selector.DEFAULT["diagnose"], intents=["diagnose"], description="Systematic debugging"),
+            dict(id="ecc-cpp-testing", intents=["diagnose"], description="C++ testing"),
+            dict(id="ecc-csharp-testing", intents=["diagnose"], description="C# testing"),
+        ]
+        for language, expected in (("C#", "ecc-csharp-testing"), ("C++", "ecc-cpp-testing"),
+                                   ("C++20", "ecc-cpp-testing")):
+            with self.subTest(language=language):
+                query = f"Phân tích lỗi {language} testing ở parser"
+                self.assertEqual(selector.find(rows, "engineering", "diagnose", query)[0]["id"], expected)
