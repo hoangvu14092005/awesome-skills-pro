@@ -98,3 +98,11 @@ class FullLiveRouteTests(unittest.TestCase):
         receipt = {"command": invocation,
                    "aggregated_output": "Specialist: matt-research\r\nInstructions\r\nSource excerpt"}
         self.assertEqual(runner.loaded_routes([receipt]), [("hybrid", "evidence", "matt-research")])
+
+    def test_bash_wrapped_selector_is_attested(self):
+        receipt = {
+            "command": """/bin/bash -lc 'python3 -B "plugin tools/select_skill.py" find engineering implement --apply'""",
+            "aggregated_output": "Specialist: addy-task-setup\nInstructions",
+        }
+        self.assertEqual(runner.loaded_routes([receipt]),
+                         [("engineering", "implement", "addy-task-setup")])
