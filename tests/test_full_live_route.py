@@ -68,3 +68,8 @@ class FullLiveRouteTests(unittest.TestCase):
         receipt = command("find research evidence 'explain --apply usage'",
                           "Specialist: matt-research\nInstructions")
         self.assertEqual(runner.loaded_routes([receipt]), [])
+
+    def test_report_text_cannot_be_mistaken_for_a_python_call(self):
+        receipt = {"command": "Write-Output 'python select_skill.py find research evidence --apply'",
+                   "aggregated_output": "Specialist: matt-research\nInstructions"}
+        self.assertEqual(runner.loaded_routes([receipt]), [])
