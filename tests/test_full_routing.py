@@ -95,3 +95,12 @@ class FullRoutingTests(unittest.TestCase):
             with self.subTest(language=language):
                 query = f"Phân tích lỗi {language} testing ở parser"
                 self.assertEqual(selector.find(rows, "engineering", "diagnose", query)[0]["id"], expected)
+
+    def test_literal_full_id_disambiguates_methods_with_the_same_name(self):
+        default = dict(id=selector.DEFAULT["review"], intents=["review"], description="Project review")
+        chosen = dict(id="source-change-review", intents=["review"], description="Review a patch.")
+        other = dict(id="other-change-review", intents=["review"],
+                     description="Inspect proposed dependency updates in the network configuration.")
+        query = "Use source-change-review to inspect proposed dependency updates in the network configuration"
+        self.assertEqual(selector.find([default, chosen, other], "engineering", "review", query)[0]["id"],
+                         chosen["id"])

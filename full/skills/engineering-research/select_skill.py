@@ -76,12 +76,13 @@ def find(rows, mode, intent, query, allowed=()):
         if matches or row["id"] == default:
             results.append((score, row))
     query_phrase = " " + " ".join(query_words) + " "
+    literal_ids = set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)+", query.casefold()))
 
     def rank(pair):
         score, row = pair
         slug = words(row["id"].split("-", 1)[-1])
         named = len(slug) > 1 and (" " + " ".join(slug) + " ") in query_phrase
-        return (set(slug) != tokens, not named, -score, row["id"])
+        return (row["id"] not in literal_ids, set(slug) != tokens, not named, -score, row["id"])
 
     results.sort(key=rank)
     if not any(r["id"] == default for r in eligible):
