@@ -30,7 +30,7 @@ def next_stage(mode, stage):
 def route(mode=None, stage=None, selected=(), short=False):
     data = registry()
     caps = indexed(data["capabilities"])
-    fail_if(short and (mode or stage), "short route cannot carry a durable stage")
+    fail_if(short and (mode is not None or stage is not None), "short route cannot carry a durable stage")
     gate = data["short"] if short else stage_for(mode, stage, data)
     required = gate["required"]
     allowed = set(required) | set(gate["optional"])

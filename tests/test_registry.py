@@ -79,3 +79,9 @@ class RegistryTests(unittest.TestCase):
     def test_next_stage_rejects_unknown_modes_with_a_registry_error(self):
         with self.assertRaisesRegex(CerError, "unknown mode: PLANNING"):
             next_stage("PLANNING", "design")
+
+    def test_short_route_rejects_explicit_blank_durable_flags(self):
+        for options in ({"mode": ""}, {"stage": ""}):
+            with self.subTest(options=options):
+                with self.assertRaisesRegex(CerError, "short route cannot carry a durable stage"):
+                    route(short=True, **options)
